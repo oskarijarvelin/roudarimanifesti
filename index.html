@@ -31,7 +31,7 @@
   /* Hero */
   .hero {
     text-align: center;
-    padding: 70px 20px 40px;
+    padding: 70px 20px 50px;
     background:
       radial-gradient(ellipse 60% 45% at 50% -10%, rgba(245,166,35,.22), transparent),
       radial-gradient(ellipse 40% 30% at 80% 10%, rgba(79,195,247,.12), transparent),
@@ -45,17 +45,7 @@
     text-transform: uppercase;
   }
   .hero h1 .r { color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .35); }
-  .hero .sub { color: var(--muted); font-style: italic; margin: 0 0 26px; }
-  .tiers { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .tier-chip {
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 16px;
-    font-size: .85rem;
-    color: var(--muted);
-    background: var(--bg2);
-  }
-  .tier-chip b { color: var(--text); font-weight: 600; }
+  .hero .sub { color: var(--muted); font-style: italic; margin: 0 0 0; }
 
   /* Progress */
   .progress-panel {
@@ -515,10 +505,6 @@
 <header class="hero">
   <h1><span class="r">Roudari</span>manifesti</h1>
   <p class="sub">Reilumpi huominen tehdään yhdessä tänään.</p>
-  <div class="tiers">
-    <span class="tier-chip"><b>Perustaso:</b> kirjalliset sopimukset, lailliset korvaukset, lepoajat ja työhyvinvoinnin vuosiseuranta</span>
-    <span class="tier-chip"><b>Tavoitetaso:</b> oma-aloitteinen edelläkävijyys</span>
-  </div>
 </header>
 
 <div class="progress-panel">
@@ -527,8 +513,7 @@
     <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
     <span class="tier-progress">Perustaso: <b id="basePct">0 %</b></span>
     <span class="tier-progress dev">Tavoitetaso: <b id="devPct">0 %</b></span>
-    <button class="btn-ghost" id="btnOpen">Avaa kaikki</button>
-    <button class="btn-ghost" id="btnClose">Sulje kaikki</button>
+    <button class="btn-ghost" id="btnToggleAll">Avaa kaikki</button>
     <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
   </div>
 </div>
@@ -871,16 +856,22 @@
   }
   updateProgress();
 
-  document.getElementById("btnOpen").addEventListener("click", function () {
-    Array.prototype.forEach.call(root.children, function (card) { card.classList.add("open"); });
-    store.open = COMMITMENTS.map(function (c) { return c.id; });
+  function tsAllOpen() {
+    return Array.prototype.every.call(root.children, function (card) { return card.classList.contains("open"); });
+  }
+  function tsUpdateToggleLabel() {
+    document.getElementById("btnToggleAll").textContent = tsAllOpen() ? "Sulje kaikki" : "Avaa kaikki";
+  }
+  function tsSetAll(open) {
+    Array.prototype.forEach.call(root.children, function (card) { card.classList.toggle("open", open); });
+    store.open = open ? COMMITMENTS.map(function (c) { return c.id; }) : [];
     persist();
+    tsUpdateToggleLabel();
+  }
+  document.getElementById("btnToggleAll").addEventListener("click", function () {
+    tsSetAll(!tsAllOpen());
   });
-  document.getElementById("btnClose").addEventListener("click", function () {
-    Array.prototype.forEach.call(root.children, function (card) { card.classList.remove("open"); });
-    store.open = [];
-    persist();
-  });
+  tsUpdateToggleLabel();
   document.getElementById("btnReset").addEventListener("click", function () {
     if (!window.confirm("Nollataanko kaikki tehtävävalinnat, päivämäärät ja allekirjoitukset?")) return;
     store = { tasks: {}, open: [], sigs: [], worktime: { active: "", months: {} } };
