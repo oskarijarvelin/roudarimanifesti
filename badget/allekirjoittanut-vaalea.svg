@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190">
+  <rect width="600" height="190" rx="14" fill="#fafaf8" stroke="#d6d6d0" stroke-width="2"/>
+  <text x="300" y="54" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#6e7680" text-anchor="middle">Olemme sitoutuneet parempaan ty&ouml;h&ouml;n</text>
+  <text x="300" y="110" font-family="Helvetica, Arial, sans-serif" font-size="52" font-weight="700" text-anchor="middle"><tspan fill="#cc9400">ROUDARI</tspan><tspan fill="#161a20">MANIFESTI</tspan></text>
+  <text x="300" y="160" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#6e7680" text-anchor="middle">oskarijarvelin.github.io/roudarimanifesti</text>
+</svg>
