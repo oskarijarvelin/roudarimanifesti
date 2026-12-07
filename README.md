@@ -27,7 +27,7 @@ Manifesti tunnistaa kaksi tasoa:
 
 Avaa `index.html` suoraan selaimessa. Sivu on täysin itsenäinen: ei ulkoisia kirjastoja eikä verkkoyhteyksiä (`manifest-data.js` ladataan samasta kansiosta).
 
-Sivun **"Aloita tästä"**-osio vie yrityksen neljän askeleen polun: 1) toimijan käsikirja, 2) työkalupakki-PDF, 3) itsearviointi sitoumusten kautta, 4) allekirjoittaminen.
+Sivun **"Aloita tästä"**-osio vie työnantajan neljän askeleen polkuun: 1) toimijan käsikirja, 2) työkalupakki-PDF, 3) itsearviointi sitoumusten kautta, 4) allekirjoittaminen.
 
 Seurantaominaisuudet:
 

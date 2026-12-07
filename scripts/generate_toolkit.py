@@ -53,9 +53,8 @@ def build_front_matter(start_pages: list[tuple[str, str, int]]) -> bytes:
     pdf.rect(0, 118, 210, 1.4, "F")
     pdf.set_y(60)
     pdf.set_x(18)
-    pdf.set_font("helvetica", "", 9)
-    pdf.set_text_color(*ACCENT)
-    pdf.cell(0, 5, "R O U D A R I M A N I F E S T I")
+    from generate_pdfs import draw_logo
+    draw_logo(pdf, 18, 59, h=5.4, dark=False)
     pdf.set_y(78)
     pdf.set_x(18)
     pdf.set_font("helvetica", "B", 30)

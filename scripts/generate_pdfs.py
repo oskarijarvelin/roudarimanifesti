@@ -80,21 +80,38 @@ class TemplatePDF(FPDF):
         self.set_title(source)
 
     def footer(self):
-        self.set_y(-14)
+        self.set_y(-15)
+        self.set_draw_color(*LINE)
+        self.set_line_width(0.2)
+        self.line(18, self.get_y(), 192, self.get_y())
+        draw_logo(self, 18, self.get_y() + 2.2, dark=True)
+        self.set_y(-10)
         self.set_font("helvetica", "", 7.5)
         self.set_text_color(*MUTED)
-        self.cell(0, 5, f"{self.source}  ·  {TITLE_SUFFIX}", align="L")
-        self.cell(0, 5, f"Sivu {self.page_no()}/{{nb}}", align="R")
+        self.cell(0, 4.5, f"Sivu {self.page_no()}/{{nb}}", align="R")
+
+
+def draw_logo(pdf: FPDF, x: float, y: float, h: float = 4.6, dark: bool = True) -> None:
+    """Roudarimanifestin logo: puhdas typografinen sanamerkki (ks. assets/logo.svg).
+
+    dark=True  -> vaalea tausta: ROUDARI meripihkana, MANIFESTI tummana
+    dark=False -> tumma tausta: ROUDARI meripihkana, MANIFESTI valkoisena
+    """
+    second = TEXT if dark else (255, 255, 255)
+    pdf.set_font("helvetica", "B", h * 1.55)
+    pdf.set_xy(x, y - 0.35)
+    pdf.set_text_color(*ACCENT)
+    pdf.cell(0, h + 0.7, "ROUDARI", align="L")
+    pdf.set_x(x + pdf.get_string_width("ROUDARI"))
+    pdf.set_text_color(*second)
+    pdf.cell(0, h + 0.7, "MANIFESTI", align="L")
 
 
 def draw_band(pdf: TemplatePDF, title: str) -> None:
     """Kansibanneri: tumma palkki, pieni seliteteksti, valkoinen otsikko."""
     title = sanitize(strip_md(title))
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font("helvetica", "", 8)
-    pdf.set_y(10)
-    pdf.set_x(18)
-    pdf.cell(0, 4, BAND_LABEL)
+    draw_logo(pdf, 18, 9.5, dark=False)
 
     pdf.set_font("helvetica", "B", 16.5)
     title_h = pdf.multi_cell(174, 7, title, dry_run=True, output="HEIGHT")
@@ -147,10 +164,9 @@ def render(md_path: Path, out_path: Path) -> None:
                 pdf.multi_cell(0, 6, text)
                 pdf.set_text_color(*TEXT)
                 y = pdf.get_y() + 1
-                pdf.set_draw_color(*LINE)
-                pdf.set_line_width(0.25)
-                pdf.line(18, y, 192, y)
-                pdf.ln(3)
+                pdf.set_fill_color(*ACCENT)
+                pdf.rect(18, y + 0.4, 14, 0.9, "F")
+                pdf.ln(3.2)
             else:
                 pdf.ln(2)
                 pdf.set_font("helvetica", "B", 10)
@@ -223,7 +239,7 @@ def render(md_path: Path, out_path: Path) -> None:
                     text_align="LEFT",
                     line_height=6,
                     padding=2,
-                    borders_layout="ALL",
+                    borders_layout="HORIZONTAL_LINES",
                 ) as table:
                     for ri, row in enumerate(rows):
                         tr = table.row()
