@@ -1,0 +1,43 @@
+name: Jaa vuosiraportti
+description: Ilmoita organisaatiosi Roudarimanifestin vuosiraportti (sitoumus 9).
+title: "Vuosiraportti: [toimija] [vuosi]"
+labels: ["vuosiraportti"]
+body:
+  - type: input
+    id: org
+    attributes:
+      label: Toimija / organisaatio
+      description: Nimi samassa muodossa kuin allekirjoittajalistassa.
+    validations:
+      required: true
+  - type: dropdown
+    id: year
+    attributes:
+      label: Raportointivuosi
+      options:
+        - "2026"
+        - "2025"
+        - "2024"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Linkki vuosiraporttiin
+      description: Suora linkki julkaistuun raporttiin tai manifestisivun jakolinkki (#tila=..., koosta vuosiraportti ja kopioi jakolinkki). Myös sisäinen raportti käy, jos sitä saa jakaa.
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Keskeiset havainnot (vapaaehtoinen)
+      description: "Lyhyt yhteenveto: mikä toteutui hyvin, mikä jäi kehitykseen ensi vuodelle."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Vahvistus
+      options:
+        - label: Linkki on julkinen tai sen jakaminen tässä on sallittua.
+          required: true
