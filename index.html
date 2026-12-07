@@ -140,19 +140,28 @@
     .progress-track { min-width: 130px; }
   }
 
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+
   button {
     font: inherit;
     cursor: pointer;
-    border: 1px solid var(--line);
+    border: 1px solid #46536b;
     background: var(--card);
     color: var(--text);
     border-radius: 8px;
     padding: 7px 14px;
-    transition: background .15s, border-color .15s;
+    transition: background .15s, border-color .15s, color .15s;
   }
-  button:hover { background: var(--card2); border-color: var(--accent); }
+  button:hover { background: var(--card2); border-color: var(--accent); color: var(--accent); }
   .btn-ghost { padding: 5px 10px; font-size: .8rem; }
-  .btn-primary { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #14161a;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #ffbe5c; border-color: #ffbe5c; color: #14161a; }
 
   /* Intro */
   .intro {
