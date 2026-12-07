@@ -2,6 +2,8 @@
 
 *Sitoumus tapahtuma-alan reilummista työtavoista*
 
+**Roudari** tarkoittaa tässä manifestissa kaikkia tapahtumien parissa työskenteleviä: teknikoita, valaisijoita, äänittäjiä, tuottajia, freelancereita ja muita tapahtumien tekijöitä.
+
 ## Miksi tämä manifesti on olemassa
 
 Suomalainen tapahtuma-ala kasvaa ja tuo merkittävää arvoa yhteiskunnalle, mutta sen työtavat eivät ole kehittyneet samassa tahdissa. Alan keskustelussa esiin nousevat toistuvasti samat epäkohdat: puutteelliset kirjalliset työsopimukset, palkan ja työn vaativuuden välinen kuilu, sesonkien venyminen, palkatonta talkootyötä hyödyntävä toiminta sekä freelancereiden ja keikkalaisten heikko oikeusturva.
