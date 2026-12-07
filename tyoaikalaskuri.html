@@ -215,6 +215,7 @@
     <p class="hint">Nopea syöttö: <kbd>Enter</kbd> siirtyy seuraavaan kenttään (sisään → ulos → tauot → seuraavan päivän sisään), <kbd>↑</kbd>/<kbd>↓</kbd> liikkuu sarakkeessa päivittäin, <kbd>Shift</kbd>+<kbd>Enter</kbd> edelliseen kenttään.</p>
     <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
       <button class="btn-ghost" id="tsExport">Vie tila tiedostoon</button>
+      <button class="btn-ghost" id="tsClear">Tyhjennä laskuri</button>
       <a class="btn-ghost" href="templates/tyoaikakirjanpito.pdf" style="text-decoration:none; display:inline-block; color:var(--accent); border-color:var(--line);">Tulostettava pohja (PDF)</a>
     </div>
   </section>
@@ -535,6 +536,19 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("tsClear").addEventListener("click", function () {
+    if (!confirm("Tyhjennetäänkö laskurin tiedot? Kaikki kuukausien työaikasyötöt poistetaan. Sitoumusten tila ja allekirjoittajat säilyvät. Vie tila ensin tiedostoon, jos haluat varmuuskopion.")) return;
+    store.worktime = { active: "", months: {} };
+    persist();
+    var now = tsNow();
+    store.worktime.active = now;
+    document.getElementById("tsMonth").value = now;
+    document.getElementById("tsName").value = "";
+    document.getElementById("tsAgreedWeek").value = "";
+    document.getElementById("tsAgreedMonth").value = "";
+    tsBuild();
   });
 
   tsBuild();
