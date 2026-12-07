@@ -30,7 +30,7 @@ Lisät: ilta-/yö-/sunnuntailisät ja ylityö lasketaan TES:n mukaan myös keikk
 
 ## Työaika ja lepo
 
-Todelliset työajat kirjataan työaikakirjanpitoon (ks. `templates/tyoaikakirjanpito.md`). Vuorokausilepo vähintään 11 tuntia keikkojen välissä.
+Todelliset työajat kirjataan työaikakirjanpitoon (ks. `templates/tyoaikakirjanpito.pdf`). Vuorokausilepo vähintään 11 tuntia keikkojen välissä.
 
 ## Ehdot
 

@@ -26,7 +26,7 @@
 - ☐ Sähkö- ja aggregaattityöt: pätevät tekijät, RCD-suojaus
 - ☐ Liikenne ja kuormaus: erotettu jalankulkuväylät, heijastimet, yöaikaan valot
 - ☐ Väentungos ja sekajoukko: tekijöiden erottava tunniste (liivi/ranneke)
-- ☐ Sää- ja lämpöolosuhteet: ks. `templates/helleohje.md`
+- ☐ Sää- ja lämpöolosuhteet: ks. `templates/helleohje.pdf`
 - ☐ Vesi, wc, taukotila, ensiapupiste: sijainnit merkitty ja viestitty
 - ☐ Yöhön venyvät työt: palautumisaika, seuraavan päivän vuorot suunniteltu
 

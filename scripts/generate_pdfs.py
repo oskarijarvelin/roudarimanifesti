@@ -73,7 +73,7 @@ def strip_md(s: str) -> str:
 
 def render(md_path: Path, out_path: Path) -> None:
     lines = md_path.read_text(encoding="utf-8").splitlines()
-    pdf = TemplatePDF(md_path.name)
+    pdf = TemplatePDF(out_path.name)
     pdf.add_page()
     pdf.set_text_color(*TEXT)
 

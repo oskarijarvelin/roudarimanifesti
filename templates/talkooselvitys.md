@@ -28,7 +28,7 @@
 - Jokaisella talkoolaisella nimetty esihenkilö / kontakti: ☐
 - Ohje (tehtävät, tauot, vesi, wc, turvallisuus) jaettu **ennen talkoita**: ☐
 - Tauotus ja vesi/ruoka huolehdittu kuin palkallisilla: ☐
-- Palautetapa talkokokemuksista: ☐ (esim. sama kysely kuin `templates/hyvinvointikysely.md`)
+- Palautetapa talkokokemuksista: ☐ (esim. sama kysely kuin `templates/hyvinvointikysely.pdf`)
 
 ## 5. Päätökset ja seuranta
 
