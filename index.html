@@ -83,6 +83,7 @@
   }
   .progress-label { font-size: .85rem; color: var(--muted); white-space: nowrap; }
   .progress-label b { color: var(--text); }
+  .progress-actions { display: flex; gap: 6px; margin-left: auto; }
   .tier-progress {
     font-size: .75rem;
     color: var(--muted);
@@ -93,6 +94,14 @@
   }
   .tier-progress b { color: var(--accent2); }
   .tier-progress.dev b { color: var(--accent); }
+  @media (max-width: 640px) {
+    .progress-inner { gap: 8px; padding: 0 12px; }
+    .tier-progress { display: none; }
+    .progress-track { min-width: 130px; }
+    /* Mobiilissa painikkeet haitareiden yllä, oikealle tasattuna */
+    .progress-actions { order: -1; width: 100%; margin-left: 0; justify-content: flex-end; }
+    .progress-actions .btn-ghost { padding: 5px 8px; font-size: .74rem; }
+  }
 
   button {
     font: inherit;
@@ -448,8 +457,10 @@
     <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
     <span class="tier-progress">Perustaso: <b id="basePct">0 %</b></span>
     <span class="tier-progress dev">Tavoitetaso: <b id="devPct">0 %</b></span>
-    <button class="btn-ghost" id="btnToggleAll">Avaa kaikki</button>
-    <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
+    <span class="progress-actions">
+      <button class="btn-ghost" id="btnToggleAll">Avaa kaikki</button>
+      <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
+    </span>
   </div>
 </div>
 
