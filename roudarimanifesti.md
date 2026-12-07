@@ -16,6 +16,8 @@ Allekirjoittava toimija sitoutuu seuraaviin periaatteisiin ja käytäntöihin:
 
 Työsuhteen ehdot sovitaan kirjallisesti ennen ensimmäistäkään työvuoroa. Sopimuksesta ilmenee vähintään työn sisältö, palkka, työaika ja osapuolet. Suullista sovintoa ei käytetä työsuhteen perustana.
 
+Työn aloittamista edeltää lisäksi perehdytys, jossa tekijälle käydään läpi tehtävät, palkka ja työaika, leposäännöt, turvallisuusohjeet sekä palautekanavat. Jokainen uusi tekijä saa kirjallisen yhteenvedon oikeuksistaan ja ehoistaan.
+
 ### 2. Reilu palkka todelliseen työhön perustuen
 
 Palkka vastaa työn määrää, vaativuutta ja vastuuta. Lisävastuu, tiiminveto tai budjettivastuu neuvotellaan osaksi palkkaa. Ilta-, yö-, sunnuntai- ja ylityökorvaukset maksetaan lain ja soveltuvan työehtosopimuksen mukaisesti, myös keikka- ja määräaikaissopimuksilla työskenteleville.

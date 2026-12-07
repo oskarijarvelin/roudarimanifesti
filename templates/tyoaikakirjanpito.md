@@ -1,25 +1,65 @@
 # Työaikakirjanpitopohja ja lepoaikaseuranta
 
-> Manifestin sitoumus 3: lepoaikarikkeiden (11 h/vrk, 35 h/vko) tavoite on 0. Tämä pohja toimii taulukkolaskennassa tai paperilla; sama rakenne soveltuu myös keikkalaisille.
+> Manifestin sitoumus 3: lepoaikarikkeiden (11 h/vrk, 35 h/vko) tavoite on 0. Yksi sivu = yksi tekijä = yksi kuukausi. Web-versiossa (index.html, Työaikalaskuri) tunnit ja lepoajat lasketaan automaattisesti.
 
-## Vuoroselvitys
+## Kuukausikirjanpito
 
-| Päivä | Tekijä | Rooli | Aloitus | Lopetus | Tauot | Työtunnit | Lepo ennen seuraavaa vuoroa (h) | Rike? | Ylityö | Suostumus kirjallinen |
-|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |
+Tekijä: _______________  |  Kuukausi: _______________
 
-## Viikkokooste
+Sovittu työaika: __________ h/vko  tai  __________ h/kk
 
-| Viikko | Yhteensä työtunnit | Lepo 35 h/vko toteutui | Rikkeet | Toimenpide |
-|---|---|---|---|---|
-|  |  | Kyllä/Ei |  |  |
+| Pvm | Sisään | Ulos | Tauot (h) | Tunnit (h) | Lepo edellisestä (h) | Huomiot |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 |  |  |  |  |  |  |
+| 2 |  |  |  |  |  |  |
+| 3 |  |  |  |  |  |  |
+| 4 |  |  |  |  |  |  |
+| 5 |  |  |  |  |  |  |
+| 6 |  |  |  |  |  |  |
+| 7 |  |  |  |  |  |  |
+| 8 |  |  |  |  |  |  |
+| 9 |  |  |  |  |  |  |
+| 10 |  |  |  |  |  |  |
+| 11 |  |  |  |  |  |  |
+| 12 |  |  |  |  |  |  |
+| 13 |  |  |  |  |  |  |
+| 14 |  |  |  |  |  |  |
+| 15 |  |  |  |  |  |  |
+| 16 |  |  |  |  |  |  |
+| 17 |  |  |  |  |  |  |
+| 18 |  |  |  |  |  |  |
+| 19 |  |  |  |  |  |  |
+| 20 |  |  |  |  |  |  |
+| 21 |  |  |  |  |  |  |
+| 22 |  |  |  |  |  |  |
+| 23 |  |  |  |  |  |  |
+| 24 |  |  |  |  |  |  |
+| 25 |  |  |  |  |  |  |
+| 26 |  |  |  |  |  |  |
+| 27 |  |  |  |  |  |  |
+| 28 |  |  |  |  |  |  |
+| 29 |  |  |  |  |  |  |
+| 30 |  |  |  |  |  |  |
+| 31 |  |  |  |  |  |  |
+
+**Kuukauden työtunnit:** __________ h  |  **Yö- ja sunnuntaitunnit:** __________ h  |  **Ylityötunnit:** __________ h  |  **Lepoaikarikkeet:** __________ (tavoite 0)
 
 ## Säännöt, jotka pohja valvoo
 
 1. **Vuorokausilepo:** viimeisen työvuoron päättymisestä seuraavan alkamiseen vähintään **11 tuntia**. Jos lepo < 11 h, merkitse rike ja sovita lisälepo.
 2. **Viikkolepo:** jokaiselle 7 päivän jaksoon vähintään **35 tunnin yhtäjaksoinen lepo**.
 3. **Ylityö:** vain kirjallisella suostumuksella, joka on annettu ennen työn tekemistä; korvaukset TES:n mukaan.
-4. **Keikkalaiset:** myös kertakeikat kirjataan — sama lomake riittää.
+4. **Keikkalaiset:** myös kertakeikat kirjataan — sama pohja riittää.
+
+## Viikkokooste
+
+| Viikko | Työtunnit | Sovittu työaika | Erotus | Lepo 35 h toteutui | Rikkeet | Toimenpide |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  | Kyllä / Ei |  |  |
+|  |  |  |  | Kyllä / Ei |  |  |
+|  |  |  |  | Kyllä / Ei |  |  |
+|  |  |  |  | Kyllä / Ei |  |  |
+|  |  |  |  | Kyllä / Ei |  |  |
 
 ## Kausiraportti (tehdään kauden päätteeksi)
 

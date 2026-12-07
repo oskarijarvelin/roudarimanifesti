@@ -38,6 +38,7 @@ CHAR_MAP = {
     "⚠️": "(!)",
     "⚠": "(!)",
     "️": "",  # variation selector
+    "€": "EUR",
     "☑": "[x]",
     "☐": "( )",
     "✕": "x",
@@ -61,8 +62,20 @@ def sanitize(s: str) -> str:
 
 
 def fillable(s: str) -> str:
-    """Muuttaa [täydennyskohdat] alleviivatuiksi kentiksi (fpdf2-markdown)."""
-    return re.sub(r"\[([^\]\n]{1,60})\]", r"-- \1 --", s)
+    """Muuttaa täydennyskohdat realistisiksi kirjoituskentiksi (fpdf2-markdown).
+
+    [vihje]  -> alleviivattu kenttä, jossa vihje + kirjoitustilaa (~3 cm)
+    ___      -> tyhjä alleviivattu kenttä (~3 cm)
+    """
+    def repl(m):
+        hint = m.group(1)
+        # Kenttä vihjeineen: noin 26 merkin kokonaisleveys, vihje + tilaa kirjoittaa
+        pad = 0 if len(hint) >= 26 else max(6, 26 - len(hint))
+        tail = (" " + "\u00a0" * pad) if pad else ""
+        return "-- " + hint + tail + " --"
+    s = re.sub(r"\[([^\]\n]{1,60})\]", repl, s)
+    s = re.sub(r"_{3,}", "--" + "\u00a0" * 30 + "--", s)
+    return s
 
 
 def strip_md(s: str) -> str:
@@ -129,6 +142,30 @@ def draw_band(pdf: TemplatePDF, title: str) -> None:
     pdf.set_text_color(*TEXT)
 
 
+def peek_block(lines: list[str], i: int) -> tuple[str, int]:
+    """Palauttaa (tyyppi, arvioitu korkeus mm) seuraavasta sisältölohkosta."""
+    j = i
+    while j < len(lines) and (not lines[j].strip() or lines[j].strip() == "---"):
+        j += 1
+    if j >= len(lines):
+        return ("none", 0)
+    line = lines[j]
+    if line.strip().startswith("|"):
+        rows = 0
+        while j < len(lines) and lines[j].strip().startswith("|"):
+            if not all(re.fullmatch(r":?-{3,}:?", c.strip()) for c in [x.strip() for x in lines[j].strip().strip("|").split("|")]):
+                rows += 1
+            j += 1
+        return ("table", rows)
+    if line.lstrip().startswith(">"):
+        n = 0
+        while j < len(lines) and lines[j].lstrip().startswith(">"):
+            n += 1
+            j += 1
+        return ("quote", n * 5 + 8)
+    return ("other", 0)
+
+
 def render(md_path: Path, out_path: Path) -> None:
     lines = md_path.read_text(encoding="utf-8").splitlines()
     pdf = TemplatePDF(out_path.name)
@@ -147,6 +184,20 @@ def render(md_path: Path, out_path: Path) -> None:
         m = re.match(r"^(#{1,3})\s+(.*)$", line)
         if m:
             level, text = len(m.group(1)), sanitize(strip_md(m.group(2)))
+            # Otsikko ei jää yksin sivun pohjalle: varataan tila myös
+            # seuraavan lohkon alulle (taulukon otsikkorivi + 2 riviä)
+            nbt, nbrows = peek_block(lines, i + 1)
+            # Taulukko siirretään ehyenä seuraavalle sivulle (est < 240),
+            # joten otsikon on mauduttava sen kanssa samalle sivulle
+            table_need = min(nbrows * 10 + 10, 200) if nbt == "table" else 0
+            if level == 1:
+                need = 25
+            elif level == 2:
+                need = 30 + table_need
+            else:
+                need = 22 + table_need
+            if pdf.will_page_break(need):
+                pdf.add_page()
             if level == 1 and not title_done:
                 draw_band(pdf, m.group(2))
                 title_done = True
@@ -184,6 +235,8 @@ def render(md_path: Path, out_path: Path) -> None:
             text = sanitize(fillable(strip_md(" ".join(q for q in quote if q))))
             pdf.set_font("helvetica", "I", 8.8)
             qh = pdf.multi_cell(0, 4.8, text, dry_run=True, output="HEIGHT")
+            if pdf.will_page_break(qh + 10):
+                pdf.add_page()
             y0 = pdf.get_y()
             pdf.set_fill_color(*QUOTE_BG)
             pdf.rect(18, y0 - 2.5, 174, qh + 5, "F")
@@ -215,11 +268,19 @@ def render(md_path: Path, out_path: Path) -> None:
                     [c + "\n\n" if re.search(r"allekirjoitus", c, re.I) else c for c in r]
                     for r in rows
                 ]
-                pdf.set_font("helvetica", "", 8.6)
+                pdf.set_font("helvetica", "", 7.6 if len(rows) >= 10 else 8.6)
                 pdf.set_draw_color(*LINE)
                 pdf.set_line_width(0.2)
                 pdf.set_text_color(*TEXT)
                 pdf.set_fill_color(255, 255, 255)
+                # Iso taulukko (ruudukko) renderöidään kompaktisti;
+                # taulukko ei ala ilman tilaa otsikkoriville + kahdelle riville,
+                # kokonaan mahtuva taulukko siirretään ehyenä seuraavalle sivulle
+                big = len(rows) >= 10
+                est = len(rows) * (5.4 if big else 10) + 10
+                threshold = 34 if est >= 240 else est
+                if pdf.will_page_break(threshold):
+                    pdf.add_page()
                 # Sarakkeiden leveydet: 2 saraketta -> puoliksi,
                 # muuten sisällön pituuden mukaan
                 if ncols == 2:
@@ -237,8 +298,8 @@ def render(md_path: Path, out_path: Path) -> None:
                 with pdf.table(
                     col_widths=col_widths,
                     text_align="LEFT",
-                    line_height=6,
-                    padding=2,
+                    line_height=4.1 if big else 6,
+                    padding=0.7 if big else 2,
                     borders_layout="HORIZONTAL_LINES",
                 ) as table:
                     for ri, row in enumerate(rows):
@@ -246,7 +307,14 @@ def render(md_path: Path, out_path: Path) -> None:
                         if ri == 0:
                             tr.style = head_style
                         for cell in row:
-                            tr.cell(sanitize(strip_md(cell)))
+                            plain = sanitize(strip_md(cell))
+                            if ri > 0 and not big and re.fullmatch(r"\[[^\]]{1,60}\]", cell.strip()):
+                                # Vihjesolu = täyttökenttä: vihje + tyhjä rivi kirjoitustilaa
+                                plain += "\n"
+                            # Tyhjät solut saavat kirjoituskorkeuden (pienissä lomaketaulukoissa)
+                            if not big:
+                                plain = plain if cell else "\n"
+                            tr.cell(plain)
                 pdf.ln(3.5)
             continue
 

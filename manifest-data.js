@@ -48,10 +48,19 @@ window.MANIFEST_DATA = {
         {
           label: "Määritellään, kuka organisaatiossa tekee ja hyväksyy sopimukset",
           level: "base",
-          outcome: "Kirjallinen roolijako: kuten laatii sopimukset, kuka hyväksyy ja kuka voi sitoa organisaation.",
+          outcome: "Kirjallinen roolijako: kuka laatii sopimukset, kuka hyväksyy ja kuka voi sitoa organisaation.",
           evidence: "Roolijako kirjattu henkilöstöohjeeseen tai toimintaohjeeseen.",
           owner: "Toiminnanjohtaja",
           cadence: "Kertaluontoinen, tarkistetaan roolimuutosten yhteydessä"
+        },
+        {
+          label: "Perehdytys käydään läpi jokaisen uuden tekijän kanssa",
+          level: "base",
+          outcome: "Perehdytys, jossa käydään läpi sopimuksen ehdot, palkka ja työaika, leposäännöt, turvallisuus sekä palautekanavat; tekijälle annetaan oikeusheet.",
+          evidence: "Perehdytysviestit ja oikeusheet arkistoituna; uusi tekijä osaa nimetä ehtonsa ja oikeutensa.",
+          owner: "HR / esihenkilö",
+          cadence: "Jokainen uusi tekijä",
+          template: "templates/perehdytysviesti.pdf"
         },
         {
           label: "Dokumentoitu rekrytointi- ja keikkavarausprosessi, jossa sopimus on ainoa aloitusehto",
