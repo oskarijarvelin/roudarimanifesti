@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Työaikalaskuri – Roudarimanifesti</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --bg2: #151a21;
+    --card: #1a2029;
+    --card2: #212936;
+    --line: #2c3543;
+    --text: #e8e6e1;
+    --muted: #9aa4b2;
+    --accent: #f5a623;
+    --accent2: #4fc3f7;
+    --ok: #6fce7e;
+    --danger: #e2606b;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 34px 20px 26px;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% -20%, rgba(245,166,35,.18), transparent),
+      var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .logo { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .hero h1 { font-size: 1.5rem; margin: 0; }
+  .hero .back { color: var(--muted); font-size: .9rem; text-decoration: none; }
+  .hero .back:hover { color: var(--accent); }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-top: 26px;
+  }
+  .panel h2 { margin: 0 0 6px; font-size: 1.2rem; color: var(--accent); }
+  .panel > p { font-size: .9rem; color: var(--muted); margin: 0 0 14px; }
+  .hint { font-size: .78rem; color: var(--muted); margin: 10px 0 0; }
+  kbd {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-family: inherit;
+    font-size: .72rem;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 14px;
+  }
+  button:hover { background: var(--card2); border-color: var(--accent); }
+  .btn-ghost { padding: 5px 10px; font-size: .8rem; }
+
+  .ts-controls { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ts-controls label { font-size: .78rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .ts-controls input {
+    font: inherit;
+    font-size: .85rem;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 9px;
+    color-scheme: dark;
+    width: 140px;
+  }
+  .ts-controls input:focus { outline: none; border-color: var(--accent); }
+
+  .ts-summary { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ts-chip {
+    font-size: .78rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    background: var(--bg2);
+    color: var(--muted);
+  }
+  .ts-chip b { color: var(--text); }
+  .ts-chip.warn { border-color: var(--danger); color: var(--danger); }
+  .ts-chip.warn b { color: var(--danger); }
+
+  table.ts-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  table.ts-table th {
+    text-align: left;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--card);
+  }
+  table.ts-table td { padding: 3px 8px; border-bottom: 1px solid var(--line); }
+  table.ts-table input {
+    font: inherit;
+    font-size: .8rem;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 5px;
+    padding: 3px 6px;
+    width: 86px;
+    color-scheme: dark;
+  }
+  table.ts-table input[type="number"] { width: 64px; }
+  table.ts-table input:focus { outline: none; border-color: var(--accent); background: var(--card2); }
+  td.ts-num, th.ts-num { text-align: right; }
+  td.ts-warn { color: var(--danger); font-size: .75rem; }
+  td.ts-ok { color: var(--ok); font-size: .75rem; }
+  tr.ts-row-warn td { background: rgba(226, 96, 107, .08); }
+
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <a class="logo" href="index.html" style="font-weight:800; color:var(--accent); font-size:1.05rem;">ROUDARI<span style="color:var(--text)">MANIFESTI</span></a>
+    <h1>Työaikalaskuri</h1>
+  </div>
+  <a class="back" href="index.html">← Manifesti ja edistymisen seuranta</a>
+</header>
+
+<div class="wrap">
+  <section class="panel">
+    <h2>Kuukausikirjanpito</h2>
+    <p>Merkitse sisään-, ulos- ja taukoajat: laskuri laskee päivä-, viikko- ja kuukausitunnit sekä lepoajat automaattisesti ja varoittaa, kun vuorokausilepo (11 h), viikkolepo (35 h) tai sovittu työaika ylittyy.</p>
+    <div class="ts-controls">
+      <label>Tekijä<input type="text" id="tsName" placeholder="nimi" /></label>
+      <label>Kuukausi<input type="month" id="tsMonth" /></label>
+      <label>Sovittu työaika (h/vko)<input type="number" id="tsAgreedWeek" step="0.5" min="0" placeholder="esim. 40" /></label>
+      <label>Sovittu työaika (h/kk)<input type="number" id="tsAgreedMonth" step="0.5" min="0" placeholder="esim. 160" /></label>
+    </div>
+    <div class="ts-summary" id="tsSummary"></div>
+    <div style="overflow-x: auto">
+      <table class="ts-table">
+        <thead>
+          <tr>
+            <th>Pvm</th><th>Sisään</th><th>Ulos</th><th>Tauot (h)</th>
+            <th class="ts-num">Tunnit (h)</th><th class="ts-num">Lepo edellisestä (h)</th><th>Tila</th>
+          </tr>
+        </thead>
+        <tbody id="tsBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">Nopea syöttö: <kbd>Enter</kbd> siirtyy seuraavaan kenttään (sisään → ulos → tauot → seuraavan päivän sisään), <kbd>↑</kbd>/<kbd>↓</kbd> liikkuu sarakkeessa päivittäin, <kbd>Shift</kbd>+<kbd>Enter</kbd> edelliseen kenttään.</p>
+    <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn-ghost" id="tsExport">Vie tila tiedostoon</button>
+      <a class="btn-ghost" href="templates/tyoaikakirjanpito.pdf" style="text-decoration:none; display:inline-block; color:var(--accent); border-color:var(--line);">Tulostettava pohja (PDF)</a>
+    </div>
+  </section>
+
+  <footer>
+    Data tallentuu selaimeen ja on yhteistä manifestin seurantasivun (index.html) tilan viennin kanssa.
+    <br/>Roudarimanifesti · Sitoumus tapahtuma-alan reilummista työtavoista
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "roudarimanifesti-v2";
+  var store;
+  try {
+    store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {};
+  } catch (e) { store = {}; }
+  store.tasks = store.tasks || {};
+  store.open = store.open || [];
+  store.sigs = store.sigs || [];
+  if (!store.worktime || typeof store.worktime !== "object") store.worktime = { active: "", months: {} };
+  if (!store.worktime.months) store.worktime.months = {};
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  var TS_DAYS = ["su", "ma", "ti", "ke", "to", "pe", "la"];
+
+  function tsNow() {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m;
+  }
+  function tsMonthData() {
+    var key = store.worktime.active || tsNow();
+    if (!store.worktime.months[key]) store.worktime.months[key] = { name: "", aw: "", am: "", rows: {} };
+    return store.worktime.months[key];
+  }
+  function tsToMin(v) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(v || "");
+    if (!m) return null;
+    var min = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    return (min >= 0 && min < 1440) ? min : null;
+  }
+  function tsFmt(h) {
+    if (h === null || h === undefined || isNaN(h)) return "";
+    return h.toFixed(h >= 100 ? 0 : 1).replace(".", ",");
+  }
+  function tsIsoWeek(y, mo, d) {
+    var date = new Date(y, mo - 1, d);
+    var day = (date.getDay() + 6) % 7;
+    date.setDate(date.getDate() - day + 3);
+    var firstThu = new Date(date.getFullYear(), 0, 4);
+    var fday = (firstThu.getDay() + 6) % 7;
+    firstThu.setDate(firstThu.getDate() - fday + 3);
+    return 1 + Math.round((date - firstThu) / (7 * 864e5));
+  }
+  function tsDaysInMonth(key) {
+    var p = key.split("-");
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10), 0).getDate();
+  }
+
+  var tsBody = document.getElementById("tsBody");
+  var tsRefs = [];
+
+  function tsBuild() {
+    var md = tsMonthData();
+    var key = store.worktime.active || tsNow();
+    var p = key.split("-");
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10);
+    var days = tsDaysInMonth(key);
+    tsRefs = [];
+    tsBody.innerHTML = "";
+    for (var d = 1; d <= days; d++) {
+      var date = new Date(y, mo - 1, d);
+      var tr = document.createElement("tr");
+      var r = md.rows[d] || {};
+      if (!md.rows[d]) md.rows[d] = r;
+      tr.innerHTML =
+        '<td><b>' + d + '.</b> ' + TS_DAYS[date.getDay()] + '</td>' +
+        '<td><input type="time" data-d="' + d + '" data-f="s" value="' + (r.s || "") + '"></td>' +
+        '<td><input type="time" data-d="' + d + '" data-f="e" value="' + (r.e || "") + '"></td>' +
+        '<td><input type="number" data-d="' + d + '" data-f="b" step="0.25" min="0" value="' + (r.b || "") + '"></td>' +
+        '<td class="ts-num" data-out="h-' + d + '"></td>' +
+        '<td class="ts-num" data-out="r-' + d + '"></td>' +
+        '<td data-out="w-' + d + '"></td>';
+      tsBody.appendChild(tr);
+      tsRefs.push({
+        d: d,
+        tr: tr,
+        h: tr.querySelector('[data-out="h-' + d + '"]'),
+        r: tr.querySelector('[data-out="r-' + d + '"]'),
+        w: tr.querySelector('[data-out="w-' + d + '"]')
+      });
+    }
+    tsRecalc();
+  }
+
+  function tsRecalc() {
+    var md = tsMonthData();
+    var key = store.worktime.active || tsNow();
+    var p = key.split("-");
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10);
+    var days = tsDaysInMonth(key);
+    var agreedWeek = parseFloat(String(md.aw).replace(",", ".")) || null;
+    var agreedMonth = parseFloat(String(md.am).replace(",", ".")) || null;
+
+    var shifts = [];
+    var restViolations = 0;
+    tsRefs.forEach(function (ref) {
+      var r = md.rows[ref.d] || {};
+      var s = tsToMin(r.s), e = tsToMin(r.e);
+      var b = parseFloat(String(r.b).replace(",", ".")) || 0;
+      var hours = null;
+      if (s !== null && e !== null) {
+        var dur = (e - s + 1440) % 1440 - b * 60;
+        if (dur < 0) {
+          ref.h.textContent = "";
+          ref._hours = null;
+          ref._badDur = true;
+          return;
+        }
+        hours = dur / 60;
+        ref.h.textContent = tsFmt(hours);
+        ref._hours = hours;
+        ref._badDur = false;
+        shifts.push({
+          d: ref.d,
+          start: (ref.d - 1) * 1440 + s,
+          end: (ref.d - 1) * 1440 + s + Math.max(dur, 0) + b * 60
+        });
+      } else {
+        ref.h.textContent = "";
+        ref._hours = null;
+        ref._badDur = false;
+      }
+    });
+
+    var prev = null;
+    tsRefs.forEach(function (ref) {
+      var shift = null;
+      for (var i = 0; i < shifts.length; i++) {
+        if (shifts[i].d === ref.d) { shift = shifts[i]; break; }
+      }
+      if (shift && prev && prev.d !== shift.d) {
+        var restH = (shift.start - prev.end) / 60;
+        ref.r.textContent = tsFmt(restH);
+        if (restH < 0) {
+          ref.w.textContent = "Vuorot päällekkäin";
+          ref.tr.classList.add("ts-row-warn");
+          ref.w.className = "ts-warn";
+          restViolations++;
+        } else if (restH < 11) {
+          ref.w.textContent = "Lepo " + tsFmt(restH) + " h < 11 h";
+          ref.tr.classList.add("ts-row-warn");
+          ref.w.className = "ts-warn";
+          restViolations++;
+        } else {
+          ref.w.textContent = "OK";
+          ref.tr.classList.remove("ts-row-warn");
+          ref.w.className = "ts-ok";
+        }
+      } else if (shift) {
+        ref.r.textContent = "";
+        ref.w.textContent = "";
+        ref.tr.classList.remove("ts-row-warn");
+      } else {
+        ref.h.textContent = "";
+        ref.r.textContent = "";
+        ref.w.textContent = "";
+        ref.tr.classList.remove("ts-row-warn");
+      }
+      if (shift) prev = shift;
+    });
+
+    var weeks = {};
+    tsRefs.forEach(function (ref) {
+      if (!ref._hours) return;
+      var wk = tsIsoWeek(y, mo, ref.d);
+      if (!weeks[wk]) weeks[wk] = { total: 0, days: [], minStart: null, maxEnd: null };
+      weeks[wk].total += ref._hours;
+      var s = tsToMin(md.rows[ref.d].s);
+      var e = tsToMin(md.rows[ref.d].e);
+      var start = (ref.d - 1) * 1440 + s;
+      var end = start + (e - s + 1440) % 1440;
+      weeks[wk].days.push(ref.d);
+      weeks[wk].minStart = weeks[wk].minStart === null ? start : Math.min(weeks[wk].minStart, start);
+      weeks[wk].maxEnd = weeks[wk].maxEnd === null ? end : Math.max(weeks[wk].maxEnd, end);
+    });
+    var monthTotal = 0, overtime = 0, weekWarnings = 0, weekChips = [];
+    Object.keys(weeks).sort(function (a, b) { return a - b; }).forEach(function (wk) {
+      var w = weeks[wk];
+      w.total = Math.round(w.total * 100) / 100;
+      monthTotal += w.total;
+      var over = agreedWeek !== null ? Math.max(0, w.total - agreedWeek) : 0;
+      overtime += over;
+      var first = w.days[0], last = w.days[w.days.length - 1];
+      var gaps = [];
+      if (first > 1) gaps.push(w.minStart / 60);
+      var prevEnd = null;
+      w.days.forEach(function (dd) {
+        var s = tsToMin(md.rows[dd].s);
+        var e = tsToMin(md.rows[dd].e);
+        var start = (dd - 1) * 1440 + s;
+        var end = start + (e - s + 1440) % 1440;
+        if (prevEnd !== null) gaps.push((start - prevEnd) / 60);
+        prevEnd = end;
+      });
+      if (last < days) gaps.push((days * 1440 - w.maxEnd) / 60);
+      var longest = gaps.length ? Math.max.apply(null, gaps) : null;
+      var label = "V" + wk + ": <b>" + tsFmt(w.total) + " h</b>";
+      var warnTxt = "";
+      if (over > 0) warnTxt += " (ylityö +" + tsFmt(over) + " h)";
+      if (longest !== null && longest < 35) {
+        warnTxt += " (viikkolepo " + tsFmt(longest) + " h < 35 h)";
+        weekWarnings++;
+      }
+      weekChips.push({ label: label, warn: !!warnTxt, detail: warnTxt });
+    });
+    monthTotal = Math.round(monthTotal * 100) / 100;
+
+    var sum = document.getElementById("tsSummary");
+    var chips = [];
+    chips.push({ label: "Kuukausi: <b>" + tsFmt(monthTotal) + " h</b>" + (agreedMonth !== null ? " / sovittu " + tsFmt(agreedMonth) + " h" : ""), warn: agreedMonth !== null && monthTotal > agreedMonth });
+    if (agreedMonth !== null && monthTotal > agreedMonth) {
+      chips.push({ label: "Kuukausiylityö: <b>+" + tsFmt(monthTotal - agreedMonth) + " h</b>", warn: true });
+    }
+    if (agreedWeek !== null) {
+      chips.push({ label: "Ylityöt yhteensä: <b>" + tsFmt(overtime) + " h</b>", warn: overtime > 0 });
+    }
+    chips.push({ label: "Lepoaikarikkeet (11 h): <b>" + restViolations + "</b>", warn: restViolations > 0 });
+    chips.push({ label: "Viikkolepo-ongelmat (35 h): <b>" + weekWarnings + "</b>", warn: weekWarnings > 0 });
+    sum.innerHTML = chips.map(function (c) {
+      return '<span class="ts-chip' + (c.warn ? " warn" : "") + '">' + c.label + "</span>";
+    }).join("") + weekChips.filter(function (c) { return c.warn; }).map(function (c) {
+      return '<span class="ts-chip warn">' + c.label + c.detail + "</span>";
+    }).join("");
+
+    persist();
+  }
+
+  var tsMonthEl = document.getElementById("tsMonth");
+  var md0 = tsMonthData();
+  tsMonthEl.value = store.worktime.active || tsNow();
+  document.getElementById("tsName").value = md0.name || "";
+  document.getElementById("tsAgreedWeek").value = md0.aw || "";
+  document.getElementById("tsAgreedMonth").value = md0.am || "";
+
+  document.getElementById("tsName").addEventListener("input", function () {
+    tsMonthData().name = this.value; persist();
+  });
+  tsMonthEl.addEventListener("change", function () {
+    if (!this.value) return;
+    store.worktime.active = this.value;
+    tsMonthData();
+    document.getElementById("tsName").value = tsMonthData().name || "";
+    document.getElementById("tsAgreedWeek").value = tsMonthData().aw || "";
+    document.getElementById("tsAgreedMonth").value = tsMonthData().am || "";
+    persist();
+    tsBuild();
+  });
+  ["tsAgreedWeek", "tsAgreedMonth"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () {
+      var md = tsMonthData();
+      if (id === "tsAgreedWeek") md.aw = this.value; else md.am = this.value;
+      tsRecalc();
+    });
+  });
+  tsBody.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (!t.dataset || !t.dataset.d) return;
+    var md = tsMonthData();
+    var d = t.dataset.d;
+    if (!md.rows[d]) md.rows[d] = {};
+    md.rows[d][t.dataset.f] = t.value;
+    tsRecalc();
+  });
+
+  /* Nopea kenttäliikkuminen: Enter = seuraava kenttä, Shift+Enter = edellinen,
+     ylä/ alas -nuolet = sama sarake edellinen/seuraava päivä */
+  function tsInputs() {
+    return Array.prototype.slice.call(tsBody.querySelectorAll("input"));
+  }
+  tsBody.addEventListener("keydown", function (ev) {
+    var t = ev.target;
+    if (t.tagName !== "INPUT") return;
+    var inputs = tsInputs();
+    var idx = inputs.indexOf(t);
+    var next = null;
+    if (ev.key === "Enter") {
+      next = inputs[idx + (ev.shiftKey ? -1 : 1)];
+    } else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      next = inputs[idx + (ev.key === "ArrowDown" ? 3 : -3)];
+    } else {
+      return;
+    }
+    if (ev.key === "Enter") ev.preventDefault();
+    if (next) next.focus();
+  });
+
+  document.getElementById("tsExport").addEventListener("click", function () {
+    var payload = {
+      app: "roudarimanifesti",
+      exported: new Date().toISOString(),
+      tasks: store.tasks,
+      sigs: store.sigs,
+      worktime: store.worktime
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "roudarimanifesti-tila-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  });
+
+  tsBuild();
+})();
+</script>
+</body>
+</html>

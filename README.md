@@ -34,7 +34,7 @@ Seurantaominaisuudet:
 - **Aloita tästä** -osio vie työnantajan neljän askeleen polkuun (käsikirja, työkalupakki, itsearviointi, allekirjoittaminen).
 - Jokaisen tehtävän alta löytyvät tulos, todiste, vastuurooli ja aikataulu, sekä linkki valmiiseen pohjaan `templates/`-kansiosta.
 - Ruksittuun tehtävään voi kirjata toteutumispäivän ja vastuuhenkilön.
-- **Työaikalaskuri:** yhden tekijän kuukausikirjanpito — laskuri laskee päivä-, viikko- ja kuukausitunnit sekä lepoajat automaattisesti ja varoittaa, kun vuorokausilepo (11 h), viikkolepo (35 h) tai sovittu työaika (h/vko tai h/kk) ylittyy.
+- **Työaikalaskuri** (omalla sivullaan `tyoaikalaskuri.html`): yhden tekijän kuukausikirjanpito — laskuri laskee päivä-, viikko- ja kuukausitunnit sekä lepoajat automaattisesti ja varoittaa, kun vuorokausilepo (11 h), viikkolepo (35 h) tai sovittu työaika (h/vko tai h/kk) ylittyy. Kenttien välillä siirrytään Enterillä ja nuolilla.
 - **Vie tila tiedostoon / tuo tila tiedostosta:** edistymisen varmuuskopio ja siirto koneelta toiselle (sisältää työaikalaskurin).
 - **Kopioi jakolinkki:** tila voidaan jakaa sisäisesti linkkinä.
 - **Koosta vuosiraportti:** tulostettava kooste toteutuneista tehtävistä ja mittareista (situsointi 9:n vuosiselvitys).
