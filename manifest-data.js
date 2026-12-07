@@ -34,7 +34,7 @@ window.MANIFEST_DATA = {
           evidence: "Vahvistetut mallit arkistoitu ja käytössä jokaisessa uudessa työsuhteessa.",
           owner: "HR / toiminnanjohtaja",
           cadence: "Kertaluontoinen, mallit tarkistetaan vuosittain",
-          template: "templates/tyosopimusmalli.md"
+          template: "templates/tyosopimusmalli.pdf"
         },
         {
           label: "Sopimuksen pakolliset kohdat tarkistetaan jokaisessa sopimuksessa",
@@ -43,7 +43,7 @@ window.MANIFEST_DATA = {
           evidence: "Tarkistuslista käytössä; allekirjoitetut sopimukset sisältävät kaikki kohdat.",
           owner: "HR / sopimusten tekijä",
           cadence: "Jokainen uusi sopimus",
-          template: "templates/tyosopimusmalli.md"
+          template: "templates/tyosopimusmalli.pdf"
         },
         {
           label: "Määritellään, kuka organisaatiossa tekee ja hyväksyy sopimukset",
@@ -135,7 +135,7 @@ window.MANIFEST_DATA = {
           evidence: "Kirjanpito + kausiraportti lepoaikarikkeistä (tavoite: 0).",
           owner: "HR / esihenkilöt",
           cadence: "Jatkuva, kausiraportti kauden päätteeksi",
-          template: "templates/tyoaikakirjanpito.md"
+          template: "templates/tyoaikakirjanpito.pdf"
         },
         {
           label: "Sovitaan ylityöneuvottelukäytäntö ja lepoaikojen seuranta tuotannossa",
@@ -181,7 +181,7 @@ window.MANIFEST_DATA = {
           evidence: "Selvitys ajantasalla; tarkistettu vuosittain.",
           owner: "Talous / juridiikka",
           cadence: "Kertaluontoinen, vuosittainen tarkistus",
-          template: "templates/talkooselvitys.md"
+          template: "templates/talkooselvitys.pdf"
         },
         {
           label: "Laaditaan talkoolaisille kohtelun ja ohjauksen perusohje",
@@ -190,7 +190,7 @@ window.MANIFEST_DATA = {
           evidence: "Ohje jaettu jokaiselle talkoolaiselle ennen talkoiden alkua.",
           owner: "Vapaaehtoistoiminnan koordinaattori",
           cadence: "Ennen jokaista talkotapahtumaa",
-          template: "templates/talkooselvitys.md"
+          template: "templates/talkooselvitys.pdf"
         },
         {
           label: "Arvioidaan vuosittain, mitkä talkoitehtävät pitäisi muuttaa palkallisiksi",
@@ -221,7 +221,7 @@ window.MANIFEST_DATA = {
           evidence: "Kyselylinkki + vastausaktiivisuusraportti (tavoite: yli 60 %).",
           owner: "HR / esihenkilöt",
           cadence: "Vuosittain",
-          template: "templates/hyvinvointikysely.md"
+          template: "templates/hyvinvointikysely.pdf"
         },
         {
           label: "Laajennetaan seuranta freelancereihin ja säännöllisiin keikkakumppaneihin",
@@ -312,7 +312,7 @@ window.MANIFEST_DATA = {
           evidence: "Pohja käytössä jokaisessa tuotannossa.",
           owner: "Tuotantopäällikkö",
           cadence: "Kertaluontoinen; pohja täytetään joka tuotannolle",
-          template: "templates/riskienarviointi.md"
+          template: "templates/riskienarviointi.pdf"
         },
         {
           label: "Laaditaan helle- ja sääolosuhdeohje tauotuksineen",
@@ -321,7 +321,7 @@ window.MANIFEST_DATA = {
           evidence: "Ohje julkaistu ja viestitty tuotantotiimeille.",
           owner: "Työturvallisuusvastuuhenkilö",
           cadence: "Kertaluontoinen, tarkistetaan vuosittain ennen kautta",
-          template: "templates/helleohje.md"
+          template: "templates/helleohje.pdf"
         },
         {
           label: "Nimetään turvallisuusvastuu jokaiseen tapahtumaan",
@@ -358,7 +358,7 @@ window.MANIFEST_DATA = {
           evidence: "Sopimusmalli päivitetty; sopimuksissa liite käytössä.",
           owner: "Talous / juridiikka",
           cadence: "Kertaluontoinen; liite jokaisessa uudessa sopimuksessa",
-          template: "templates/alihankintaliite.md"
+          template: "templates/alihankintaliite.pdf"
         },
         {
           label: "Keskustellaan manifestista avoimesti tärkeimpien kumppaneiden kanssa",

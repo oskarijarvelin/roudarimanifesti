@@ -630,7 +630,7 @@
         "<dt>Vastuu</dt><dd>" + esc(t.owner) + "</dd>" +
         "<dt>Aikataulu</dt><dd>" + esc(t.cadence) + "</dd>" +
         (t.template
-          ? '<dt>Pohja</dt><dd class="tpl"><a href="' + esc(t.template) + '">' + esc(t.template) + "</a></dd>"
+          ? '<dt>Pohja</dt><dd class="tpl"><a href="' + esc(t.template) + '">Avaa PDF-pohja</a> <span style="color:var(--muted)">(' + esc(t.template) + ", lähde samassa kansiossa .md)</span></dd>"
           : "");
       li.appendChild(dl);
 

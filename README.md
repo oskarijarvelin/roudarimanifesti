@@ -14,8 +14,9 @@ Manifesti tunnistaa kaksi tasoa:
 - `roudarimanifesti.md` – manifestin teksti: yhdeksän sitoumusta, perustaso ja tavoitetaso, liittymismalli
 - `manifest-data.js` – sitoumusten, mittarien ja tarkennettujen tehtävien data: jokaisella tehtävällä on tulos, todiste, vastuurooli ja aikataulu
 - `index.html` – interaktiivinen versio: mittarit, tehtävälistat ja edistymisen seuranta
-- `templates/` – valmiit pohjat toimijoille: sopimusmallit, työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi ja alihankintasopimuksen työehtoliite
+- `templates/` – valmiit pohjat toimijoille PDF-muodossa (ensisijainen jaettava versio) ja markdownina (lähde): sopimusmallit, työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi ja alihankintasopimuksen työehtoliite
 - `scripts/validate_signatories.py` – tarkistaa `ALLEKIRJOITTANEET.md`-taulukon muodon (ajetaan myös CI:ssä)
+- `scripts/generate_pdfs.py` – generoi PDF-pohjat markdown-lähteistä (`pip install fpdf2 && python3 scripts/generate_pdfs.py`)
 
 ## Interaktiivisen version käyttö
 
