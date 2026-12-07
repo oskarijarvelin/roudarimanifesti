@@ -410,7 +410,7 @@
   <p class="sub">Sitoumus tapahtuma-alan reilummista työtavoista</p>
   <div class="tiers">
     <span class="tier-chip"><b>Perustaso:</b> kirjalliset sopimukset, lailliset korvaukset, lepoajat ja työhyvinvoinnin vuosiseuranta</span>
-    <span class="tier-chip"><b>Kehitystaso:</b> oma-aloitteinen edelläkävijyys</span>
+    <span class="tier-chip"><b>Tavoitetaso:</b> oma-aloitteinen edelläkävijyys</span>
   </div>
 </header>
 
@@ -419,7 +419,7 @@
     <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
     <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
     <span class="tier-progress">Perustaso: <b id="basePct">0 %</b></span>
-    <span class="tier-progress dev">Kehitystaso: <b id="devPct">0 %</b></span>
+    <span class="tier-progress dev">Tavoitetaso: <b id="devPct">0 %</b></span>
     <button class="btn-ghost" id="btnOpen">Avaa kaikki</button>
     <button class="btn-ghost" id="btnClose">Sulje kaikki</button>
     <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
@@ -460,7 +460,7 @@
       <li>Toimija ilmoittaa liittymisestään ja nimeää sitoumuksen vastuuhenkilön.</li>
       <li>Toimija tekee ensimmäisen kartoituksen työhyvinvoinnin ja työtapojen nykytilasta kuuden kuukauden kuluessa liittymisestä.</li>
       <li>Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti.</li>
-      <li>Manifestia päivitetään alan kehittyessä: kehitystason käytännöt voivat tulla perustasoa.</li>
+      <li>Manifestia päivitetään alan kehittyessä: tavoitetason käytännöt voivat tulla perustasoa.</li>
     </ol>
     <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Merkitse oma organisaatiosi allekirjoittaneeksi. Tiedot tallentuvat tähän selaimeen, joten voit käyttää sivua myös sisäisen tilan seuranta. Julkiseen allekirjoittajalistaan liitytään pull requestilla tai issuela (ks. repositorion README).</p>
     <form class="sig-form" id="sigForm">
@@ -564,7 +564,7 @@
     c.levels.forEach(function (l) {
       var span = document.createElement("span");
       span.className = "level " + l;
-      span.textContent = l === "base" ? "Perustaso" : "Kehitystaso";
+      span.textContent = l === "base" ? "Perustaso" : "Tavoitetaso";
       levels.appendChild(span);
     });
     body.appendChild(levels);
@@ -616,7 +616,7 @@
       lab.textContent = t.label;
       var lvl = document.createElement("span");
       lvl.className = "lvl " + t.level;
-      lvl.textContent = t.level === "base" ? "Perustaso" : "Kehitystaso";
+      lvl.textContent = t.level === "base" ? "Perustaso" : "Tavoitetaso";
       row.appendChild(cb);
       row.appendChild(lab);
       row.appendChild(lvl);
@@ -819,7 +819,7 @@
     var today = new Date().toISOString().slice(0, 10);
     html += '<p class="rep-meta">Koostettu ' + today + ". Kattavuus: " + doneTasks + "/" + totalTasks +
       " tehtävää (" + pct(doneTasks, totalTasks) + " %). Perustaso: " + baseDone + "/" + baseTotal +
-      ", kehitystaso: " + devDone + "/" + devTotal + ".</p>";
+      ", tavoitetaso: " + devDone + "/" + devTotal + ".</p>";
 
     COMMITMENTS.forEach(function (c) {
       var rows = "";

@@ -53,16 +53,16 @@ Allekirjoittava toimija kertoo avoimesti, minkä työsopimusten tai työehtokäy
 Tämä manifesti tunnistaa, että toimijat lähtevät eri tilanteista:
 
 - **Perustaso (kaikille allekirjoittajille):** kirjalliset työsopimukset, lainmukaiset korvaukset ja lisät, lepoajat sekä työhyvinvoinnin vuosittainen seuranta.
-- **Kehitystaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, koulutukset ja sitoumusten ulottaminen koko alihankintaketjuun.
+- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, koulutukset ja sitoumusten ulottaminen koko alihankintaketjuun.
 
-Toimija voi liittyä mukaan perustasolla ja kehittyä kohti kehitystasoa sovitussa tahdissa. Tärkeintä on, ettei kukaan jää ulkopuolelle siksi, että lähtötaso on työläs.
+Toimija voi liittyä mukaan perustasolla ja kehittyä kohti tavoitetasoa sovitussa tahdissa. Tärkeintä on, ettei kukaan jää ulkopuolelle siksi, että lähtötaso on työläs.
 
 ## Liittyminen ja seuranta
 
 1. Toimija ilmoittaa liittymisestään ja nimeää sitoumuksensa vastuuhenkilön.
 2. Toimija tekee ensimmäisen sisäisen kartoituksen työhyvinvoinnin ja työtapojen nykytilasta kuuden kuukauden kuluessa liittymisestä.
 3. Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti.
-4. Manifestia päivitetään alan kehittyessä: käytännöt, jotka ovat nykyään kehitystasoa, voivat tulevaisuudessa olla perustasoa.
+4. Manifestia päivitetään alan kehittyessä: käytännöt, jotka ovat nykyään tavoitetasoa, voivat tulevaisuudessa olla perustasoa.
 
 ---
 

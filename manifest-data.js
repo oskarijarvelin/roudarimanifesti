@@ -6,7 +6,7 @@
  *
  * Tehtävän kentät:
  *   label    – lyhyt kuvaus tehtävästä
- *   level    – "base" (perustaso) | "dev" (kehitystaso)
+ *   level    – "base" (perustaso) | "dev" (tavoitetaso)
  *   outcome  – mikä konkreettinen lopputulos syntyy
  *   evidence – mistä toteutuminen näkyy ulkopuoliselle tarkastajalle
  *   owner    – vastaava rooli (ei henkilön nimeä)

@@ -8,7 +8,7 @@ body:
     attributes:
       label: Mitä ehdotus koskee?
       options:
-        - Manifestin tekstiä (sitoumukset, perustaso, kehitystaso)
+        - Manifestin tekstiä (sitoumukset, perustaso, tavoitetaso)
         - Tehtävälistoja tai mittareita (manifest-data.js)
         - Valmiita pohjia (templates/)
         - Sivustoa (index.html)

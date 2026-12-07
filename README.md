@@ -7,11 +7,11 @@ Roudarimanifesti on avoin sitoumusdokumentti, johon tapahtuma-alan toimijat, fes
 Manifesti tunnistaa kaksi tasoa:
 
 - **Perustaso (kaikille allekirjoittajille):** kirjalliset työsopimukset, lainmukaiset korvaukset ja lisät, lepoajat sekä työhyvinvoinnin vuosittainen seuranta.
-- **Kehitystaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset ja sitoumusten ulottaminen koko alihankintaketjuun.
+- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset ja sitoumusten ulottaminen koko alihankintaketjuun.
 
 ## Sisältö
 
-- `roudarimanifesti.md` – manifestin teksti: yhdeksän sitoumusta, perustaso ja kehitystaso, liittymismalli
+- `roudarimanifesti.md` – manifestin teksti: yhdeksän sitoumusta, perustaso ja tavoitetaso, liittymismalli
 - `manifest-data.js` – sitoumusten, mittarien ja tarkennettujen tehtävien data: jokaisella tehtävällä on tulos, todiste, vastuurooli ja aikataulu
 - `index.html` – interaktiivinen versio: mittarit, tehtävälistat ja edistymisen seuranta
 - `templates/` – valmiit pohjat toimijoille: sopimusmallit, työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi ja alihankintasopimuksen työehtoliite
@@ -42,7 +42,7 @@ Pull requestit tarkistetaan automaattisesti: rivimuoto, päivämäärät ja dupl
 
 ## Kehittäminen ja keskustelu
 
-Manifesti on tarkoitettu eläväksi dokumentiksi: käytännöt, jotka ovat nykyään kehitystasoa, voivat tulevaisuudessa olla perustasoa. Ehdotukset ja parannukset ovat tervetulleita issuin (lomake "Ehdota muutosta manifestiin") ja pull requestien kautta. Tehtävien sisältöä muokataan `manifest-data.js`-tiedostoon, josta sivu lukee sen.
+Manifesti on tarkoitettu eläväksi dokumentiksi: käytännöt, jotka ovat nykyään tavoitetasoa, voivat tulevaisuudessa olla perustasoa. Ehdotukset ja parannukset ovat tervetulleita issuin (lomake "Ehdota muutosta manifestiin") ja pull requestien kautta. Tehtävien sisältöä muokataan `manifest-data.js`-tiedostoon, josta sivu lukee sen.
 
 ## Lisenssi
 

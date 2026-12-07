@@ -31,8 +31,8 @@ body:
       description: Manifesti mahdollistaa liittymisen perustasolla ja kehittymisen omaan tahtiin.
       options:
         - Perustaso
-        - Perustaso + kehitystason tavoitteita
-        - Kehitystaso
+        - Perustaso + tavoitetaso
+        - Tavoitetaso
     validations:
       required: true
   - type: checkboxes
