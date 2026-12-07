@@ -3,11 +3,12 @@
 
 Tarkistaa:
   - taulukon otsikko ja erotinrivi ovat oikein
-  - rivillä on tasan kolme saraketta (toimija | vastuuhenkilö | päivä)
+  - rivillä on tasan neljä saraketta (logo | toimija | vastuuhenkilö | päivä)
+  - logo on vapaaehtoinen
   - toimija ja vastuuhenkilö eivät ole tyhjiä
   - päivämäärä on muodossa VVVV-KK-PP
   - toimijan nimi ei esiinny kahta kertaa
-  - tyhjät paikkamerkkirivit (| | |) ohitetaan huomautuksella
+  - tyhjät paikkamerkkirivit ohitetaan huomautuksella
 
 Käyttö: validate_signatories.py [polku]   (oletus: ALLEKIRJOITTANEET.md)
 Poistuukoodi 0 = ok, 1 = virhe.
@@ -18,7 +19,7 @@ import sys
 from pathlib import Path
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-HEADER = ["toimija", "vastuuhenkilö", "liittymispäivä"]
+HEADER = ["logo", "toimija", "vastuuhenkilö", "liittymispäivä"]
 
 
 def parse_row(line: str) -> list[str]:
@@ -46,8 +47,8 @@ def main() -> int:
 
     # Erotinrivi heti otsikon jälkeen
     sep = lines[header_idx + 1] if header_idx + 1 < len(lines) else ""
-    if not re.match(r"^\|(\s*:?-+:?\s*\|){3}$", sep.strip()):
-        print("VIRHE: taulukolta puuttuu erotinrivi (| --- | --- | --- |) otsikon alta")
+    if not re.match(r"^\|(\s*:?-+:?\s*\|){4}$", sep.strip()):
+        print("VIRHE: taulukolta puuttuu erotinrivi (| --- | --- | --- | --- |) otsikon alta")
         return 1
 
     seen: dict[str, int] = {}
@@ -59,11 +60,11 @@ def main() -> int:
         if not line.strip().startswith("|"):
             continue
         cells = parse_row(line)
-        if len(cells) != 3:
-            errors.append(f"rivi {n}: odotettiin 3 saraketta, löytyi {len(cells)}: {line.strip()}")
+        if len(cells) != 4:
+            errors.append(f"rivi {n}: odotettiin 4 saraketta, löytyi {len(cells)}: {line.strip()}")
             continue
-        org, person, date = cells
-        if not org and not person and not date:
+        _logo, org, person, date = cells
+        if not org and not person and not date and not _logo:
             notes.append(f"rivi {n}: tyhjä paikkamerkkirivi ohitettu")
             continue
         if not org:
