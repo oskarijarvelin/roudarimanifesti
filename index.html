@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roudarimanifesti</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --bg2: #151a21;
+    --card: #1a2029;
+    --card2: #212936;
+    --line: #2c3543;
+    --text: #e8e6e1;
+    --muted: #9aa4b2;
+    --accent: #f5a623;
+    --accent2: #4fc3f7;
+    --ok: #6fce7e;
+    --danger: #e2606b;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 70px 20px 40px;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% -10%, rgba(245,166,35,.22), transparent),
+      radial-gradient(ellipse 40% 30% at 80% 10%, rgba(79,195,247,.12), transparent),
+      var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    margin: 0 0 8px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .hero h1 .r { color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .35); }
+  .hero .sub { color: var(--muted); font-style: italic; margin: 0 0 26px; }
+  .tiers { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .tier-chip {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: .85rem;
+    color: var(--muted);
+    background: var(--bg2);
+  }
+  .tier-chip b { color: var(--text); font-weight: 600; }
+
+  /* Progress */
+  .progress-panel {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(14,17,22,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .progress-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .progress-track {
+    flex: 1;
+    min-width: 180px;
+    height: 10px;
+    background: var(--card);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #ffd166);
+    transition: width .35s ease;
+  }
+  .progress-label { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+  .progress-label b { color: var(--text); }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 14px;
+    transition: background .15s, border-color .15s;
+  }
+  button:hover { background: var(--card2); border-color: var(--accent); }
+  .btn-ghost { padding: 5px 10px; font-size: .8rem; }
+
+  /* Intro */
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin: 34px 0 10px;
+  }
+  .intro p { margin: 0 0 12px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro h2 { margin: 0 0 14px; font-size: 1.15rem; color: var(--accent); }
+
+  /* Commitment cards */
+  .commitments { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .commit {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .commit.open { border-color: var(--accent); }
+  .commit-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    text-align: left;
+    color: var(--text);
+  }
+  .commit-head:hover { background: var(--card2); border: none; }
+  .commit-num {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .commit.open .commit-num { background: var(--accent); color: #141414; }
+  .commit-title { flex: 1; min-width: 0; }
+  .commit-title h3 { margin: 0; font-size: 1.05rem; }
+  .commit-title p { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
+  .commit-meta { display: flex; align-items: center; gap: 12px; flex: none; }
+  .mini-progress {
+    width: 74px;
+    height: 6px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    display: none;
+  }
+  @media (min-width: 620px) { .mini-progress { display: block; } }
+  .mini-fill { height: 100%; width: 0%; background: var(--ok); }
+  .chevron {
+    flex: none;
+    color: var(--muted);
+    transition: transform .25s;
+    font-size: .9rem;
+  }
+  .commit.open .chevron { transform: rotate(180deg); color: var(--accent); }
+
+  .commit-body {
+    display: none;
+    padding: 4px 20px 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .commit.open .commit-body { display: block; }
+
+  .levels { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .level {
+    font-size: .72rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 4px 12px;
+    border: 1px solid;
+  }
+  .level.base { color: var(--accent2); border-color: rgba(79,195,247,.4); }
+  .level.dev { color: var(--accent); border-color: rgba(245,166,35,.4); }
+
+  .section-h {
+    margin: 22px 0 8px;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+  }
+  ul.metrics, ul.tasks { list-style: none; margin: 0; padding: 0; }
+  ul.metrics li {
+    padding: 9px 12px;
+    border-left: 3px solid var(--accent2);
+    background: var(--bg2);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 6px;
+    font-size: .92rem;
+  }
+  ul.metrics li b { color: var(--accent2); font-weight: 600; }
+  .task {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 9px 10px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    font-size: .92rem;
+  }
+  .task:hover { background: var(--bg2); }
+  .task input[type="checkbox"] {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .task.done label { text-decoration: line-through; color: var(--muted); }
+  .task .lvl {
+    flex: none;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 3px;
+  }
+  .lvl.base { color: var(--accent2); border: 1px solid rgba(79,195,247,.4); }
+  .lvl.dev { color: var(--accent); border: 1px solid rgba(245,166,35,.4); }
+
+  /* Join + signatories */
+  .join {
+    margin-top: 34px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+  }
+  .join h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+  .join ol { margin: 0 0 18px; padding-left: 22px; }
+  .join li { margin-bottom: 6px; font-size: .94rem; }
+  .sig-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .sig-form input {
+    font: inherit;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 12px;
+    flex: 1;
+    min-width: 140px;
+  }
+  .sig-form input:focus { outline: none; border-color: var(--accent); }
+  table.sigs {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    font-size: .9rem;
+  }
+  table.sigs th, table.sigs td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.sigs th {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+  }
+  .empty-row { color: var(--muted); font-style: italic; }
+
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .flash {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--ok);
+    color: #101010;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: all .3s ease;
+    z-index: 50;
+  }
+  .flash.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1><span class="r">Roudari</span>manifesti</h1>
+  <p class="sub">Sitoumus tapahtuma-alan reilummista työtavoista</p>
+  <div class="tiers">
+    <span class="tier-chip"><b>Perustaso:</b> kirjalliset sopimukset, lailliset korvaukset, lepoajat ja työhyvinvoinnin vuosiseuranta</span>
+    <span class="tier-chip"><b>Kehitystaso:</b> oma-aloitteinen edelläkävijyys</span>
+  </div>
+</header>
+
+<div class="progress-panel">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
+    <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
+    <button class="btn-ghost" id="btnOpen">Avaa kaikki</button>
+    <button class="btn-ghost" id="btnClose">Sulje kaikki</button>
+    <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="intro">
+    <h2>Miksi tämä manifesti on olemassa</h2>
+    <p>Suomalainen tapahtuma-ala kasvaa, mutta sen työtavat eivät ole kehittyneet samassa tahdissa. Alan keskustelussa nousevat toistuvasti esiin samat epäkohdat: puutteelliset kirjalliset työsopimukset, palkan ja työn vaativuuden välinen kuilu, sesonkien jatkuva venyminen, palkatonta talkootyötä hyödyntävä toiminta sekä keikkalaisten ja freelancereiden heikko oikeusturva.</p>
+    <p>Tapahtumat eivät synny ilman roudareita, teknikoita, tuottajia ja muita tekijöitä. Ala, joka nojaa tekijöidensä intohimoon, kantaa vastuun siitä, ettei intohimo syö tekijää. Avaa jokainen sitoumus klikkaamalla: sen alta löytyvät konkreettiset mittarit ja tehtävälista, jota toimija voi seurata ja ruksia toteutuneeksi.</p>
+  </section>
+
+  <div class="commitments" id="commitments"></div>
+
+  <section class="join">
+    <h2>Liittyminen ja seuranta</h2>
+    <ol>
+      <li>Toimija ilmoittaa liittymisestään ja nimeää sitoumuksen vastuuhenkilön.</li>
+      <li>Toimija tekee ensimmäisen kartoituksen työhyvinvoinnin ja työtapojen nykytilasta kuuden kuukauden kuluessa liittymisestä.</li>
+      <li>Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti.</li>
+      <li>Manifestia päivitetään alan kehittyessä: kehitystason käytännöt voivat tulla perustasoa.</li>
+    </ol>
+    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Merkitse oma organisaatiosi allekirjoittaneeksi. Tiedot tallentuvat tähän selaimeen, joten voit käyttää sivua myös sisäisen tilan seurantaan.</p>
+    <form class="sig-form" id="sigForm">
+      <input type="text" id="sigOrg" placeholder="Toimija / organisaatio" required />
+      <input type="text" id="sigPerson" placeholder="Vastuuhenkilö" />
+      <input type="date" id="sigDate" />
+      <button type="submit">Allekirjoita</button>
+    </form>
+    <table class="sigs">
+      <thead>
+        <tr><th>Toimija</th><th>Vastuuhenkilö</th><th>Liittymispäivä</th></tr>
+      </thead>
+      <tbody id="sigBody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Manifesti on avoin kehitykselle. Palautteet ja parannusehdotukset otetaan vastaan, ja tekstiä päivitetään allekirjoittajien ja tekijöiden yhteisessä keskustelussa.
+  </footer>
+</div>
+
+<div class="flash" id="flash"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var COMMITMENTS = [
+    {
+      title: "Kirjallinen työsopimus aina ennen työn aloittamista",
+      summary: "Suullista sovintoa ei käytetä työsuhteen perustana.",
+      levels: ["base"],
+      metrics: [
+        { label: "Kirjallisen sopimuksen kattavuus", target: "100 % työsuhteista, myös yksittäisistä keikoista" },
+        { label: "Sopimuksen ajoitus", target: "Sopimus allekirjoitettu ennen ensimmäistä työvuoroa" },
+        { label: "Suullisesti sovittuja työsuhteita", target: "0 kpl / kausi" }
+      ],
+      tasks: [
+        { label: "Otetaan käyttöön kirjalliset työsopimus- ja keikkasopimusmallit (esim. Temen ja liittojen mallit)", level: "base" },
+        { label: "Sopimuksen pakolliset kohdat tarkistetaan: työn sisältö, palkka, työaika ja osapuolet", level: "base" },
+        { label: "Määritellään, kuka organisaatiossa tekee ja hyväksyy sopimukset", level: "base" },
+        { label: "Dokumentoitu rekrytointi- ja keikkavarausprosessi, jossa sopimus on ainoa aloitusehto", level: "dev" }
+      ]
+    },
+    {
+      title: "Reilu palkka todelliseen työhön perustuen",
+      summary: "Lisävastuu neuvotellaan osaksi palkkaa, ja lisät maksetaan kaikille.",
+      levels: ["base", "dev"],
+      metrics: [
+        { label: "Palkkakartoituksen tekeminen", target: "Tehty vähintään joka toinen vuosi" },
+        { label: "Palkkataso vertailussa", target: "Vähintään alan palkkasuosituksen (esim. TEME) mukainen" },
+        { label: "Lisäkorvausten virhepuosuus palkkalaskelmissa", target: "0 virhettä tarkastusjakson aikana" }
+      ],
+      tasks: [
+        { label: "Tehdään palkkakartoitus kaikista tehtävistä ja verrataan alan suosituksiin", level: "base" },
+        { label: "Varmistetaan ilta-, yö-, sunnuntai- ja ylityölisien laskenta myös keikka- ja määräaikaissopimuksilla", level: "base" },
+        { label: "Sovitaan, miten budjetti-, tiimi- tai esihenkilövastuu nostaa palkkaa", level: "base" },
+        { label: "Julkaistaan sisäinen palkkaperiaate tai palkkahaitari", level: "dev" }
+      ]
+    },
+    {
+      title: "Työaika ja lepo kunnioitetaan",
+      summary: "Venyminen ei ole jatkuvuuden ehto, ja ylityö perustuu aina suostumukseen.",
+      levels: ["base"],
+      metrics: [
+        { label: "Lepoaikarikkeet (11 h / vrk, 35 h / vko)", target: "0 kpl / kausi" },
+        { label: "Dokumentoitu ylityösuostumus", target: "100 % ylityötunneista" },
+        { label: "Työaikakirjanpidon kattavuus", target: "100 % henkilöstöstä ja keikkalaisista" },
+        { label: "Keskimääräinen työpäivän pituus ruuhkasesongissa", target: "Seurataan ja raportoidaan sisäisesti" }
+      ],
+      tasks: [
+        { label: "Suunnitellaan sesonkien henkilöstöresursointi etukäteen niin, ettei jatkuva ylityö ole välttämätön", level: "base" },
+        { label: "Varmistetaan työaikakirjanpito myös keikkalaisille ja raksavuoroille", level: "base" },
+        { label: "Sovitaan ylityöneuvottelukäytäntö ja lepoaikojen seuranta tuotannossa", level: "base" },
+        { label: "Vuorolistat laaditaan vähintään kaksi viikkoa etukäteen", level: "dev" }
+      ]
+    },
+    {
+      title: "Työ on työtä, talkoot ovat talkoita",
+      summary: "Kannattavassa toiminnassa ydinhenkilöstöä ei korvata palkattomalla työllä.",
+      levels: ["base"],
+      metrics: [
+        { label: "Palkatonta työtä ydinrooleissa (näyttämö, turvallisuus, tuotanto)", target: "0 tuntia" },
+        { label: "Talkoovakuutusten ja -ohjeiden kattavuus", target: "100 % talkoolaisista" },
+        { label: "Talkootyön ehtojen, vastuiden ja verokohtelun selvitys", target: "Ajantasainen kirjallinen selvitys" }
+      ],
+      tasks: [
+        { label: "Rajataan, mitä tehtäviä ei koskaan hoideta talkoilla tuottavassa toiminnassa", level: "base" },
+        { label: "Selvitetään talkootyön vakuutus- ja verovelvoitteet ja dokumentoidaan käytäntö", level: "base" },
+        { label: "Laaditaan talkoolaisille kohtelun ja ohjauksen perusohje", level: "base" },
+        { label: "Arvioidaan vuosittain, mitkä talkoitehtävät pitäisi muuttaa palkallisiksi", level: "dev" }
+      ]
+    },
+    {
+      title: "Työhyvinvointia seurataan ja sen näkyy teoissa",
+      summary: "Manifestin minimisitoumus: vähintään vuosittainen seuranta ja toimenpiteet.",
+      levels: ["base"],
+      metrics: [
+        { label: "Työhyvinvointikyselyn toteutus", target: "Vähintään 1 kertaa / vuosi" },
+        { label: "Kyselyn vastausaktiivisuus", target: "Yli 60 % henkilöstöstä ja keskeisistä freelancereista" },
+        { label: "Sovitut toimenpiteet edellisen seurannan pohjalta", target: "Kirjatut vastuuhenkilöt ja aikataulut" },
+        { label: "Toimenpiteiden toteutuma", target: "Raportoitu seuraavassa seurannassa" }
+      ],
+      tasks: [
+        { label: "Valitaan tai laaditaan työhyvinvointikysely ja aikataulutetaan se vuosittain", level: "base" },
+        { label: "Laajennetaan seuranta freelancereihin ja säännöllisiin keikkakumppaneihin", level: "base" },
+        { label: "Käsitellään tulokset työyhteisössä avoimesti ja sovitaan toimenpiteet", level: "base" },
+        { label: "Seurataan myös psyykkistä kuormitusta ja yksin työskentelyn tukea (esim. TTL:n mallit)", level: "dev" }
+      ]
+    },
+    {
+      title: "Palautekanava, joka toimii kaikilla tasoilla",
+      summary: "Epäkohtia voi tuoda esiin ilman seuraamuksia.",
+      levels: ["base"],
+      metrics: [
+        { label: "Vastausaika palautteeseen", target: "Enintään 14 päivää" },
+        { label: "Anonyymin palautuskanavan olemassaolo", target: "Kyllä, kaikille tekijöille" },
+        { label: "Keikkaselvityksiin tai työtarjontaan liittyvät seuraukset palautteesta", target: "0 havaintoa" }
+      ],
+      tasks: [
+        { label: "Perustetaan anonyymi palautekanava ja kerrotaan siitä kaikille tekijöille", level: "base" },
+        { label: "Sovitaan palautteiden käsittelyprosessi, omistaja ja vastausaika", level: "base" },
+        { label: "Laaditaan vuosittainen palauteselvitys toistuvista ongelmista ja korjauksista", level: "base" },
+        { label: "Määritellään ja seurataan nollatoleranssi palautteen aiheuttamille vastatoimille", level: "dev" }
+      ]
+    },
+    {
+      title: "Turvallisuus ja jaksaminen osana tuotantoa",
+      summary: "Työturvallisuus ja palautuminen suunnitellaan, eikä korjata jälkikäteen.",
+      levels: ["base", "dev"],
+      metrics: [
+        { label: "Riskienarviointien kattavuus tapahtumia kohden", target: "100 % tuotannoista" },
+        { label: "Työtapaturmat ja läheltä piti -tilanteet", target: "Seuranta ja seikkailuselvitys jokaisesta" },
+        { label: "Perusolosuhteet (vesi, wc, tauko- ja lämpöolosuhteet)", target: "Toteutuu kaikissa tuotannoissa" }
+      ],
+      tasks: [
+        { label: "Turvallisuus ja tekijöiden perusolosuhteet kirjataan tuotantosuunnitelman pakollisiksi kohdiksi", level: "base" },
+        { label: "Laaditaan helle- ja sääolosuhdeohje tauotuksineen", level: "base" },
+        { label: "Nimetään turvallisuusvastuu jokaiseen tapahtumaan", level: "base" },
+        { label: "Arvioidaan psykososiaalista kuormitusta osana hyvinvointiseurantaa", level: "dev" }
+      ]
+    },
+    {
+      title: "Vastuu koko ketjusta",
+      summary: "Hintakilpailua ei ajeta työntekijöiden ehdoilla.",
+      levels: ["base", "dev"],
+      metrics: [
+        { label: "Alihankkijoille viestitetyt työehtoperiaatteet", target: "100 % uusista sopimuksista" },
+        { label: "Hankinnoissa työehdoille asetetut vähimmäisvaatimukset", target: "Kirjattu hankintakriteereihin" }
+      ],
+      tasks: [
+        { label: "Lisätään työehtoperiaatteet alihankinta- ja palvelusopimusten liitteeksi", level: "base" },
+        { label: "Keskustellaan manifestista avoimesti tärkeimpien kumppaneiden kanssa", level: "base" },
+        { label: "Suositaan hankinnoissa sitoutuneita toimijoita ja vältetään vain hintaa painottavia kilpailutuksia", level: "dev" }
+      ]
+    },
+    {
+      title: "Pelisäännöt julki",
+      summary: "Toimija kertoo avoimesti, millä ehdoilla se työllistää.",
+      levels: ["base", "dev"],
+      metrics: [
+        { label: "Julkinen selvitys sovellettavista työehdoista (TES, sopimuskäytännöt)", target: "Julkaistu ja ajantasainen" },
+        { label: "Vuosiselvitys manifestin toteutumisesta", target: "Julkaistu vähintään sisäisesti" }
+      ],
+      tasks: [
+        { label: "Julkaistaan työntekijäohje tai sivusto, jossa kerrotaan sovellettavat työehdot ja korvausperiaatteet", level: "base" },
+        { label: "Osallistutaan alan yhteiseen keskusteluun työtapojen kehittämisestä", level: "base" },
+        { label: "Julkaistaan vuosittainen edistymisraportti manifestin toteutumisesta", level: "dev" }
+      ]
+    }
+  ];
+
+  var STORAGE_KEY = "roudarimanifesti-v1";
+  var store = { tasks: {}, open: [], sigs: [] };
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      store.tasks = saved.tasks || {};
+      store.open = saved.open || [];
+      store.sigs = saved.sigs || [];
+    }
+  } catch (e) { /* storage ei käytettävissä, jatketaan muistissa */ }
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  var root = document.getElementById("commitments");
+  var totalTasks = 0, doneTasks = 0;
+
+  COMMITMENTS.forEach(function (c, ci) {
+    c.id = "c" + ci;
+    var card = document.createElement("div");
+    card.className = "commit" + (store.open.indexOf(c.id) >= 0 ? " open" : "");
+
+    var head = document.createElement("button");
+    head.className = "commit-head";
+    head.setAttribute("aria-expanded", card.classList.contains("open") ? "true" : "false");
+    head.innerHTML =
+      '<span class="commit-num">' + (ci + 1) + "</span>" +
+      '<span class="commit-title"><h3>' + c.title + "</h3><p>" + c.summary + "</p></span>" +
+      '<span class="commit-meta">' +
+        '<span class="mini-progress"><span class="mini-fill" style="display:block"></span></span>' +
+        '<span class="chevron">▼</span>' +
+      "</span>";
+
+    var body = document.createElement("div");
+    body.className = "commit-body";
+
+    var levels = document.createElement("div");
+    levels.className = "levels";
+    c.levels.forEach(function (l) {
+      var span = document.createElement("span");
+      span.className = "level " + l;
+      span.textContent = l === "base" ? "Perustaso" : "Kehitystaso";
+      levels.appendChild(span);
+    });
+    body.appendChild(levels);
+
+    var mh = document.createElement("h4");
+    mh.className = "section-h";
+    mh.textContent = "Mittarit";
+    body.appendChild(mh);
+
+    var mul = document.createElement("ul");
+    mul.className = "metrics";
+    c.metrics.forEach(function (m) {
+      var li = document.createElement("li");
+      li.innerHTML = "<b>" + m.label + ":</b> " + m.target;
+      mul.appendChild(li);
+    });
+    body.appendChild(mul);
+
+    var th = document.createElement("h4");
+    th.className = "section-h";
+    th.textContent = "Tehtävät (ruksaa toteutuneet)";
+    body.appendChild(th);
+
+    var tul = document.createElement("ul");
+    tul.className = "tasks";
+    c.tasks.forEach(function (t, ti) {
+      totalTasks++;
+      var tid = c.id + "-t" + ti;
+      if (store.tasks[tid]) doneTasks++;
+      var li = document.createElement("li");
+      li.className = "task" + (store.tasks[tid] ? " done" : "");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!store.tasks[tid];
+      cb.id = tid;
+      var lab = document.createElement("label");
+      lab.htmlFor = tid;
+      lab.textContent = t.label;
+      var lvl = document.createElement("span");
+      lvl.className = "lvl " + t.level;
+      lvl.textContent = t.level === "base" ? "Perustaso" : "Kehitystaso";
+      cb.addEventListener("change", function () {
+        store.tasks[tid] = cb.checked;
+        li.classList.toggle("done", cb.checked);
+        doneTasks += cb.checked ? 1 : -1;
+        persist();
+        updateProgress();
+      });
+      li.appendChild(cb);
+      li.appendChild(lab);
+      li.appendChild(lvl);
+      tul.appendChild(li);
+    });
+    body.appendChild(tul);
+
+    head.addEventListener("click", function () {
+      var isOpen = card.classList.toggle("open");
+      head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      var idx = store.open.indexOf(c.id);
+      if (isOpen && idx < 0) store.open.push(c.id);
+      if (!isOpen && idx >= 0) store.open.splice(idx, 1);
+      persist();
+    });
+
+    card.appendChild(head);
+    card.appendChild(body);
+    card._fill = head.querySelector(".mini-fill");
+    card._count = c.tasks.length;
+    card._done = function () {
+      var n = 0;
+      c.tasks.forEach(function (t, ti) { if (store.tasks[c.id + "-t" + ti]) n++; });
+      return n;
+    };
+    root.appendChild(card);
+  });
+
+  function updateProgress() {
+    var cards = root.children;
+    for (var i = 0; i < cards.length; i++) {
+      var done = cards[i]._done();
+      var pct = Math.round((done / cards[i]._count) * 100);
+      cards[i]._fill.style.width = pct + "%";
+    }
+    var overall = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+    document.getElementById("overallFill").style.width = overall + "%";
+    document.getElementById("overallPct").textContent = overall + " %";
+  }
+  updateProgress();
+
+  document.getElementById("btnOpen").addEventListener("click", function () {
+    Array.prototype.forEach.call(root.children, function (card) { card.classList.add("open"); });
+    store.open = COMMITMENTS.map(function (c) { return c.id; });
+    persist();
+  });
+  document.getElementById("btnClose").addEventListener("click", function () {
+    Array.prototype.forEach.call(root.children, function (card) { card.classList.remove("open"); });
+    store.open = [];
+    persist();
+  });
+  document.getElementById("btnReset").addEventListener("click", function () {
+    if (!window.confirm("Nollataanko kaikki tehtävävalinnat ja allekirjoitukset?")) return;
+    store = { tasks: {}, open: store.open, sigs: [] };
+    persist();
+    window.location.reload();
+  });
+
+  /* Allekirjoitukset */
+  var sigBody = document.getElementById("sigBody");
+
+  function esc(s) {
+    var d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function renderSigs() {
+    sigBody.innerHTML = "";
+    if (!store.sigs.length) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td colspan="3" class="empty-row">Ei vielä allekirjoittaneita. Ole ensimmäinen.</td>';
+      sigBody.appendChild(tr);
+      return;
+    }
+    store.sigs.forEach(function (s) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + esc(s.org) + "</td><td>" + esc(s.person || "-") + "</td><td>" + esc(s.date || "-") + "</td>";
+      sigBody.appendChild(tr);
+    });
+  }
+  renderSigs();
+
+  function flash(msg) {
+    var el = document.getElementById("flash");
+    el.textContent = msg;
+    el.classList.add("show");
+    window.setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  document.getElementById("sigForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var org = document.getElementById("sigOrg").value.trim();
+    if (!org) return;
+    var person = document.getElementById("sigPerson").value.trim();
+    var dateEl = document.getElementById("sigDate");
+    var date = dateEl.value || new Date().toISOString().slice(0, 10);
+    store.sigs.push({ org: org, person: person, date: date });
+    persist();
+    renderSigs();
+    this.reset();
+    dateEl.value = "";
+    flash("Kiitos sitoumuksesta!");
+  });
+})();
+</script>
+</body>
+</html>
