@@ -14,13 +14,20 @@ Manifesti tunnistaa kaksi tasoa:
 - `roudarimanifesti.md` – manifestin teksti: yhdeksän sitoumusta, perustaso ja tavoitetaso, liittymismalli
 - `manifest-data.js` – sitoumusten, mittarien ja tarkennettujen tehtävien data: jokaisella tehtävällä on tulos, todiste, vastuurooli ja aikataulu
 - `index.html` – interaktiivinen versio: mittarit, tehtävälistat ja edistymisen seuranta
-- `templates/` – valmiit pohjat toimijoille PDF-muodossa (ensisijainen jaettava versio) ja markdownina (lähde): sopimusmallit, työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi ja alihankintasopimuksen työehtoliite
+- `templates/` – valmiit työkalut yrityksille PDF-muodossa (ensisijainen jaettava versio) ja markdownina (lähde):
+  - `toimijan-kasikirja` – käyttöönotto 90 päivässä, vuosikello ja roolikohtaiset vastuut
+  - `tyokalupakki` – käsikirja + kaikki pohjat yhdessä PDF:ssä (kansilehti ja sisällys)
+  - työskentelyn pohjat: sopimusmallit, työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi, alihankintaliite
+  - viestinnän pohjat: perehdytysviesti, keikkavahvistuksen liite, kumppanikirje, tekijöiden oikeusheet
 - `scripts/validate_signatories.py` – tarkistaa `ALLEKIRJOITTANEET.md`-taulukon muodon (ajetaan myös CI:ssä)
 - `scripts/generate_pdfs.py` – generoi PDF-pohjat markdown-lähteistä (`pip install fpdf2 && python3 scripts/generate_pdfs.py`)
+- `scripts/generate_toolkit.py` – kokoaa työkalupakki-PDF:n (`pip install fpdf2 pypdf && python3 scripts/generate_toolkit.py`)
 
 ## Interaktiivisen version käyttö
 
 Avaa `index.html` suoraan selaimessa. Sivu on täysin itsenäinen: ei ulkoisia kirjastoja eikä verkkoyhteyksiä (`manifest-data.js` ladataan samasta kansiosta).
+
+Sivun **"Aloita tästä"**-osio vie yrityksen neljän askeleen polun: 1) toimijan käsikirja, 2) työkalupakki-PDF, 3) itsearviointi sitoumusten kautta, 4) allekirjoittaminen.
 
 Seurantaominaisuudet:
 

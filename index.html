@@ -130,6 +130,48 @@
   .intro p:last-child { margin-bottom: 0; }
   .intro h2 { margin: 0 0 14px; font-size: 1.15rem; color: var(--accent); }
 
+  /* Get started */
+  .getstarted {
+    margin-top: 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+  }
+  .getstarted h2 { margin: 0 0 6px; font-size: 1.2rem; color: var(--accent); }
+  .getstarted > p { font-size: .92rem; color: var(--muted); margin: 0 0 16px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .step {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #141414;
+    font-weight: 700;
+    font-size: .85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step h3 { margin: 0; font-size: .95rem; }
+  .step p { margin: 0; font-size: .82rem; color: var(--muted); flex: 1; }
+  .step a {
+    color: var(--accent);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .step a:hover { text-decoration: underline; }
+
   /* Commitment cards */
   .commitments { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
   .commit {
@@ -432,6 +474,37 @@
     <h2>Miksi tämä manifesti on olemassa</h2>
     <p>Suomalainen tapahtuma-ala kasvaa, mutta sen työtavat eivät ole kehittyneet samassa tahdissa. Alan keskustelussa nousevat toistuvasti esiin samat epäkohdat: puutteelliset kirjalliset työsopimukset, palkan ja työn vaativuuden välinen kuilu, sesonkien jatkuva venyminen, palkatonta talkootyötä hyödyntävä toiminta sekä keikkalaisten ja freelancereiden heikko oikeusturva.</p>
     <p>Tapahtumat eivät synny ilman roudareita, teknikoita, tuottajia ja muita tekijöitä. Ala, joka nojaa tekijöidensä intohimoon, kantaa vastuun siitä, ettei intohimo syö tekijää. Avaa jokainen sitoumus klikkaamalla: sen alta löytyvät mittarit ja tarkennettu tehtävälista, jossa jokaisella tehtävällä on tulos, todiste, vastuurooli ja aikataulu.</p>
+  </section>
+
+  <section class="getstarted">
+    <h2>Aloita tästä — yrityksen polku</h2>
+    <p>Neljä askelta manifestin viemiseksi käytäntöön: käsikirja kertoo mitä ja missä järjestyksessä, työkalupakki sisältää kaikki täytettävät pohjat, sivun sitoumukset toimivat itsearviointina ja seurantana.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Lue käsikirja</h3>
+        <p>Käyttöönotto 90 päivässä, vuosikello ja roolikohtaiset vastuut.</p>
+        <a href="templates/toimijan-kasikirja.pdf">Avaa käsikirja (PDF)</a>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Lataa työkalupakki</h3>
+        <p>Kaikki täytettävät pohjat yhdessä PDF:ssä — tulosta tai jaa organisaatiolle.</p>
+        <a href="templates/tyokalupakki.pdf">Lataa työkalupakki (PDF)</a>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Tee itsearviointi</h3>
+        <p>Käy sitoumukset läpi, ruksaa toteutuneet ja seuraa edistymistä.</p>
+        <a href="#commitments">Avaa sitoumukset</a>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <h3>Allekirjoita</h3>
+        <p>Lisää organisaatiosi allekirjoittajalistalle lomakkeella.</p>
+        <a href="https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=liity-allekirjoittajaksi.yml" target="_blank" rel="noopener">Liity allekirjoittajaksi</a>
+      </div>
+    </div>
   </section>
 
   <div class="commitments" id="commitments"></div>

@@ -4,8 +4,14 @@
 PDF:t ovat ensisijainen jaettava muoto; .md-tiedostot ovat lähdetiedostoja.
 Ajaminen: pip install fpdf2 && python3 scripts/generate_pdfs.py
 
-Kirjoittaa templates/<nimi>.pdf jokaisesta templates/<nimi>.md:stä,
-jota uudempi PDF ei ole (ylikirjoittaa aina --force-vivulla).
+Piirteet:
+  - kansibanneri manifestin brändillä
+  - hakasulkeissa olevat täydennyskohdat ([pvm], [nimi...]) renderöityvät
+    alleviivatuiksi täyttökentiksi
+  - listojen ☐ piirretään oikeina valintaruutuina
+  - taulukoissa kirjoitustilaa, allekirjoitusrivit korkeampia
+  - allekirjoittamattomat muutokset ohitetaan (ajantasalla -tarkistus),
+    --force pakottaa uudelleengeneroinnin
 """
 
 import re
@@ -15,19 +21,25 @@ from pathlib import Path
 from fpdf import FPDF
 from fpdf.fonts import FontFace
 
-ACCENT = (180, 83, 9)        # tumma meripihka
-TEXT = (40, 44, 52)
-MUTED = (110, 118, 130)
-LINE = (210, 214, 220)
-QUOTE_BG = (253, 246, 233)   # vaalea meripihka
-HEADER_BG = (245, 237, 224)
+ACCENT = (180, 83, 9)        # meripihka
+DARK = (28, 32, 38)          # kansibanneri
+TEXT = (38, 43, 50)
+MUTED = (108, 116, 128)
+LINE = (216, 220, 226)
+QUOTE_BG = (253, 246, 233)
+QUOTE_TEXT = (122, 68, 16)
+HEADER_BG = (247, 240, 229)
 
 TITLE_SUFFIX = "Roudarimanifesti"
+BAND_LABEL = "ROUDARIMANIFESTI  ·  TÄYTETTÄVÄ POHJA"
 
 # Ei-latin1-merkkien korvaukset (ydinfontit eivät tue unicodea)
 CHAR_MAP = {
-    "☐": "[  ]",
+    "⚠️": "(!)",
+    "⚠": "(!)",
+    "️": "",  # variation selector
     "☑": "[x]",
+    "☐": "( )",
     "✕": "x",
     "→": "->",
     "—": "-",
@@ -48,6 +60,17 @@ def sanitize(s: str) -> str:
     return s.encode("latin-1", "replace").decode("latin-1")
 
 
+def fillable(s: str) -> str:
+    """Muuttaa [täydennyskohdat] alleviivatuiksi kentiksi (fpdf2-markdown)."""
+    return re.sub(r"\[([^\]\n]{1,60})\]", r"-- \1 --", s)
+
+
+def strip_md(s: str) -> str:
+    """Poistaa inline-koodimerkit; **bold** jää fpdf2-markdownille."""
+    s = re.sub(r"`(.+?)`", r"\1", s)
+    return s
+
+
 class TemplatePDF(FPDF):
     def __init__(self, source: str):
         super().__init__(format="A4")
@@ -64,21 +87,38 @@ class TemplatePDF(FPDF):
         self.cell(0, 5, f"Sivu {self.page_no()}/{{nb}}", align="R")
 
 
-def strip_md(s: str) -> str:
-    s = re.sub(r"\*\*(.+?)\*\*", r"\1", s)
-    s = re.sub(r"\*(.+?)\*", r"\1", s)
-    s = re.sub(r"`(.+?)`", r"\1", s)
-    return s
+def draw_band(pdf: TemplatePDF, title: str) -> None:
+    """Kansibanneri: tumma palkki, pieni seliteteksti, valkoinen otsikko."""
+    title = sanitize(strip_md(title))
+    pdf.set_text_color(255, 255, 255)
+    pdf.set_font("helvetica", "", 8)
+    pdf.set_y(10)
+    pdf.set_x(18)
+    pdf.cell(0, 4, BAND_LABEL)
+
+    pdf.set_font("helvetica", "B", 16.5)
+    title_h = pdf.multi_cell(174, 7, title, dry_run=True, output="HEIGHT")
+    band_h = 15 + title_h + 7
+    pdf.set_fill_color(*DARK)
+    pdf.rect(0, 0, 210, band_h, "F")
+    pdf.set_fill_color(*ACCENT)
+    pdf.rect(0, band_h, 210, 1.2, "F")
+
+    pdf.set_y(15)
+    pdf.set_x(18)
+    pdf.set_text_color(255, 255, 255)
+    pdf.multi_cell(174, 7, title)
+    pdf.set_y(band_h + 9)
+    pdf.set_text_color(*TEXT)
 
 
 def render(md_path: Path, out_path: Path) -> None:
     lines = md_path.read_text(encoding="utf-8").splitlines()
     pdf = TemplatePDF(out_path.name)
     pdf.add_page()
-    pdf.set_text_color(*TEXT)
 
     i = 0
-    first_h1_done = False
+    title_done = False
     while i < len(lines):
         line = lines[i]
 
@@ -90,47 +130,54 @@ def render(md_path: Path, out_path: Path) -> None:
         m = re.match(r"^(#{1,3})\s+(.*)$", line)
         if m:
             level, text = len(m.group(1)), sanitize(strip_md(m.group(2)))
-            if level == 1 and not first_h1_done:
-                pdf.set_font("helvetica", "B", 19)
-                pdf.set_text_color(*ACCENT)
-                pdf.multi_cell(0, 8, text)
-                pdf.set_text_color(*TEXT)
-                pdf.ln(2)
-                first_h1_done = True
+            if level == 1 and not title_done:
+                draw_band(pdf, m.group(2))
+                title_done = True
             elif level == 1:
+                pdf.ln(3)
                 pdf.set_font("helvetica", "B", 13)
-                pdf.multi_cell(0, 6, text)
+                pdf.set_text_color(*ACCENT)
+                pdf.multi_cell(0, 6.5, text)
+                pdf.set_text_color(*TEXT)
                 pdf.ln(1)
             elif level == 2:
-                pdf.ln(2)
-                pdf.set_font("helvetica", "B", 12)
+                pdf.ln(3.5)
+                pdf.set_font("helvetica", "B", 11.5)
+                pdf.set_text_color(*ACCENT)
                 pdf.multi_cell(0, 6, text)
-                y = pdf.get_y()
+                pdf.set_text_color(*TEXT)
+                y = pdf.get_y() + 1
                 pdf.set_draw_color(*LINE)
+                pdf.set_line_width(0.25)
                 pdf.line(18, y, 192, y)
-                pdf.ln(2)
+                pdf.ln(3)
             else:
-                pdf.ln(1.5)
-                pdf.set_font("helvetica", "B", 10.5)
+                pdf.ln(2)
+                pdf.set_font("helvetica", "B", 10)
                 pdf.multi_cell(0, 5.5, text)
                 pdf.ln(0.5)
             i += 1
             continue
 
-        # Sitaatilaatikko (>)
+        # Sitaatilaatikko (>) vasemmalla aksenttipalkilla
         if line.lstrip().startswith(">"):
             quote = []
             while i < len(lines) and lines[i].lstrip().startswith(">"):
                 quote.append(lines[i].lstrip()[1:].strip())
                 i += 1
-            text = sanitize(strip_md(" ".join(q for q in quote if q)))
-            pdf.set_font("helvetica", "I", 9)
+            text = sanitize(fillable(strip_md(" ".join(q for q in quote if q))))
+            pdf.set_font("helvetica", "I", 8.8)
+            qh = pdf.multi_cell(0, 4.8, text, dry_run=True, output="HEIGHT")
+            y0 = pdf.get_y()
             pdf.set_fill_color(*QUOTE_BG)
-            pdf.set_draw_color(*ACCENT)
-            pdf.set_text_color(120, 66, 18)
-            pdf.multi_cell(0, 5, text, border=0, fill=True, new_x="LMARGIN", new_y="NEXT")
+            pdf.rect(18, y0 - 2.5, 174, qh + 5, "F")
+            pdf.set_fill_color(*ACCENT)
+            pdf.rect(18, y0 - 2.5, 1.1, qh + 5, "F")
+            pdf.set_xy(22, y0)
+            pdf.set_text_color(*QUOTE_TEXT)
+            pdf.multi_cell(166, 4.8, text, markdown=True)
             pdf.set_text_color(*TEXT)
-            pdf.ln(2)
+            pdf.ln(3)
             continue
 
         # Taulukko
@@ -142,17 +189,40 @@ def render(md_path: Path, out_path: Path) -> None:
                     rows.append(cells)
                 i += 1
             if rows:
+                # Tyhjä otsikkorivi (| | |) pudotetaan pois
+                if rows and all(not c for c in rows[0]):
+                    rows = rows[1:]
                 ncols = max(len(r) for r in rows)
                 rows = [r + [""] * (ncols - len(r)) for r in rows]
-                pdf.set_font("helvetica", "", 8.3)
+                # Allekirjoitusrivit saavat kirjoitustilaa
+                rows = [
+                    [c + "\n\n" if re.search(r"allekirjoitus", c, re.I) else c for c in r]
+                    for r in rows
+                ]
+                pdf.set_font("helvetica", "", 8.6)
                 pdf.set_draw_color(*LINE)
+                pdf.set_line_width(0.2)
                 pdf.set_text_color(*TEXT)
+                pdf.set_fill_color(255, 255, 255)
+                # Sarakkeiden leveydet: 2 saraketta -> puoliksi,
+                # muuten sisällön pituuden mukaan
+                if ncols == 2:
+                    col_widths = (87, 87)
+                else:
+                    weights = [
+                        max(6, 4 + 2.0 * min(
+                            max(len(sanitize(strip_md(r[ci]))) for r in rows), 36
+                        ))
+                        for ci in range(ncols)
+                    ]
+                    total = sum(weights)
+                    col_widths = tuple(174 * w / total for w in weights)
                 head_style = FontFace(emphasis="BOLD", fill_color=HEADER_BG, color=TEXT)
                 with pdf.table(
-                    col_widths=None,
+                    col_widths=col_widths,
                     text_align="LEFT",
-                    line_height=4.8,
-                    padding=1.4,
+                    line_height=6,
+                    padding=2,
                     borders_layout="ALL",
                 ) as table:
                     for ri, row in enumerate(rows):
@@ -161,29 +231,48 @@ def render(md_path: Path, out_path: Path) -> None:
                             tr.style = head_style
                         for cell in row:
                             tr.cell(sanitize(strip_md(cell)))
-                pdf.ln(3)
+                pdf.ln(3.5)
             continue
 
-        # Listat
+        # Luettelot
         m = re.match(r"^(\s*)[-*]\s+(.*)$", line)
         if m:
-            pdf.set_font("helvetica", "", 9.5)
-            text = sanitize(strip_md(m.group(2)))
+            label = m.group(2)
+            checkbox = label.startswith("☐")
+            if checkbox:
+                label = label[1:].lstrip()
+            text = sanitize(fillable(strip_md(label)))
             x0 = 18 + min(len(m.group(1)) / 2, 8)
-            pdf.set_x(x0)
-            pdf.cell(5, 5, "-")
-            pdf.multi_cell(0, 5, text, new_x="LMARGIN", new_y="NEXT")
-            pdf.set_x(18)
+            pdf.set_font("helvetica", "", 9.3)
+            th = pdf.multi_cell(0, 5, text, dry_run=True, output="HEIGHT", markdown=True)
+            if checkbox:
+                pdf.set_draw_color(*ACCENT)
+                pdf.set_line_width(0.35)
+                pdf.rect(x0 + 0.5, pdf.get_y() + 0.9, 3.6, 3.6)
+                pdf.set_x(x0 + 7)
+            else:
+                pdf.set_text_color(*ACCENT)
+                pdf.set_x(x0)
+                pdf.set_font("helvetica", "B", 9.3)
+                pdf.cell(5, 5, "-")
+                pdf.set_text_color(*TEXT)
+                pdf.set_x(x0 + 5)
+            pdf.multi_cell(0, 5, text, new_x="LMARGIN", new_y="NEXT", markdown=True)
+            pdf.ln(0.8)
             i += 1
             continue
-        m = re.match(r"^(\s*)\d+\.\s+(.*)$", line)
+        m = re.match(r"^(\s*)(\d+)\.\s+(.*)$", line)
         if m:
-            pdf.set_font("helvetica", "", 9.5)
-            text = sanitize(strip_md(m.group(2)))
+            text = sanitize(fillable(strip_md(m.group(3))))
             x0 = 18 + min(len(m.group(1)) / 2, 8)
+            pdf.set_font("helvetica", "", 9.3)
+            pdf.set_text_color(*ACCENT)
             pdf.set_x(x0)
-            pdf.multi_cell(0, 5, text, new_x="LMARGIN", new_y="NEXT")
-            pdf.set_x(18)
+            pdf.cell(6, 5, m.group(2) + ".")
+            pdf.set_text_color(*TEXT)
+            pdf.set_x(x0 + 6)
+            pdf.multi_cell(0, 5, text, new_x="LMARGIN", new_y="NEXT", markdown=True)
+            pdf.ln(0.8)
             i += 1
             continue
 
@@ -197,10 +286,10 @@ def render(md_path: Path, out_path: Path) -> None:
         ):
             i += 1
             para.append(lines[i])
-        text = sanitize(strip_md(" ".join(para)))
-        pdf.set_font("helvetica", "", 9.5)
-        pdf.multi_cell(0, 5, text, new_x="LMARGIN", new_y="NEXT")
-        pdf.ln(1.5)
+        text = sanitize(fillable(strip_md(" ".join(para))))
+        pdf.set_font("helvetica", "", 9.3)
+        pdf.multi_cell(0, 5, text, new_x="LMARGIN", new_y="NEXT", markdown=True)
+        pdf.ln(2)
         i += 1
 
     pdf.output(out_path)
