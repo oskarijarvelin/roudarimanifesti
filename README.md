@@ -1,8 +1,8 @@
 # Roudarimanifesti
 
-**Sitoumus tapahtuma-alan reilummista työtavoista.**
+**Reilumpi huominen tehdään yhdessä tänään.**
 
-Roudarimanifesti on avoin sitoumusdokumentti, johon tapahtuma-alan toimijat, festivaalit, tuotannot ja agentuurit voivat sitoutua osoittaakseen parantavansa alan työoloja ja seuraavansa vähintään työhyvinvointiin liittyviä asioita.
+Sitoumusdokumentti, johon tapahtuma-alan toimijat, festivaalit, tuotannot ja agentuurit voivat sitoutua osoittaakseen parantavansa alan työoloja ja seuraavansa vähintään työhyvinvointiin liittyviä asioita.
 
 Manifesti tunnistaa kaksi tasoa:
 
