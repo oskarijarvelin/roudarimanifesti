@@ -434,6 +434,14 @@
     text-align: left;
     padding: 9px 10px;
     border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .sig-logo {
+    display: block;
+    height: 28px;
+    max-width: 90px;
+    object-fit: contain;
+    border-radius: 4px;
   }
   table.sigs th {
     font-size: .72rem;
@@ -595,12 +603,13 @@
     <form class="sig-form" id="sigForm">
       <input type="text" id="sigOrg" placeholder="Toimija / organisaatio" required />
       <input type="text" id="sigPerson" placeholder="Vastuuhenkilö" />
+      <input type="url" id="sigLogo" placeholder="Organisaation logo (URL, valinnainen)" />
       <input type="date" id="sigDate" />
       <button type="submit">Allekirjoita</button>
     </form>
     <table class="sigs">
       <thead>
-        <tr><th>Toimija</th><th>Vastuuhenkilö</th><th>Liittymispäivä</th></tr>
+        <tr><th>Logo</th><th>Toimija</th><th>Vastuuhenkilö</th><th>Liittymispäivä</th></tr>
       </thead>
       <tbody id="sigBody"></tbody>
     </table>
@@ -1009,13 +1018,16 @@
     sigBody.innerHTML = "";
     if (!store.sigs.length) {
       var tr = document.createElement("tr");
-      tr.innerHTML = '<td colspan="3" class="empty-row">Ei vielä allekirjoittaneita. Ole ensimmäinen.</td>';
+      tr.innerHTML = '<td colspan="4" class="empty-row">Ei vielä allekirjoittaneita. Ole ensimmäinen.</td>';
       sigBody.appendChild(tr);
       return;
     }
     store.sigs.forEach(function (s) {
       var tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + esc(s.org) + "</td><td>" + esc(s.person || "-") + "</td><td>" + esc(s.date || "-") + "</td>";
+      var logoCell = s.logo
+        ? '<td><img class="sig-logo" src="' + esc(s.logo) + '" alt="' + esc(s.org) + '" onerror="this.remove()"></td>'
+        : "<td>-</td>";
+      tr.innerHTML = logoCell + "<td>" + esc(s.org) + "</td><td>" + esc(s.person || "-") + "</td><td>" + esc(s.date || "-") + "</td>";
       sigBody.appendChild(tr);
     });
   }
@@ -1026,9 +1038,10 @@
     var org = document.getElementById("sigOrg").value.trim();
     if (!org) return;
     var person = document.getElementById("sigPerson").value.trim();
+    var logo = document.getElementById("sigLogo").value.trim();
     var dateEl = document.getElementById("sigDate");
     var date = dateEl.value || new Date().toISOString().slice(0, 10);
-    store.sigs.push({ org: org, person: person, date: date });
+    store.sigs.push({ org: org, person: person, logo: logo, date: date });
     persist();
     renderSigs();
     this.reset();
