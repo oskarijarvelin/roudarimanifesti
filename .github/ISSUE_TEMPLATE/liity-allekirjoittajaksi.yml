@@ -18,6 +18,13 @@ body:
     validations:
       required: true
   - type: input
+    id: logo
+    attributes:
+      label: Organisaation logo (URL)
+      description: Suora linkki logoonsi (png, jpg tai svg). Näytetään allekirjoittajalistassa. Vapaaehtoinen.
+    validations:
+      required: false
+  - type: input
     id: date
     attributes:
       label: Liittymispäivä

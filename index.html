@@ -1050,6 +1050,7 @@
     var ghUrl = "https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=liity-allekirjoittajaksi.yml"
       + "&org=" + encodeURIComponent(org)
       + (person ? "&person=" + encodeURIComponent(person) : "")
+      + (logo ? "&logo=" + encodeURIComponent(logo) : "")
       + (date ? "&date=" + encodeURIComponent(date) : "");
     window.open(ghUrl, "_blank", "noopener");
   });
