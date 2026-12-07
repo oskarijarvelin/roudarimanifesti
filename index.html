@@ -96,11 +96,12 @@
   .tier-progress.dev b { color: var(--accent); }
   @media (max-width: 640px) {
     .progress-inner { gap: 8px; padding: 0 12px; }
+    /* Mobiilissa tasot + painikkeet samalla rivillä, haitari + prosentti alla */
+    .tier-progress { order: -2; font-size: .68rem; padding: 3px 7px; }
+    .progress-actions { order: -1; margin-left: auto; gap: 4px; }
+    .progress-actions .btn-ghost { padding: 4px 7px; font-size: .68rem; white-space: nowrap; }
+    .progress-track, .progress-label { order: 1; }
     .progress-track { min-width: 130px; }
-    /* Mobiilissa prosentit ja painikkeet haitareiden yläpuolella */
-    .tier-progress { order: -2; }
-    .progress-actions { order: -1; width: 100%; margin-left: 0; justify-content: flex-end; }
-    .progress-actions .btn-ghost { padding: 5px 8px; font-size: .74rem; }
   }
 
   button {
@@ -451,18 +452,7 @@
   <p class="sub">Reilumpi huominen tehdään yhdessä tänään.</p>
 </header>
 
-<div class="progress-panel">
-  <div class="progress-inner">
-    <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
-    <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
-    <span class="tier-progress">Perustaso: <b id="basePct">0 %</b></span>
-    <span class="tier-progress dev">Tavoitetaso: <b id="devPct">0 %</b></span>
-    <span class="progress-actions">
-      <button class="btn-ghost" id="btnToggleAll">Avaa kaikki</button>
-      <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
-    </span>
-  </div>
-</div>
+
 
 <div class="wrap">
 
@@ -502,6 +492,19 @@
       </div>
     </div>
   </section>
+
+  <div class="progress-panel">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
+    <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
+    <span class="tier-progress">Perustaso: <b id="basePct">0 %</b></span>
+    <span class="tier-progress dev">Tavoitetaso: <b id="devPct">0 %</b></span>
+    <span class="progress-actions">
+      <button class="btn-ghost" id="btnToggleAll">Avaa kaikki</button>
+      <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
+    </span>
+  </div>
+</div>
 
   <div class="commitments" id="commitments"></div>
 
