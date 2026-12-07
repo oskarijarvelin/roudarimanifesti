@@ -1,0 +1,46 @@
+name: Liity allekirjoittajaksi
+description: Lisää toimijasi Roudarimanifestin allekirjoittajalistaan.
+title: "Allekirjoitus: [toimijan nimi]"
+labels: ["allekirjoitus"]
+body:
+  - type: input
+    id: org
+    attributes:
+      label: Toimija / organisaatio
+      description: Nimi samassa muodossa kuin julkisissa kanavissanne.
+    validations:
+      required: true
+  - type: input
+    id: person
+    attributes:
+      label: Vastuuhenkilö
+      description: Manifestin sitoumuksista vastaava henkilö (nimi + rooli).
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Liittymispäivä
+      description: Muodossa VVVV-KK-PP. Jätä tyhjäksi, niin käytetään tämän päivän päivämäärää.
+    validations:
+      required: false
+  - type: dropdown
+    id: level
+    attributes:
+      label: Lähtötaso
+      description: Manifesti mahdollistaa liittymisen perustasolla ja kehittymisen omaan tahtiin.
+      options:
+        - Perustaso
+        - Perustaso + kehitystason tavoitteita
+        - Kehitystaso
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Vahvistus
+      options:
+        - label: Organisaatiomme sitoutuu manifestin perustason sitoumuksiin (kirjalliset sopimukset, lainmukaiset korvaukset ja lepoajat, työhyvinvoinnin vuosiseuranta).
+          required: true
+        - label: Olemme valmiita raportoimaan edistymisen vähintään sisäisesti vuosittain.
+          required: true

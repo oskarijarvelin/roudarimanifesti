@@ -93,6 +93,16 @@
   }
   .progress-label { font-size: .85rem; color: var(--muted); white-space: nowrap; }
   .progress-label b { color: var(--text); }
+  .tier-progress {
+    font-size: .75rem;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .tier-progress b { color: var(--accent2); }
+  .tier-progress.dev b { color: var(--accent); }
 
   button {
     font: inherit;
@@ -106,6 +116,7 @@
   }
   button:hover { background: var(--card2); border-color: var(--accent); }
   .btn-ghost { padding: 5px 10px; font-size: .8rem; }
+  .btn-primary { border-color: var(--accent); color: var(--accent); }
 
   /* Intro */
   .intro {
@@ -171,6 +182,7 @@
   }
   @media (min-width: 620px) { .mini-progress { display: block; } }
   .mini-fill { height: 100%; width: 0%; background: var(--ok); }
+  .mini-label { font-size: .72rem; color: var(--muted); white-space: nowrap; }
   .chevron {
     flex: none;
     color: var(--muted);
@@ -215,16 +227,18 @@
     font-size: .92rem;
   }
   ul.metrics li b { color: var(--accent2); font-weight: 600; }
+
+  /* Tasks */
   .task {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 9px 10px;
+    padding: 10px 12px;
     border-radius: 8px;
-    margin-bottom: 2px;
+    margin-bottom: 6px;
     font-size: .92rem;
+    background: var(--bg2);
   }
-  .task:hover { background: var(--bg2); }
+  .task.done { background: rgba(111, 206, 126, .07); }
+  .task-row { display: flex; gap: 12px; align-items: flex-start; }
+  .task-row:hover { cursor: default; }
   .task input[type="checkbox"] {
     flex: none;
     width: 18px;
@@ -233,7 +247,8 @@
     accent-color: var(--accent);
     cursor: pointer;
   }
-  .task.done label { text-decoration: line-through; color: var(--muted); }
+  .task.done .task-label { text-decoration: line-through; color: var(--muted); }
+  .task-label { flex: 1; min-width: 0; }
   .task .lvl {
     flex: none;
     font-size: .68rem;
@@ -245,6 +260,68 @@
   }
   .lvl.base { color: var(--accent2); border: 1px solid rgba(79,195,247,.4); }
   .lvl.dev { color: var(--accent); border: 1px solid rgba(245,166,35,.4); }
+  .task-detail {
+    margin: 8px 0 0 30px;
+    font-size: .82rem;
+    color: var(--muted);
+    display: grid;
+    grid-template-columns: minmax(90px, max-content) 1fr;
+    gap: 2px 10px;
+  }
+  .task-detail dt { font-weight: 600; color: var(--accent2); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+  .task-detail dd { margin: 0; }
+  .task-detail .tpl { margin-top: 4px; }
+  .task-detail .tpl a { color: var(--accent); }
+  .task-tracking {
+    margin: 10px 0 0 30px;
+    display: none;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .task.done .task-tracking { display: flex; }
+  .task-tracking label { font-size: .75rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .task-tracking input {
+    font: inherit;
+    font-size: .8rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+  .task-tracking input:focus { outline: none; border-color: var(--accent); }
+  .task-tracking input[type="date"] { color-scheme: dark; }
+
+  /* Tracking panel */
+  .tracking-panel {
+    margin-top: 34px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+  }
+  .tracking-panel h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+  .tracking-panel p { font-size: .9rem; color: var(--muted); margin: 0 0 14px; }
+  .tracking-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Report */
+  .report { display: none; }
+  .report.active { display: block; }
+  .report h2 { color: var(--accent); }
+  .report h3 { margin: 22px 0 6px; font-size: 1rem; }
+  .report .rep-meta { color: var(--muted); font-size: .9rem; }
+  .report ul { padding-left: 20px; }
+  .report li { margin-bottom: 8px; font-size: .92rem; }
+  .report li .rep-date, .report li .rep-owner { color: var(--muted); font-size: .82rem; }
+  .rep-summary {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    font-size: .95rem;
+  }
 
   /* Join + signatories */
   .join {
@@ -311,6 +388,19 @@
     z-index: 50;
   }
   .flash.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .flash.err { background: var(--danger); color: #fff; }
+
+  /* Tulostus: vain vuosiraportti */
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero, .progress-panel, .commitments, .tracking-panel, .join, footer, .flash, #reportClose { display: none !important; }
+    .report { display: block !important; }
+    .report h2 { color: #111; }
+    .report h3 { color: #333; }
+    .report .rep-meta, .report li .rep-date, .report li .rep-owner { color: #666; }
+    .rep-summary { background: #f4f4f4; border-color: #ccc; color: #111; }
+    .report a { color: #111; text-decoration: none; }
+  }
 </style>
 </head>
 <body>
@@ -328,6 +418,8 @@
   <div class="progress-inner">
     <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
     <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
+    <span class="tier-progress">Perustaso: <b id="basePct">0 %</b></span>
+    <span class="tier-progress dev">Kehitystaso: <b id="devPct">0 %</b></span>
     <button class="btn-ghost" id="btnOpen">Avaa kaikki</button>
     <button class="btn-ghost" id="btnClose">Sulje kaikki</button>
     <button class="btn-ghost" id="btnReset">Nollaa valinnat</button>
@@ -339,10 +431,28 @@
   <section class="intro">
     <h2>Miksi tämä manifesti on olemassa</h2>
     <p>Suomalainen tapahtuma-ala kasvaa, mutta sen työtavat eivät ole kehittyneet samassa tahdissa. Alan keskustelussa nousevat toistuvasti esiin samat epäkohdat: puutteelliset kirjalliset työsopimukset, palkan ja työn vaativuuden välinen kuilu, sesonkien jatkuva venyminen, palkatonta talkootyötä hyödyntävä toiminta sekä keikkalaisten ja freelancereiden heikko oikeusturva.</p>
-    <p>Tapahtumat eivät synny ilman roudareita, teknikoita, tuottajia ja muita tekijöitä. Ala, joka nojaa tekijöidensä intohimoon, kantaa vastuun siitä, ettei intohimo syö tekijää. Avaa jokainen sitoumus klikkaamalla: sen alta löytyvät konkreettiset mittarit ja tehtävälista, jota toimija voi seurata ja ruksia toteutuneeksi.</p>
+    <p>Tapahtumat eivät synny ilman roudareita, teknikoita, tuottajia ja muita tekijöitä. Ala, joka nojaa tekijöidensä intohimoon, kantaa vastuun siitä, ettei intohimo syö tekijää. Avaa jokainen sitoumus klikkaamalla: sen alta löytyvät mittarit ja tarkennettu tehtävälista, jossa jokaisella tehtävällä on tulos, todiste, vastuurooli ja aikataulu.</p>
   </section>
 
   <div class="commitments" id="commitments"></div>
+
+  <section class="tracking-panel">
+    <h2>Edistymisen seuranta</h2>
+    <p>Ruksitut tehtävät, päivämäärät ja vastuuhenkilöt tallentuvat tähän selaimeen. Vie tila tiedostoon varmuuden vuoksi, tuo se toisella koneella tai jaa se linkkinä. Vuosiraportti kokoaa toteutuneet tehtävät ja mittarit tulostettavaan muotoon (sitoumus 9).</p>
+    <div class="tracking-buttons">
+      <button id="btnExport">Vie tila tiedostoon</button>
+      <button id="btnImport">Tuo tila tiedostosta</button>
+      <button id="btnShare">Kopioi jakolinkki</button>
+      <button class="btn-primary" id="btnReport">Koosta vuosiraportti</button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none" />
+    </div>
+  </section>
+
+  <section class="report" id="report">
+    <button class="btn-ghost" id="reportClose">✕ Sulje raportti</button>
+    <h2>Vuosiraportti – manifestin toteutuminen</h2>
+    <div id="reportBody"></div>
+  </section>
 
   <section class="join">
     <h2>Liittyminen ja seuranta</h2>
@@ -352,7 +462,7 @@
       <li>Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti.</li>
       <li>Manifestia päivitetään alan kehittyessä: kehitystason käytännöt voivat tulla perustasoa.</li>
     </ol>
-    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Merkitse oma organisaatiosi allekirjoittaneeksi. Tiedot tallentuvat tähän selaimeen, joten voit käyttää sivua myös sisäisen tilan seurantaan.</p>
+    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Merkitse oma organisaatiosi allekirjoittaneeksi. Tiedot tallentuvat tähän selaimeen, joten voit käyttää sivua myös sisäisen tilan seuranta. Julkiseen allekirjoittajalistaan liitytään pull requestilla tai issuela (ks. repositorion README).</p>
     <form class="sig-form" id="sigForm">
       <input type="text" id="sigOrg" placeholder="Toimija / organisaatio" required />
       <input type="text" id="sigPerson" placeholder="Vastuuhenkilö" />
@@ -374,163 +484,39 @@
 
 <div class="flash" id="flash"></div>
 
+<script src="manifest-data.js"></script>
 <script>
 (function () {
   "use strict";
 
-  var COMMITMENTS = [
-    {
-      title: "Kirjallinen työsopimus aina ennen työn aloittamista",
-      summary: "Suullista sovintoa ei käytetä työsuhteen perustana.",
-      levels: ["base"],
-      metrics: [
-        { label: "Kirjallisen sopimuksen kattavuus", target: "100 % työsuhteista, myös yksittäisistä keikoista" },
-        { label: "Sopimuksen ajoitus", target: "Sopimus allekirjoitettu ennen ensimmäistä työvuoroa" },
-        { label: "Suullisesti sovittuja työsuhteita", target: "0 kpl / kausi" }
-      ],
-      tasks: [
-        { label: "Otetaan käyttöön kirjalliset työsopimus- ja keikkasopimusmallit (esim. Temen ja liittojen mallit)", level: "base" },
-        { label: "Sopimuksen pakolliset kohdat tarkistetaan: työn sisältö, palkka, työaika ja osapuolet", level: "base" },
-        { label: "Määritellään, kuka organisaatiossa tekee ja hyväksyy sopimukset", level: "base" },
-        { label: "Dokumentoitu rekrytointi- ja keikkavarausprosessi, jossa sopimus on ainoa aloitusehto", level: "dev" }
-      ]
-    },
-    {
-      title: "Reilu palkka todelliseen työhön perustuen",
-      summary: "Lisävastuu neuvotellaan osaksi palkkaa, ja lisät maksetaan kaikille.",
-      levels: ["base", "dev"],
-      metrics: [
-        { label: "Palkkakartoituksen tekeminen", target: "Tehty vähintään joka toinen vuosi" },
-        { label: "Palkkataso vertailussa", target: "Vähintään alan palkkasuosituksen (esim. TEME) mukainen" },
-        { label: "Lisäkorvausten virhepuosuus palkkalaskelmissa", target: "0 virhettä tarkastusjakson aikana" }
-      ],
-      tasks: [
-        { label: "Tehdään palkkakartoitus kaikista tehtävistä ja verrataan alan suosituksiin", level: "base" },
-        { label: "Varmistetaan ilta-, yö-, sunnuntai- ja ylityölisien laskenta myös keikka- ja määräaikaissopimuksilla", level: "base" },
-        { label: "Sovitaan, miten budjetti-, tiimi- tai esihenkilövastuu nostaa palkkaa", level: "base" },
-        { label: "Julkaistaan sisäinen palkkaperiaate tai palkkahaitari", level: "dev" }
-      ]
-    },
-    {
-      title: "Työaika ja lepo kunnioitetaan",
-      summary: "Venyminen ei ole jatkuvuuden ehto, ja ylityö perustuu aina suostumukseen.",
-      levels: ["base"],
-      metrics: [
-        { label: "Lepoaikarikkeet (11 h / vrk, 35 h / vko)", target: "0 kpl / kausi" },
-        { label: "Dokumentoitu ylityösuostumus", target: "100 % ylityötunneista" },
-        { label: "Työaikakirjanpidon kattavuus", target: "100 % henkilöstöstä ja keikkalaisista" },
-        { label: "Keskimääräinen työpäivän pituus ruuhkasesongissa", target: "Seurataan ja raportoidaan sisäisesti" }
-      ],
-      tasks: [
-        { label: "Suunnitellaan sesonkien henkilöstöresursointi etukäteen niin, ettei jatkuva ylityö ole välttämätön", level: "base" },
-        { label: "Varmistetaan työaikakirjanpito myös keikkalaisille ja raksavuoroille", level: "base" },
-        { label: "Sovitaan ylityöneuvottelukäytäntö ja lepoaikojen seuranta tuotannossa", level: "base" },
-        { label: "Vuorolistat laaditaan vähintään kaksi viikkoa etukäteen", level: "dev" }
-      ]
-    },
-    {
-      title: "Työ on työtä, talkoot ovat talkoita",
-      summary: "Kannattavassa toiminnassa ydinhenkilöstöä ei korvata palkattomalla työllä.",
-      levels: ["base"],
-      metrics: [
-        { label: "Palkatonta työtä ydinrooleissa (näyttämö, turvallisuus, tuotanto)", target: "0 tuntia" },
-        { label: "Talkoovakuutusten ja -ohjeiden kattavuus", target: "100 % talkoolaisista" },
-        { label: "Talkootyön ehtojen, vastuiden ja verokohtelun selvitys", target: "Ajantasainen kirjallinen selvitys" }
-      ],
-      tasks: [
-        { label: "Rajataan, mitä tehtäviä ei koskaan hoideta talkoilla tuottavassa toiminnassa", level: "base" },
-        { label: "Selvitetään talkootyön vakuutus- ja verovelvoitteet ja dokumentoidaan käytäntö", level: "base" },
-        { label: "Laaditaan talkoolaisille kohtelun ja ohjauksen perusohje", level: "base" },
-        { label: "Arvioidaan vuosittain, mitkä talkoitehtävät pitäisi muuttaa palkallisiksi", level: "dev" }
-      ]
-    },
-    {
-      title: "Työhyvinvointia seurataan ja sen näkyy teoissa",
-      summary: "Manifestin minimisitoumus: vähintään vuosittainen seuranta ja toimenpiteet.",
-      levels: ["base"],
-      metrics: [
-        { label: "Työhyvinvointikyselyn toteutus", target: "Vähintään 1 kertaa / vuosi" },
-        { label: "Kyselyn vastausaktiivisuus", target: "Yli 60 % henkilöstöstä ja keskeisistä freelancereista" },
-        { label: "Sovitut toimenpiteet edellisen seurannan pohjalta", target: "Kirjatut vastuuhenkilöt ja aikataulut" },
-        { label: "Toimenpiteiden toteutuma", target: "Raportoitu seuraavassa seurannassa" }
-      ],
-      tasks: [
-        { label: "Valitaan tai laaditaan työhyvinvointikysely ja aikataulutetaan se vuosittain", level: "base" },
-        { label: "Laajennetaan seuranta freelancereihin ja säännöllisiin keikkakumppaneihin", level: "base" },
-        { label: "Käsitellään tulokset työyhteisössä avoimesti ja sovitaan toimenpiteet", level: "base" },
-        { label: "Seurataan myös psyykkistä kuormitusta ja yksin työskentelyn tukea (esim. TTL:n mallit)", level: "dev" }
-      ]
-    },
-    {
-      title: "Palautekanava, joka toimii kaikilla tasoilla",
-      summary: "Epäkohtia voi tuoda esiin ilman seuraamuksia.",
-      levels: ["base"],
-      metrics: [
-        { label: "Vastausaika palautteeseen", target: "Enintään 14 päivää" },
-        { label: "Anonyymin palautuskanavan olemassaolo", target: "Kyllä, kaikille tekijöille" },
-        { label: "Keikkaselvityksiin tai työtarjontaan liittyvät seuraukset palautteesta", target: "0 havaintoa" }
-      ],
-      tasks: [
-        { label: "Perustetaan anonyymi palautekanava ja kerrotaan siitä kaikille tekijöille", level: "base" },
-        { label: "Sovitaan palautteiden käsittelyprosessi, omistaja ja vastausaika", level: "base" },
-        { label: "Laaditaan vuosittainen palauteselvitys toistuvista ongelmista ja korjauksista", level: "base" },
-        { label: "Määritellään ja seurataan nollatoleranssi palautteen aiheuttamille vastatoimille", level: "dev" }
-      ]
-    },
-    {
-      title: "Turvallisuus ja jaksaminen osana tuotantoa",
-      summary: "Työturvallisuus ja palautuminen suunnitellaan, eikä korjata jälkikäteen.",
-      levels: ["base", "dev"],
-      metrics: [
-        { label: "Riskienarviointien kattavuus tapahtumia kohden", target: "100 % tuotannoista" },
-        { label: "Työtapaturmat ja läheltä piti -tilanteet", target: "Seuranta ja seikkailuselvitys jokaisesta" },
-        { label: "Perusolosuhteet (vesi, wc, tauko- ja lämpöolosuhteet)", target: "Toteutuu kaikissa tuotannoissa" }
-      ],
-      tasks: [
-        { label: "Turvallisuus ja tekijöiden perusolosuhteet kirjataan tuotantosuunnitelman pakollisiksi kohdiksi", level: "base" },
-        { label: "Laaditaan helle- ja sääolosuhdeohje tauotuksineen", level: "base" },
-        { label: "Nimetään turvallisuusvastuu jokaiseen tapahtumaan", level: "base" },
-        { label: "Arvioidaan psykososiaalista kuormitusta osana hyvinvointiseurantaa", level: "dev" }
-      ]
-    },
-    {
-      title: "Vastuu koko ketjusta",
-      summary: "Hintakilpailua ei ajeta työntekijöiden ehdoilla.",
-      levels: ["base", "dev"],
-      metrics: [
-        { label: "Alihankkijoille viestitetyt työehtoperiaatteet", target: "100 % uusista sopimuksista" },
-        { label: "Hankinnoissa työehdoille asetetut vähimmäisvaatimukset", target: "Kirjattu hankintakriteereihin" }
-      ],
-      tasks: [
-        { label: "Lisätään työehtoperiaatteet alihankinta- ja palvelusopimusten liitteeksi", level: "base" },
-        { label: "Keskustellaan manifestista avoimesti tärkeimpien kumppaneiden kanssa", level: "base" },
-        { label: "Suositaan hankinnoissa sitoutuneita toimijoita ja vältetään vain hintaa painottavia kilpailutuksia", level: "dev" }
-      ]
-    },
-    {
-      title: "Pelisäännöt julki",
-      summary: "Toimija kertoo avoimesti, millä ehdoilla se työllistää.",
-      levels: ["base", "dev"],
-      metrics: [
-        { label: "Julkinen selvitys sovellettavista työehdoista (TES, sopimuskäytännöt)", target: "Julkaistu ja ajantasainen" },
-        { label: "Vuosiselvitys manifestin toteutumisesta", target: "Julkaistu vähintään sisäisesti" }
-      ],
-      tasks: [
-        { label: "Julkaistaan työntekijäohje tai sivusto, jossa kerrotaan sovellettavat työehdot ja korvausperiaatteet", level: "base" },
-        { label: "Osallistutaan alan yhteiseen keskusteluun työtapojen kehittämisestä", level: "base" },
-        { label: "Julkaistaan vuosittainen edistymisraportti manifestin toteutumisesta", level: "dev" }
-      ]
-    }
-  ];
+  if (!window.MANIFEST_DATA || !window.MANIFEST_DATA.commitments) {
+    document.getElementById("commitments").innerHTML =
+      "<p style='color:#e2606b'>Tehtävadataa ei löytynyt (manifest-data.js). Tarkista, että tiedosto on samassa kansiossa index.html:n kanssa.</p>";
+    return;
+  }
+  var COMMITMENTS = window.MANIFEST_DATA.commitments;
 
-  var STORAGE_KEY = "roudarimanifesti-v1";
+  var STORAGE_KEY = "roudarimanifesti-v2";
   var store = { tasks: {}, open: [], sigs: [] };
+
+  function migrateV1() {
+    try {
+      var old = JSON.parse(localStorage.getItem("roudarimanifesti-v1") || "null");
+      if (old && old.tasks) {
+        Object.keys(old.tasks).forEach(function (k) {
+          if (old.tasks[k]) store.tasks[k] = { done: true, date: "", owner: "" };
+        });
+      }
+    } catch (e) { /* ei vanhaa dataa */ }
+  }
+  migrateV1();
+
   try {
     var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && typeof saved === "object") {
-      store.tasks = saved.tasks || {};
-      store.open = saved.open || [];
-      store.sigs = saved.sigs || [];
+      store.tasks = saved.tasks || store.tasks;
+      store.open = saved.open || store.open;
+      store.sigs = saved.sigs || store.sigs;
     }
   } catch (e) { /* storage ei käytettävissä, jatketaan muistissa */ }
 
@@ -538,11 +524,23 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
   }
 
+  function taskState(tid) {
+    if (!store.tasks[tid]) store.tasks[tid] = { done: false, date: "", owner: "" };
+    return store.tasks[tid];
+  }
+
   var root = document.getElementById("commitments");
   var totalTasks = 0, doneTasks = 0;
+  var baseTotal = 0, baseDone = 0, devTotal = 0, devDone = 0;
+
+  function esc(s) {
+    var d = document.createElement("div");
+    d.textContent = s == null ? "" : String(s);
+    return d.innerHTML;
+  }
 
   COMMITMENTS.forEach(function (c, ci) {
-    c.id = "c" + ci;
+    c.num = ci + 1;
     var card = document.createElement("div");
     card.className = "commit" + (store.open.indexOf(c.id) >= 0 ? " open" : "");
 
@@ -551,8 +549,9 @@
     head.setAttribute("aria-expanded", card.classList.contains("open") ? "true" : "false");
     head.innerHTML =
       '<span class="commit-num">' + (ci + 1) + "</span>" +
-      '<span class="commit-title"><h3>' + c.title + "</h3><p>" + c.summary + "</p></span>" +
+      '<span class="commit-title"><h3>' + esc(c.title) + "</h3><p>" + esc(c.summary) + "</p></span>" +
       '<span class="commit-meta">' +
+        '<span class="mini-label" id="miniLabel-' + ci + '">0/0</span>' +
         '<span class="mini-progress"><span class="mini-fill" style="display:block"></span></span>' +
         '<span class="chevron">▼</span>' +
       "</span>";
@@ -579,44 +578,99 @@
     mul.className = "metrics";
     c.metrics.forEach(function (m) {
       var li = document.createElement("li");
-      li.innerHTML = "<b>" + m.label + ":</b> " + m.target;
+      li.innerHTML = "<b>" + esc(m.label) + ":</b> " + esc(m.target);
       mul.appendChild(li);
     });
     body.appendChild(mul);
 
     var th = document.createElement("h4");
     th.className = "section-h";
-    th.textContent = "Tehtävät (ruksaa toteutuneet)";
+    th.textContent = "Tehtävät (ruksaa toteutuneet ja kirjaa päivä + vastuu)";
     body.appendChild(th);
 
     var tul = document.createElement("ul");
     tul.className = "tasks";
     c.tasks.forEach(function (t, ti) {
       totalTasks++;
+      if (t.level === "base") baseTotal++; else devTotal++;
       var tid = c.id + "-t" + ti;
-      if (store.tasks[tid]) doneTasks++;
+      var st = taskState(tid);
+      if (st.done) {
+        doneTasks++;
+        if (t.level === "base") baseDone++; else devDone++;
+      }
+
       var li = document.createElement("li");
-      li.className = "task" + (store.tasks[tid] ? " done" : "");
+      li.className = "task" + (st.done ? " done" : "");
+
+      var row = document.createElement("div");
+      row.className = "task-row";
+
       var cb = document.createElement("input");
       cb.type = "checkbox";
-      cb.checked = !!store.tasks[tid];
+      cb.checked = !!st.done;
       cb.id = tid;
       var lab = document.createElement("label");
       lab.htmlFor = tid;
+      lab.className = "task-label";
       lab.textContent = t.label;
       var lvl = document.createElement("span");
       lvl.className = "lvl " + t.level;
       lvl.textContent = t.level === "base" ? "Perustaso" : "Kehitystaso";
+      row.appendChild(cb);
+      row.appendChild(lab);
+      row.appendChild(lvl);
+      li.appendChild(row);
+
+      var dl = document.createElement("dl");
+      dl.className = "task-detail";
+      dl.innerHTML =
+        "<dt>Tulos</dt><dd>" + esc(t.outcome) + "</dd>" +
+        "<dt>Todiste</dt><dd>" + esc(t.evidence) + "</dd>" +
+        "<dt>Vastuu</dt><dd>" + esc(t.owner) + "</dd>" +
+        "<dt>Aikataulu</dt><dd>" + esc(t.cadence) + "</dd>" +
+        (t.template
+          ? '<dt>Pohja</dt><dd class="tpl"><a href="' + esc(t.template) + '">' + esc(t.template) + "</a></dd>"
+          : "");
+      li.appendChild(dl);
+
+      var tr = document.createElement("div");
+      tr.className = "task-tracking";
+      var dLab = document.createElement("label");
+      dLab.textContent = "Toteutunut:";
+      var dIn = document.createElement("input");
+      dIn.type = "date";
+      dIn.value = st.date || "";
+      dLab.appendChild(dIn);
+      var oLab = document.createElement("label");
+      oLab.textContent = "Vastuuhenkilö:";
+      var oIn = document.createElement("input");
+      oIn.type = "text";
+      oIn.placeholder = "nimi";
+      oIn.value = st.owner || "";
+      oLab.appendChild(oIn);
+      tr.appendChild(dLab);
+      tr.appendChild(oLab);
+      li.appendChild(tr);
+
       cb.addEventListener("change", function () {
-        store.tasks[tid] = cb.checked;
-        li.classList.toggle("done", cb.checked);
+        var s = taskState(tid);
+        s.done = cb.checked;
+        if (cb.checked && !s.date) {
+          try { s.date = new Date().toISOString().slice(0, 10); } catch (e) {}
+          dIn.value = s.date;
+        }
+        if (!cb.checked) { s.date = ""; s.owner = ""; dIn.value = ""; oIn.value = ""; }
         doneTasks += cb.checked ? 1 : -1;
+        if (t.level === "base") baseDone += cb.checked ? 1 : -1;
+        else devDone += cb.checked ? 1 : -1;
+        li.classList.toggle("done", cb.checked);
         persist();
         updateProgress();
       });
-      li.appendChild(cb);
-      li.appendChild(lab);
-      li.appendChild(lvl);
+      dIn.addEventListener("change", function () { taskState(tid).date = dIn.value; persist(); });
+      oIn.addEventListener("change", function () { taskState(tid).owner = oIn.value; persist(); });
+
       tul.appendChild(li);
     });
     body.appendChild(tul);
@@ -632,26 +686,27 @@
 
     card.appendChild(head);
     card.appendChild(body);
+    card._commit = c;
     card._fill = head.querySelector(".mini-fill");
-    card._count = c.tasks.length;
-    card._done = function () {
-      var n = 0;
-      c.tasks.forEach(function (t, ti) { if (store.tasks[c.id + "-t" + ti]) n++; });
-      return n;
-    };
+    card._label = head.querySelector(".mini-label");
     root.appendChild(card);
   });
+
+  function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
 
   function updateProgress() {
     var cards = root.children;
     for (var i = 0; i < cards.length; i++) {
-      var done = cards[i]._done();
-      var pct = Math.round((done / cards[i]._count) * 100);
-      cards[i]._fill.style.width = pct + "%";
+      var c = cards[i]._commit;
+      var done = 0;
+      c.tasks.forEach(function (t, ti) { if (store.tasks[c.id + "-t" + ti] && store.tasks[c.id + "-t" + ti].done) done++; });
+      cards[i]._fill.style.width = pct(done, c.tasks.length) + "%";
+      cards[i]._label.textContent = done + "/" + c.tasks.length;
     }
-    var overall = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-    document.getElementById("overallFill").style.width = overall + "%";
-    document.getElementById("overallPct").textContent = overall + " %";
+    document.getElementById("overallFill").style.width = pct(doneTasks, totalTasks) + "%";
+    document.getElementById("overallPct").textContent = pct(doneTasks, totalTasks) + " %";
+    document.getElementById("basePct").textContent = pct(baseDone, baseTotal) + " %";
+    document.getElementById("devPct").textContent = pct(devDone, devTotal) + " %";
   }
   updateProgress();
 
@@ -666,20 +721,149 @@
     persist();
   });
   document.getElementById("btnReset").addEventListener("click", function () {
-    if (!window.confirm("Nollataanko kaikki tehtävävalinnat ja allekirjoitukset?")) return;
-    store = { tasks: {}, open: store.open, sigs: [] };
+    if (!window.confirm("Nollataanko kaikki tehtävävalinnat, päivämäärät ja allekirjoitukset?")) return;
+    store = { tasks: {}, open: [], sigs: [] };
     persist();
     window.location.reload();
   });
 
+  /* Vienti, tuonti, jakolinkki */
+  function flash(msg, isErr) {
+    var el = document.getElementById("flash");
+    el.textContent = msg;
+    el.classList.toggle("err", !!isErr);
+    el.classList.add("show");
+    window.setTimeout(function () { el.classList.remove("show"); }, 2400);
+  }
+
+  document.getElementById("btnExport").addEventListener("click", function () {
+    var payload = {
+      app: "roudarimanifesti",
+      dataVersion: window.MANIFEST_DATA.version,
+      exported: new Date().toISOString(),
+      tasks: store.tasks,
+      sigs: store.sigs
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "roudarimanifesti-tila-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    flash("Tila viety tiedostoon.");
+  });
+
+  document.getElementById("btnImport").addEventListener("click", function () {
+    document.getElementById("importFile").click();
+  });
+  document.getElementById("importFile").addEventListener("change", function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(reader.result);
+        if (!data || data.app !== "roudarimanifesti" || typeof data.tasks !== "object") {
+          flash("Tiedoston muoto ei kelpaa.", true);
+          return;
+        }
+        if (!window.confirm("Tuodaanko tila tiedostosta? Nykyiset valinnat korvataan.")) return;
+        store.tasks = data.tasks || {};
+        store.sigs = data.sigs || [];
+        persist();
+        window.location.reload();
+      } catch (e) {
+        flash("Tiedostoa ei voitu lukea.", true);
+      }
+    };
+    reader.readAsText(f);
+    ev.target.value = "";
+  });
+
+  document.getElementById("btnShare").addEventListener("click", function () {
+    var payload = { tasks: store.tasks, sigs: store.sigs };
+    var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    var url = window.location.href.split("#")[0] + "#tila=" + encoded;
+    var done = function () { flash("Jakolinkki kopioitu leikepöydälle."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () {
+        window.prompt("Kopioi linkki käsin:", url);
+      });
+    } else {
+      window.prompt("Kopioi linkki käsin:", url);
+    }
+  });
+
+  /* Jakolinkistä tuonti */
+  (function importFromHash() {
+    var m = window.location.hash.match(/^#tila=(.+)$/);
+    if (!m) return;
+    try {
+      var data = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+      if (data && typeof data.tasks === "object") {
+        store.tasks = data.tasks;
+        store.sigs = data.sigs || [];
+        persist();
+        flash("Tila tuotu jakolinkistä.");
+      }
+    } catch (e) { /* huono linkki, ohitetaan */ }
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  })();
+
+  /* Vuosiraportti */
+  function buildReport() {
+    var body = document.getElementById("reportBody");
+    var html = "";
+    var today = new Date().toISOString().slice(0, 10);
+    html += '<p class="rep-meta">Koostettu ' + today + ". Kattavuus: " + doneTasks + "/" + totalTasks +
+      " tehtävää (" + pct(doneTasks, totalTasks) + " %). Perustaso: " + baseDone + "/" + baseTotal +
+      ", kehitystaso: " + devDone + "/" + devTotal + ".</p>";
+
+    COMMITMENTS.forEach(function (c) {
+      var rows = "";
+      c.tasks.forEach(function (t, ti) {
+        var s = store.tasks[c.id + "-t" + ti];
+        if (!s || !s.done) return;
+        rows += "<li>" + esc(t.label) +
+          (s.date ? ' <span class="rep-date">— toteutunut ' + esc(s.date) + "</span>" : "") +
+          (s.owner ? ' <span class="rep-owner">(vastuu: ' + esc(s.owner) + ")</span>" : "") +
+          (t.evidence ? "<br/><span class='rep-owner'>Todiste: " + esc(t.evidence) + "</span>" : "") +
+          "</li>";
+      });
+      var done = c.tasks.filter(function (t, ti) {
+        var s = store.tasks[c.id + "-t" + ti];
+        return s && s.done;
+      }).length;
+      html += "<h3>" + c.num + ". " + esc(c.title) + " (" + done + "/" + c.tasks.length + ")</h3>";
+      if (rows) html += "<ul>" + rows + "</ul>";
+      else html += '<p class="rep-meta">Ei vielä toteutuneita tehtäviä.</p>';
+      html += '<div class="rep-summary"><b>Mittarit:</b> ' +
+        c.metrics.map(function (m) { return esc(m.label) + " — " + esc(m.target); }).join(" · ") + "</div>";
+    });
+
+    if (store.sigs.length) {
+      html += "<h3>Allekirjoitukset (sisäinen kirjanpito)</h3><ul>" +
+        store.sigs.map(function (s) {
+          return "<li>" + esc(s.org) + (s.person ? " / " + esc(s.person) : "") + (s.date ? " — " + esc(s.date) : "") + "</li>";
+        }).join("") + "</ul>";
+    }
+
+    body.innerHTML = html;
+  }
+
+  document.getElementById("btnReport").addEventListener("click", function () {
+    buildReport();
+    document.getElementById("report").classList.add("active");
+    window.print();
+  });
+  document.getElementById("reportClose").addEventListener("click", function () {
+    document.getElementById("report").classList.remove("active");
+  });
+
   /* Allekirjoitukset */
   var sigBody = document.getElementById("sigBody");
-
-  function esc(s) {
-    var d = document.createElement("div");
-    d.textContent = s;
-    return d.innerHTML;
-  }
 
   function renderSigs() {
     sigBody.innerHTML = "";
@@ -696,13 +880,6 @@
     });
   }
   renderSigs();
-
-  function flash(msg) {
-    var el = document.getElementById("flash");
-    el.textContent = msg;
-    el.classList.add("show");
-    window.setTimeout(function () { el.classList.remove("show"); }, 2200);
-  }
 
   document.getElementById("sigForm").addEventListener("submit", function (ev) {
     ev.preventDefault();

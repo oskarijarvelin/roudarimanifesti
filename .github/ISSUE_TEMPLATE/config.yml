@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Yleinen keskustelu
+    url: https://github.com/oskarijarvelin/roudarimanifesti/discussions
+    about: Kysymykset ja avoin keskustelu manifestista ja alan työtapoista.

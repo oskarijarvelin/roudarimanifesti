@@ -1,0 +1,38 @@
+name: Ehdota muutosta manifestiin
+description: Parannusehdotus manifestin tekstiin, sitoumuksiin tai tehtäviin.
+title: "Ehdotus: [lyhyt aihe]"
+labels: ["ehdotus"]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: Mitä ehdotus koskee?
+      options:
+        - Manifestin tekstiä (sitoumukset, perustaso, kehitystaso)
+        - Tehtävälistoja tai mittareita (manifest-data.js)
+        - Valmiita pohjia (templates/)
+        - Sivustoa (index.html)
+        - Jotain muuta
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Mikä ongelma tai puute?
+      description: Kuvaile konkreettisesti, mikä nykykäytännössä on epäreilua tai epäselvää.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Ehdotettu muutos
+      description: Mitä ehdotat muutettavaksi ja miksi se olisi toteutettavissa alan toimijoille.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Taustaa ja kokemuksia
+      description: Vapaaehtoinen — omat kokemukset tai havainnot tukevat ehdotusta.
+    validations:
+      required: false

@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tarkista ALLEKIRJOITTANEET.md
+        run: python3 scripts/validate_signatories.py ALLEKIRJOITTANEET.md
+
+      - name: Tarkista manifest-data.js
+        run: |
+          node --check manifest-data.js
+          node -e "
+            global.window = {};
+            require('./manifest-data.js');
+            const d = window.MANIFEST_DATA;
+            if (!d || !Array.isArray(d.commitments) || d.commitments.length !== 9) {
+              console.error('manifest-data.js: odotettiin 9 sitoumusta');
+              process.exit(1);
+            }
+            let tasks = 0;
+            for (const c of d.commitments) {
+              if (!c.id || !c.title || !Array.isArray(c.metrics) || !Array.isArray(c.tasks) || c.tasks.length === 0) {
+                console.error('manifest-data.js: sitoumukselta puuttuu kenttiä: ' + (c.title || c.id));
+                process.exit(1);
+              }
+              for (const t of c.tasks) {
+                for (const k of ['label', 'level', 'outcome', 'evidence', 'owner', 'cadence']) {
+                  if (!t[k]) { console.error('Tehtävältä puuttuu ' + k + ': ' + (t.label || '?')); process.exit(1); }
+                }
+                if (!['base', 'dev'].includes(t.level)) { console.error('Tuntematon taso: ' + t.level); process.exit(1); }
+                if (t.template) console.log('POHJA ' + t.template);
+                tasks++;
+              }
+            }
+            console.log('manifest-data.js ok: 9 sitoumusta, ' + tasks + ' tehtävää');
+          "
+
+      - name: Tarkista pohjaviittaukset
+        run: |
+          node -e "
+            global.window = {};
+            require('./manifest-data.js');
+            const fs = require('fs');
+            let missing = 0;
+            for (const c of window.MANIFEST_DATA.commitments)
+              for (const t of c.tasks)
+                if (t.template && !fs.existsSync(t.template)) {
+                  console.error('Puuttuva pohja: ' + t.template);
+                  missing++;
+                }
+            if (missing) process.exit(1);
+            console.log('Kaikki viitatut pohjat löytyvät templates/-kansiosta');
+          "
