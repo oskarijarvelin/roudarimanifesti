@@ -599,7 +599,7 @@
       <li>Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti.</li>
       <li>Manifestia päivitetään alan kehittyessä: tavoitetason käytännöt voivat tulla perustasoa.</li>
     </ol>
-    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Merkitse oma organisaatiosi allekirjoittaneeksi. Tiedot tallentuvat tähän selaimeen, joten voit käyttää sivua myös sisäisen tilan seuranta. Julkiseen allekirjoittajalistaan liitytään pull requestilla tai issuela (ks. repositorion README).</p>
+    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Merkitse oma organisaatiosi allekirjoittaneeksi. Lomake tallentaa tilan tähän selaimeen ja avaa esitäytetyn GitHub-lomakkeen, jolla organisaatio saadaan julkiselle allekirjoittajalistalle.</p>
     <form class="sig-form" id="sigForm">
       <input type="text" id="sigOrg" placeholder="Toimija / organisaatio" required />
       <input type="text" id="sigPerson" placeholder="Vastuuhenkilö" />
@@ -1046,7 +1046,12 @@
     renderSigs();
     this.reset();
     dateEl.value = "";
-    flash("Kiitos sitoumuksesta!");
+    flash("Kiitos sitoumuksesta! Paikallinen tila tallennettu.");
+    var ghUrl = "https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=liity-allekirjoittajaksi.yml"
+      + "&org=" + encodeURIComponent(org)
+      + (person ? "&person=" + encodeURIComponent(person) : "")
+      + (date ? "&date=" + encodeURIComponent(date) : "");
+    window.open(ghUrl, "_blank", "noopener");
   });
 })();
 </script>
