@@ -55,6 +55,7 @@
     border-radius: 8px; font-weight: 600; text-decoration: none;
   }
   .skip-link:focus { top: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
 
@@ -164,6 +165,43 @@
     width: 86px;
   }
   table.ts-table input[type="number"] { width: 64px; }
+  table.ts-table input[type="date"] { width: 128px; }
+  #gcBody input[type="time"] { width: 80px; }
+  .gc-state, #gcBody td:nth-child(9) { min-width: 130px; }
+  abbr[title] { text-decoration: none; }
+  /* Kapealla näytöllä keikkatarkistuksen vuorot kortteina, jotta puhelimella ei tarvitse vierittää sivuttain. */
+  @media (max-width: 880px) {
+    #gcTable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    #gcTable, #gcTable tbody { display: block; }
+    #gcTable tr {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px 12px;
+      padding: 12px 4px; border-bottom: 1px solid var(--line); position: relative;
+    }
+    #gcTable tr.ts-row-warn { background: rgba(226, 96, 107, .08); }
+    #gcTable tr.ts-row-warn td { background: transparent; }
+    #gcTable td:first-child { grid-column: 1 / -1; padding-right: 48px; }
+    #gcTable td:first-child input { max-width: 240px; }
+    #gcTable td { display: block; border: 0; padding: 0; text-align: left; min-width: 0; }
+    #gcTable td[data-label]::before {
+      content: attr(data-label); display: block; font-size: .68rem; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted); margin-bottom: 2px;
+    }
+    #gcTable td.ts-num:empty { display: none; }
+    #gcTable td.gc-state-cell { grid-column: 1 / -1; }
+    #gcTable td.gc-state-cell:empty { display: none; }
+    #gcTable input, #gcBody input[type="time"], table.ts-table#gcTable input[type="date"] { width: 100%; }
+    #gcTable td.gc-remove-cell { position: absolute; top: 30px; right: 4px; }
+  }
+  @media (max-width: 560px) {
+    .panel { padding: 18px 16px; }
+  }
+  .gc-remove { padding: 2px 9px; font-size: .85rem; line-height: 1.2; }
+  .gc-actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .gc-text {
+    width: 100%; min-height: 150px; margin-top: 10px; font: inherit; font-size: .8rem;
+    background: var(--bg2); color: var(--text); border: 1px solid var(--field); border-radius: 8px; padding: 8px 10px;
+  }
+  .gc-status { font-size: .8rem; color: var(--ok); margin: 0; min-height: 1.2em; }
   table.ts-table input:focus { border-color: var(--accent); background: var(--card2); }
   td.ts-num, th.ts-num { text-align: right; }
   td.ts-warn { color: var(--danger); font-size: .75rem; }
@@ -197,6 +235,32 @@
 
 <div class="wrap">
 <main id="sisalto" tabindex="-1">
+  <section class="panel" id="keikka" aria-labelledby="gcTitle">
+    <h2 id="gcTitle">Tarkista oma keikkasi</h2>
+    <p>Kirjaa keikan tai viikon vuorot, niin näet heti, riittävätkö lepoajat. Ei tarvitse täyttää koko kuukautta. Laskuri tarkistaa vuorokausilevon (11 h), viikkovapaan (35 h), tauot ja viikon tunnit sekä laskee yö- ja sunnuntaitunnit, joista maksetaan korvauksia.</p>
+    <div style="overflow-x: auto">
+      <table class="ts-table" id="gcTable">
+        <thead>
+          <tr>
+            <th scope="col">Päivä</th><th scope="col">Alku</th><th scope="col">Loppu</th><th scope="col">Tauot (h)</th>
+            <th scope="col" class="ts-num">Tunnit (h)</th><th scope="col" class="ts-num"><abbr title="Lepo edellisestä vuorosta">Lepo</abbr> (h)</th>
+            <th scope="col" class="ts-num"><abbr title="Yötyö kello 23–06">Yö</abbr> (h)</th><th scope="col" class="ts-num"><abbr title="Sunnuntaina">Su</abbr> (h)</th><th scope="col" class="gc-state">Tila</th><th scope="col"><span class="sr-only">Poista</span></th>
+          </tr>
+        </thead>
+        <tbody id="gcBody"></tbody>
+      </table>
+    </div>
+    <div class="gc-actions">
+      <button type="button" class="btn-ghost" id="gcAdd">+ Lisää vuoro</button>
+      <button type="button" class="btn-ghost" id="gcCopy">Kopioi yhteenveto</button>
+      <button type="button" class="btn-ghost" id="gcClear">Tyhjennä keikka</button>
+      <p class="gc-status" id="gcStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="ts-summary" id="gcSummary" style="margin-top: 14px;"></div>
+    <textarea class="gc-text" id="gcText" readonly hidden aria-label="Yhteenveto tekstinä"></textarea>
+    <p class="hint">Lepo = aika edellisen vuoron päättymisestä, Yö = työtä kello 23–06, Su = työtä sunnuntaina. Jos loppuaika on aiemmin kuin alkuaika, vuoro jatkuu yön yli. Uusi vuoro saa valmiiksi edellistä seuraavan päivän. Yö- ja sunnuntaitunnit lasketaan ennen taukojen vähentämistä; arkipyhiä laskuri ei tunnista. Viikkovapaa: jokaiseen 7 vuorokauden jaksoon pitää mahtua 35 tunnin yhtäjaksoinen vapaa (laki sallii myös keskimäärin 35 h kahden viikon aikana, kunhan vapaata on joka viikko vähintään 24 h). Yli 6 tunnin työpäivään kuuluu yleensä vähintään 30–60 minuutin lepotauko. Sopimuksesi tai TES voi poiketa näistä; jos jokin mietityttää, kysy luottamusmieheltä tai liitolta.</p>
+  </section>
+
   <section class="panel">
     <h2>Kuukausikirjanpito</h2>
     <p>Merkitse sisään-, ulos- ja taukoajat: laskuri laskee päivä-, viikko- ja kuukausitunnit sekä lepoajat automaattisesti ja varoittaa, kun vuorokausilepo (11 h), viikkolepo (35 h) tai sovittu työaika ylittyy.</p>
@@ -249,6 +313,7 @@
   store.sigs = store.sigs || [];
   if (!store.worktime || typeof store.worktime !== "object") store.worktime = { active: "", months: {} };
   if (!store.worktime.months) store.worktime.months = {};
+  if (!store.worktime.gig || !Array.isArray(store.worktime.gig.rows)) store.worktime.gig = { rows: [] };
 
   /* Kirjoitetaan vain työaikadata tuoreen tallennetun tilan päälle, jotta toisessa
      välilehdessä auki olevan manifestisivun ruksit eivät katoa. */
@@ -636,8 +701,8 @@
   });
 
   document.getElementById("tsClear").addEventListener("click", function () {
-    if (!confirm("Tyhjennetäänkö laskurin tiedot? Kaikki kuukausien työaikasyötöt poistetaan. Sitoumusten tila ja allekirjoittajat säilyvät. Vie tila ensin tiedostoon, jos haluat varmuuskopion.")) return;
-    store.worktime = { active: "", months: {} };
+    if (!confirm("Tyhjennetäänkö kuukausikirjanpito? Kaikki kuukausien työaikasyötöt poistetaan; keikkatarkistus säilyy. Sitoumusten tila ja allekirjoittajat säilyvät. Vie tila ensin tiedostoon, jos haluat varmuuskopion.")) return;
+    store.worktime = { active: "", months: {}, gig: store.worktime.gig };
     persist();
     var now = tsNow();
     store.worktime.active = now;
@@ -649,6 +714,196 @@
   });
 
   tsBuild();
+
+  /* ---------- Tarkista oma keikkasi: yksittäiset vuorot ilman kuukausikirjanpitoa ---------- */
+  var gcBody = document.getElementById("gcBody");
+  var gcRefs = [];
+  function gcRows() { return store.worktime.gig.rows; }
+  function gcParseDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+    return m ? { y: +m[1], mo: +m[2], d: +m[3] } : null;
+  }
+  function gcDateLabel(v) {
+    var p = gcParseDate(v);
+    if (!p) return "";
+    return TS_DAYS[new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay()] + " " + p.d + "." + p.mo + "." + p.y;
+  }
+  function gcNextDate(v) {
+    var p = gcParseDate(v);
+    if (!p) return "";
+    return new Date(Date.UTC(p.y, p.mo - 1, p.d + 1)).toISOString().slice(0, 10);
+  }
+  function gcOverlap(a1, a2, b1, b2) { return Math.max(0, Math.min(a2, b2) - Math.max(a1, b1)); }
+  /* Vuoro {start, end, hours, night, sunday}; null jos kesken, false jos ristiriitainen. */
+  function gcShift(r) {
+    var p = gcParseDate(r.date);
+    var s = tsToMin(r.s), e = tsToMin(r.e);
+    if (!p || s === null || e === null) return null;
+    var start = tsDayStart(p.y, p.mo, p.d) + s;
+    var span = (e - s + 1440) % 1440;
+    var b = parseFloat(String(r.b || "").replace(",", ".")) || 0;
+    if (span === 0 || b < 0 || b * 60 > span) return false;
+    var end = start + span, night = 0, sunday = 0;
+    for (var day = Math.floor(start / 1440) - 1; day <= Math.floor(end / 1440); day++) {
+      night += gcOverlap(start, end, day * 1440 + 23 * 60, day * 1440 + 1440 + 6 * 60);
+      if (new Date(day * 1440 * 60000).getUTCDay() === 0) sunday += gcOverlap(start, end, day * 1440, day * 1440 + 1440);
+    }
+    return { start: start, end: end, hours: (span - b * 60) / 60, breakH: b, night: night / 60, sunday: sunday / 60 };
+  }
+  function gcBuild() {
+    var rows = gcRows();
+    if (!rows.length) rows.push({ date: "", s: "", e: "", b: "" });
+    gcRefs = [];
+    gcBody.innerHTML = "";
+    rows.forEach(function (r, i) {
+      var n = i + 1;
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td data-label="Päivä"><input type="date" data-i="' + i + '" data-f="date" value="' + (r.date || "") + '" aria-label="Vuoro ' + n + ': päivä"></td>' +
+        '<td data-label="Alku"><input type="time" data-i="' + i + '" data-f="s" value="' + (r.s || "") + '" aria-label="Vuoro ' + n + ': alku"></td>' +
+        '<td data-label="Loppu"><input type="time" data-i="' + i + '" data-f="e" value="' + (r.e || "") + '" aria-label="Vuoro ' + n + ': loppu"></td>' +
+        '<td data-label="Tauot (h)"><input type="number" data-i="' + i + '" data-f="b" step="0.25" min="0" value="' + (r.b || "") + '" aria-label="Vuoro ' + n + ': tauot tunteina"></td>' +
+        '<td class="ts-num" data-label="Tunnit"></td><td class="ts-num" data-label="Lepo edellisestä"></td><td class="ts-num" data-label="Yö 23–06"></td><td class="ts-num" data-label="Sunnuntai"></td><td class="gc-state-cell"></td>' +
+        '<td class="gc-remove-cell"><button type="button" class="btn-ghost gc-remove" data-remove="' + i + '" aria-label="Poista vuoro ' + n + '">×</button></td>';
+      gcBody.appendChild(tr);
+      gcRefs.push({ tr: tr, cells: tr.querySelectorAll("td") });
+    });
+    gcRecalc();
+  }
+  function gcRecalc() {
+    var rows = gcRows();
+    var shifts = [];
+    rows.forEach(function (r, i) {
+      var sh = gcShift(r);
+      var c = gcRefs[i].cells;
+      gcRefs[i].tr.classList.remove("ts-row-warn");
+      c[8].className = "gc-state-cell";
+      c[4].textContent = c[5].textContent = c[6].textContent = c[7].textContent = c[8].textContent = "";
+      gcRefs[i].notes = [];
+      if (sh === false) {
+        c[8].textContent = "Tarkista ajat";
+        c[8].className = "gc-state-cell ts-warn";
+        gcRefs[i].tr.classList.add("ts-row-warn");
+        return;
+      }
+      if (!sh) return;
+      sh.i = i;
+      shifts.push(sh);
+      c[4].textContent = tsFmt(sh.hours);
+      c[6].textContent = sh.night ? tsFmt(sh.night) : "";
+      c[7].textContent = sh.sunday ? tsFmt(sh.sunday) : "";
+    });
+    shifts.sort(function (a, b) { return a.start - b.start; });
+    var restBad = 0, longestGap = 0, total = 0, night = 0, sunday = 0, breakNotes = 0;
+    shifts.forEach(function (sh, k) {
+      var ref = gcRefs[sh.i], notes = ref.notes;
+      total += sh.hours; night += sh.night; sunday += sh.sunday;
+      if (k > 0) {
+        var rest = (sh.start - shifts[k - 1].end) / 60;
+        sh.rest = rest;
+        ref.cells[5].textContent = tsFmt(rest);
+        longestGap = Math.max(longestGap, rest);
+        if (rest < 0) { notes.push("Vuorot päällekkäin"); restBad++; }
+        else if (rest < 11) { notes.push("Lepo " + tsFmt(rest) + " h < 11 h"); restBad++; }
+      }
+      if (sh.hours > 6 && sh.breakH < 0.5) { notes.push("Tarkista tauko"); breakNotes++; }
+      ref.cells[8].textContent = notes.length ? notes.join(", ") : "OK";
+      ref.cells[8].className = "gc-state-cell " + (notes.length ? "ts-warn" : "ts-ok");
+      if (notes.length) ref.tr.classList.add("ts-row-warn");
+    });
+
+    /* Viikkovapaa: jos vuorot kattavat yli 133 h (7 vrk − 35 h) eikä niiden välissä ole 35 tunnin
+       vapaata, jaksoon ei mahdu viikkovapaata. Lyhyemmällä jaksolla vapaa voi olla ennen tai jälkeen. */
+    var span = shifts.length ? (shifts[shifts.length - 1].end - shifts[0].start) / 60 : 0;
+    var weekFreeBad = span > 133 && longestGap < 35;
+    /* Viikkotunnit ISO-viikoittain vuoron alkupäivän mukaan. */
+    var weeks = {};
+    shifts.forEach(function (sh) {
+      var d = new Date(sh.start * 60000);
+      var wk = "V" + tsIsoWeek(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+      weeks[wk] = (weeks[wk] || 0) + sh.hours;
+    });
+
+    var chips = [];
+    if (shifts.length) {
+      chips.push({ label: "Vuoroja: <b>" + shifts.length + "</b>, tunnit yhteensä: <b>" + tsFmt(total) + " h</b>" });
+      if (night) chips.push({ label: "Yötyötä 23–06: <b>" + tsFmt(night) + " h</b>" });
+      if (sunday) chips.push({ label: "Sunnuntaina: <b>" + tsFmt(sunday) + " h</b>" });
+      chips.push({ label: "Vuorokausilepo alle 11 h: <b>" + restBad + "</b>", warn: restBad > 0 });
+      if (shifts.length > 1) chips.push({ label: "Pisin vapaa vuorojen välissä: <b>" + tsFmt(longestGap) + " h</b>" + (weekFreeBad ? " (35 h viikkovapaa puuttuu)" : ""), warn: weekFreeBad });
+      if (breakNotes) chips.push({ label: "Yli 6 h vuoroja ilman 30 min taukoa: <b>" + breakNotes + "</b>", warn: true });
+      Object.keys(weeks).forEach(function (wk) {
+        if (weeks[wk] > 40) chips.push({ label: wk + ": <b>" + tsFmt(weeks[wk]) + " h</b> (yli 40 h: ylityötä, ellei käytössä ole jakso- tai keskimääräinen työaika)", warn: true });
+      });
+    }
+    document.getElementById("gcSummary").innerHTML = chips.map(function (c) {
+      return '<span class="ts-chip' + (c.warn ? " warn" : "") + '">' + c.label + "</span>";
+    }).join("");
+
+    var lines = ["Keikan työajat (Roudarimanifestin työaikalaskuri)", ""];
+    shifts.forEach(function (sh) {
+      var r = rows[sh.i];
+      var notes = gcRefs[sh.i].notes;
+      lines.push(gcDateLabel(r.date) + " " + r.s + "–" + r.e +
+        (sh.breakH ? ", tauot " + tsFmt(sh.breakH) + " h" : "") +
+        ": " + tsFmt(sh.hours) + " h" +
+        (sh.rest !== undefined ? ", lepo edellisestä " + tsFmt(sh.rest) + " h" : "") +
+        (notes.length ? " – " + notes.join(", ") : ""));
+    });
+    if (shifts.length) {
+      lines.push("");
+      Array.prototype.forEach.call(document.querySelectorAll("#gcSummary .ts-chip"), function (c) { lines.push(c.textContent); });
+    }
+    document.getElementById("gcText").value = lines.join("\n");
+    persist();
+  }
+  gcBody.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (!t.dataset || t.dataset.i === undefined) return;
+    gcRows()[+t.dataset.i][t.dataset.f] = t.value;
+    gcRecalc();
+  });
+  gcBody.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-remove]") : null;
+    if (!btn) return;
+    gcRows().splice(+btn.getAttribute("data-remove"), 1);
+    gcBuild();
+    var first = gcBody.querySelector("input");
+    if (first) first.focus();
+  });
+  document.getElementById("gcAdd").addEventListener("click", function () {
+    var rows = gcRows();
+    var last = rows[rows.length - 1] || {};
+    rows.push({ date: gcNextDate(last.date), s: last.s || "", e: last.e || "", b: last.b || "" });
+    gcBuild();
+    var inputs = gcBody.querySelectorAll("tr:last-child input");
+    if (inputs.length) inputs[1].focus();
+  });
+  document.getElementById("gcClear").addEventListener("click", function () {
+    if (!confirm("Tyhjennetäänkö keikkatarkistuksen vuorot? Kuukausikirjanpito säilyy.")) return;
+    store.worktime.gig = { rows: [] };
+    document.getElementById("gcText").hidden = true;
+    document.getElementById("gcStatus").textContent = "";
+    gcBuild();
+  });
+  document.getElementById("gcCopy").addEventListener("click", function () {
+    var ta = document.getElementById("gcText");
+    var status = document.getElementById("gcStatus");
+    function fallback() {
+      ta.hidden = false;
+      ta.focus();
+      ta.select();
+      status.textContent = "Yhteenveto on alla: kopioi se (Ctrl/Cmd + C) ja liitä viestiin.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () {
+        status.textContent = "Yhteenveto kopioitu leikepöydälle.";
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+  gcBuild();
 })();
 </script>
 </body>

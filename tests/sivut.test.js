@@ -111,6 +111,7 @@ const wt = { active: "2026-12", months: { "2026-12": { name: "Testi", aw: "40", 
     ok(doc.querySelector('a[href="' + f + '"]') && fs.existsSync(path.join(ROOT, f.replace(/\.html$/, ".md"))), "kieliversion linkki ja tiedosto: " + f);
   }
   ok(doc.querySelector("#tekijalle a[href^='mailto:']") && doc.querySelector("a[href='#tekijalle']"), "tekijän osio ja linkki siihen löytyvät");
+  ok(doc.querySelector("#tekijalle a[href='tyoaikalaskuri.html#keikka']"), "tekijän osiosta linkki keikkatarkistukseen");
 
   // D: työaikalaskuri
   const rows7 = {}; for (let d = 7; d <= 14; d++) rows7[d] = { s: "08:00", e: "20:00", b: "" };
@@ -161,6 +162,32 @@ const wt = { active: "2026-12", months: { "2026-12": { name: "Testi", aw: "40", 
   w.document.getElementById("tsCsv").click();
   const csv = await new Promise((res) => { const fr = new w.FileReader(); fr.onload = () => res(fr.result); fr.readAsText(w.__blob); });
   ok(csv.includes("2026-12-01;ti;08:00;16:30;;;0,5;8,0") && csv.split("\r\n").some((l) => l.startsWith("Tekijä;Maija Meikäläinen")), "CSV-vienti: rivit puolipisteellä ja desimaalipilkulla");
+
+  // E: tarkista oma keikkasi
+  const gig = (rows) => load("tyoaikalaskuri.html", { seed: { worktime: { active: "2026-12", months: {}, gig: { rows } } } });
+  const gcCells = (w, i) => [...w.document.querySelectorAll("#gcBody tr")[i].querySelectorAll("td")].slice(4, 9).map((c) => c.textContent);
+  w = gig([{ date: "2026-12-05", s: "18:00", e: "02:00", b: "" }, { date: "2026-12-06", s: "10:00", e: "20:00", b: "0.5" }]);
+  let g0 = gcCells(w, 0), g1 = gcCells(w, 1);
+  ok(g0[0] === "8,0" && g0[2] === "3,0" && g0[3] === "2,0", "keikka: yön yli -vuoro, yötunnit 23–06 ja sunnuntaitunnit (" + g0.join(" | ") + ")");
+  ok(g1[1] === "8,0" && /Lepo 8,0 h < 11 h/.test(g1[4]) && /Tarkista tauko/.test(g0[4]), "keikka: lepo edellisestä ja taukomuistutus (" + g1.join(" | ") + ")");
+  w.document.getElementById("gcCopy").click();
+  const gtxt = w.document.getElementById("gcText");
+  ok(!gtxt.hidden && /la 5\.12\.2026 18:00–02:00: 8,0 h/.test(gtxt.value) && /Sunnuntaina: 12,0 h/.test(gtxt.value), "keikka: yhteenveto tekstinä kopioitavaksi");
+  const week7 = []; for (let d = 1; d <= 7; d++) week7.push({ date: "2026-12-0" + d, s: "08:00", e: "20:00", b: "1" });
+  w = gig(week7);
+  let gsum = w.document.getElementById("gcSummary").textContent;
+  ok(/35 h viikkovapaa puuttuu/.test(gsum) && /V49: 66,0 h \(yli 40 h/.test(gsum), "keikka: 7 päivää putkeen → viikkovapaa- ja 40 h -varoitus");
+  w = gig(week7.slice(0, 5));
+  ok(!/viikkovapaa puuttuu/.test(w.document.getElementById("gcSummary").textContent), "keikka: 5 päivää → viikkovapaa mahtuu jakson ulkopuolelle");
+  w.document.getElementById("gcAdd").click();
+  ok(LS(w).worktime.gig.rows[5].date === "2026-12-06" && w.document.querySelectorAll("#gcBody tr").length === 6, "keikka: uusi vuoro seuraavalle päivälle ja tallentuu");
+  w.document.querySelector("#gcBody [data-remove='0']").click();
+  ok(LS(w).worktime.gig.rows.length === 5 && LS(w).worktime.gig.rows[0].date === "2026-12-02", "keikka: vuoron poisto");
+  w = gig([{ date: "2026-12-05", s: "08:00", e: "10:00", b: "3" }]);
+  ok(/Tarkista ajat/.test(gcCells(w, 0)[4]), "keikka: tauot yli vuoron pituuden → tarkista ajat");
+  w = load("tyoaikalaskuri.html", { seed: { worktime: { active: "2026-12", months: {}, gig: { rows: [{ date: "2026-12-05", s: "08:00", e: "16:00", b: "" }] } } } });
+  w.document.getElementById("tsClear").click();
+  ok(LS(w).worktime.gig.rows.length === 1, "kuukausikirjanpidon tyhjennys säilyttää keikkatarkistuksen");
 
   // teema ja saavutettavuus
   for (const file of ["index.html", "tyoaikalaskuri.html"]) {

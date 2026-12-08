@@ -24,7 +24,7 @@ Suositus: korjaa ensin bugit ja tekstivirheet (vaihe 0). Hanki sen jälkeen mani
 | 0 Korjaukset | ✅ valmis | Kaikki 13 bugia, kielivirheet ja ristiriidat korjattu; versiointi ja muutoshistoria (v1.0) |
 | 1 Legitimiteetti | ◐ hallinto valmis | Hallintomalli, allekirjoitus sähköpostilla ja vahvistus, rikkomus- ja poistomenettely, tietosuoja (v1.1) |
 | 2 Sisältö | ✅ valmis | Versio 2.0: perustaso = laki todennettavasti, freelancerit, häirintä, kiertueet, erityisriskit, julkinen vuositiivistelmä ja 8 ydinmittaria. Versio 3.0: järjestäytymisvapaus ja edustus (sitoumus 12) |
-| 3 Työkalut | ◐ koodi valmis | Testit ja PDF-tarkistus CI:ssä, työaikalaskurin kaksi vuoroa ja kuukausirajat, tekijän osio, pienen toimijan polku, saavutettavuus ja vaalea teema, ruotsin- ja englanninkielinen manifesti ja oikeusheet |
+| 3 Työkalut | ◐ koodi valmis | Testit ja PDF-tarkistus CI:ssä, työaikalaskurin kaksi vuoroa ja kuukausirajat, tekijän osio ja keikkatarkistus laskurissa, pienen toimijan polku, saavutettavuus ja vaalea teema, ruotsin- ja englanninkielinen manifesti ja oikeusheet |
 | 4 Vaikuttavuus | ◐ työkalut valmiit | Tekijäkyselyn pohja, ydinmittarien kirjaus ja vuosikatsausskripti, vuosikello hallintomallissa |
 
 Tilanne numeroina: 12 sitoumusta, 59 tehtävää, 19 pohjaa (17 suomeksi, oikeusheet myös ruotsiksi ja englanniksi), 0 allekirjoittajaa. CI tarkistaa allekirjoittajat, datan, manifestin ja käännösten yhtenäisyyden, ydinmittarit, sivut (jsdom) ja PDF:t.
@@ -36,9 +36,7 @@ Tilanne numeroina: 12 sitoumusta, 59 tehtävää, 19 pohjaa (17 suomeksi, oikeus
 3. **Tekijäkyselyn lähtötaso** ennen laajempaa julkistusta (vaihe 4).
 4. **Lausuntokierros ja 3–5 pilottitoimijaa**, joiden kanssa julkaistaan ensimmäiset allekirjoitukset (vaihe 1).
 5. **Käännösten tarkistus** äidinkielisellä lukijalla ja **saavutettavuuden käyttäjätestaus** (vaihe 3).
-6. Työaikalaskurin tekijän oma näkymä (vaihe 3).
-
-Kohdat 1–5 vaativat ylläpitäjän omaa työtä tai ulkopuolisia ihmisiä; kohta 6 voidaan tehdä repositoriossa.
+Kaikki kohdat vaativat ylläpitäjän omaa työtä tai ulkopuolisia ihmisiä; repositoriossa tehtävät kohdat on toteutettu.
 
 ---
 
@@ -179,7 +177,7 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 - [x] **PDF-build CI:ssä:** PDF:t generoidaan julkaisun yhteydessä tai CI tarkistaa, että ne vastaavat lähteitä. *Tehty: `scripts/check_pdfs.py` vertaa PDF:ien tekstisisältöä lähteisiin CI:ssä.*
 - [x] **Yksi lähde:** CI tarkistaa, että sitoumusten määrä, otsikot ja järjestys, versio sekä taso (*Tavoitetaso.*-merkintä manifestissa ↔ datan tehtävätasot) täsmäävät manifestin, datan ja muutoshistorian välillä.
 - [x] **Työaikalaskuri 2.0:** kaksi vuoroa päivässä, kuukausirajan yli jatkuva lepolaskenta ja CSV-vienti.
-- [ ] **Työaikalaskurin tekijän oma näkymä** ("tarkista oma keikkani"): yksinkertaistettu näkymä, jolla tekijä tarkistaa yhden keikan tai viikon lepoajat ilman koko kuukauden kirjanpitoa.
+- [x] **Työaikalaskurin tekijän oma näkymä** ("tarkista oma keikkani"): yksinkertaistettu näkymä, jolla tekijä tarkistaa yhden keikan tai viikon lepoajat ilman koko kuukauden kirjanpitoa. *Tehty: laskurisivun "Tarkista oma keikkasi" (11 h lepo, 35 h viikkovapaa, tauot, 40 h viikko, yö- ja sunnuntaitunnit, kopioitava yhteenveto), linkki tekijän osiosta.*
 - [x] **Pienen toimijan polku:** kevyt versio 1–5 hengen tuotantoyhtiöille, joilla ei ole HR:ää. *Tehty: käsikirjan osio "Pienen toimijan polku".*
 - [x] **Tekijän näkökulma sivulle:** oma osio roudarille (mitä voin odottaa allekirjoittajalta, miten ilmoitan rikkeestä), nyt sivu puhuttelee vain työnantajaa. *Tehty: sivun osio "Tekijälle" ja oikeusheetiin ulkoiset avun kanavat.*
 - [x] **Saavutettavuus, koodiin tehtävät osat:** värikontrastit laskettu (tekstit vähintään 4.5:1, kenttien reunat ja fokus vähintään 3:1 molemmissa teemoissa), näkyvä fokus, ilmoitusten `aria-live`, laskuriin ohituslinkki, `<main>` ja päivä riviotsikoksi, `prefers-reduced-motion`. Vaalea teema ja teemavalitsin (`teema.css`, `teema.js`), oletuksena käyttöjärjestelmän asetus.
