@@ -24,6 +24,7 @@ PARTS = [
     ("Osa 2 — Työskentelyn pohjat", "Sopimukset, työaika, turvallisuus ja ketjun vastuu", [
         "tyosopimusmalli",
         "keikkasopimusmalli",
+        "toimeksiantosopimusmalli",
         "tyoaikakirjanpito",
         "talkooselvitys",
         "hyvinvointikysely",

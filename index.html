@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Roudarimanifesti" />
 <meta name="twitter:description" content="Reilumpi huominen tehdään yhdessä tänään. Sitoumukset, mittarit ja työkalut kaikille tapahtumien parissa työskenteleville." />
 <meta name="twitter:image" content="https://oskarijarvelin.github.io/roudarimanifesti/og-image.png" />
-<meta name="description" content="Roudarimanifesti on suomalaisen tapahtuma-alan sitoumus reilummista työehdoista: 9 sitoumusta, mittarit, tehtävälistat ja käyttövalmiit työkalupohjat kaikille tapahtumien parissa työskenteleville." />
+<meta name="description" content="Roudarimanifesti on suomalaisen tapahtuma-alan sitoumus reilummista työehdoista: 10 sitoumusta, mittarit, tehtävälistat ja käyttövalmiit työkalupohjat kaikille tapahtumien parissa työskenteleville." />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0e1116" />
 <link rel="canonical" href="https://oskarijarvelin.github.io/roudarimanifesti/" />
@@ -446,6 +446,7 @@
   }
   .sig-form input:focus { outline: none; border-color: var(--accent); }
   .sigs-h { margin: 22px 0 4px; font-size: 1rem; }
+  .sig-intro { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
   .pending-sigs {
     margin-top: 12px;
     font-size: .85rem;
@@ -499,6 +500,9 @@
   }
   footer a:hover { color: #fff; }
   footer a svg { width: 20px; height: 20px; fill: currentColor; }
+  .footer-links { display: block; margin-top: 12px; font-size: .8rem; }
+  .footer-links a { display: inline; text-decoration: underline; color: var(--muted); }
+  .footer-links a:hover { color: var(--text); }
   .flash {
     position: fixed;
     bottom: 20px;
@@ -627,28 +631,30 @@
   <section class="join">
     <h2>Liittyminen ja seuranta</h2>
     <ol>
-      <li>Toimija ilmoittaa liittymisestään ja nimeää sitoumuksen vastuuhenkilön.</li>
+      <li>Toimija ilmoittaa liittymisestään ja nimeää sitoumuksensa vastuuhenkilön. Allekirjoitus vahvistetaan organisaation omasta sähköpostiosoitteesta ennen kuin toimija lisätään julkiselle listalle.</li>
       <li>Toimija tekee ensimmäisen kartoituksen työhyvinvoinnin ja työtapojen nykytilasta kuuden kuukauden kuluessa liittymisestä.</li>
       <li>Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti: julkaise vuosiraportti omilla verkkosivuillaan ja <a href="https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=vuosiraportti.yml" target="_blank" rel="noopener">toimita linkki siihen</a>.</li>
-      <li>Manifestia päivitetään alan kehittyessä: tavoitetason käytännöt voivat tulla perustasoa.</li>
+      <li>Manifestia päivitetään alan kehittyessä: käytännöt, jotka ovat nykyään tavoitetasoa, voivat tulevaisuudessa olla perustasoa.</li>
+      <li>Sitoumusten laiminlyönnistä voi ilmoittaa luottamuksellisesti osoitteeseen <a href="mailto:oskari@roudaa.fi">oskari@roudaa.fi</a>. Käsittely kuvataan <a href="HALLINTO.html">hallintomallissa</a>.</li>
     </ol>
-    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Ilmoita organisaatiosi allekirjoittajaksi. Lomake avaa esitäytetyn GitHub-lomakkeen, jonka ylläpitäjä käsittelee ennen kuin organisaatio lisätään julkiselle allekirjoittajalistalle.</p>
+    <p class="sig-intro">Ilmoita organisaatiosi allekirjoittajaksi GitHubissa tai sähköpostilla. Listalla näytetään vastuuhenkilön <b>rooli</b>, ei nimeä. Nimi ja yhteystiedot lähetetään sähköpostilla organisaation omasta osoitteesta, josta ylläpitäjä vahvistaa allekirjoituksen. <a href="TIETOSUOJA.html">Tietosuojaseloste</a></p>
     <form class="sig-form" id="sigForm">
       <label class="sr-only" for="sigOrg">Toimija / organisaatio</label>
       <input type="text" id="sigOrg" placeholder="Toimija / organisaatio" required />
-      <label class="sr-only" for="sigPerson">Vastuuhenkilö</label>
-      <input type="text" id="sigPerson" placeholder="Vastuuhenkilö" />
+      <label class="sr-only" for="sigRole">Vastuuhenkilön rooli (esim. toiminnanjohtaja)</label>
+      <input type="text" id="sigRole" placeholder="Vastuuhenkilön rooli" required />
       <label class="sr-only" for="sigLogo">Organisaation logo (URL, valinnainen)</label>
       <input type="url" id="sigLogo" placeholder="Organisaation logo (URL, valinnainen)" />
       <label class="sr-only" for="sigDate">Liittymispäivä</label>
       <input type="date" id="sigDate" />
-      <button type="submit">Allekirjoita</button>
+      <button type="submit" value="github">Allekirjoita GitHubissa</button>
+      <button type="submit" value="email">Allekirjoita sähköpostilla</button>
     </form>
     <div id="pendingSigs" class="pending-sigs" hidden></div>
     <h3 class="sigs-h">Allekirjoittaneet</h3>
     <table class="sigs">
       <thead>
-        <tr><th scope="col">Logo</th><th scope="col">Toimija</th><th scope="col">Vastuuhenkilö</th><th scope="col">Liittymispäivä</th><th scope="col">Versio</th></tr>
+        <tr><th scope="col">Logo</th><th scope="col">Toimija</th><th scope="col">Vastuurooli</th><th scope="col">Liittymispäivä</th><th scope="col">Versio</th></tr>
       </thead>
       <tbody id="sigBody"></tbody>
     </table>
@@ -661,6 +667,7 @@
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       oskarijarvelin/roudarimanifesti
     </a>
+    <span class="footer-links"><a href="HALLINTO.html">Hallintomalli</a> · <a href="TIETOSUOJA.html">Tietosuoja</a> · <a href="CHANGELOG.html">Muutoshistoria</a> · <a href="mailto:oskari@roudaa.fi">oskari@roudaa.fi</a></span>
   </footer>
 </div>
 
@@ -1128,8 +1135,8 @@
       if (cells[0].toLowerCase() === "logo") { inTable = true; return; }
       if (!inTable || /^:?-+:?$/.test(cells[0])) return;
       if (!cells.some(function (c) { return c; })) return;
-      var src = /src="(https:\/\/[^"]+)"/.exec(cells[0] || "");
-      rows.push({ logo: src ? src[1] : "", org: cells[1] || "", person: cells[2] || "", date: cells[3] || "", version: cells[4] || "" });
+      var src = /src="((?:https:\/\/|logot\/)[^"]+)"/.exec(cells[0] || "");
+      rows.push({ logo: src ? src[1] : "", org: cells[1] || "", role: cells[2] || "", date: cells[3] || "", version: cells[4] || "" });
     });
     return rows;
   }
@@ -1153,7 +1160,7 @@
         logoTd.textContent = "-";
       }
       tr.appendChild(logoTd);
-      [s.org, s.person || "-", s.date || "-", s.version || "-"].forEach(function (v) {
+      [s.org, s.role || "-", s.date || "-", s.version || "-"].forEach(function (v) {
         var td = document.createElement("td");
         td.textContent = v;
         tr.appendChild(td);
@@ -1167,7 +1174,9 @@
     pendingEl.hidden = false;
     pendingEl.innerHTML = "<b>Tällä selaimella lähetetyt ilmoitukset</b> (näkyvät julkisella listalla, kun ylläpitäjä on käsitellyt ne):<ul>" +
       store.sigs.map(function (s) {
-        return "<li>" + esc(s.org) + (s.person ? " / " + esc(s.person) : "") + (s.date ? ", " + esc(s.date) : "") + "</li>";
+        var who = s.role || s.person;
+        return "<li>" + esc(s.org) + (who ? " / " + esc(who) : "") + (s.date ? ", " + esc(s.date) : "") +
+          (s.channel === "email" ? " (sähköposti)" : "") + "</li>";
       }).join("") + "</ul>";
   }
 
@@ -1185,25 +1194,55 @@
   var versionEl = document.getElementById("manifestVersion");
   if (versionEl && window.MANIFEST_DATA.manifestVersion) versionEl.textContent = "Versio " + window.MANIFEST_DATA.manifestVersion;
 
+  var MAINTAINER_EMAIL = "oskari@roudaa.fi";
+  var sigChannel = "github";
+  Array.prototype.forEach.call(document.querySelectorAll('#sigForm button[type="submit"]'), function (b) {
+    b.addEventListener("click", function () { sigChannel = b.value; });
+  });
+
   document.getElementById("sigForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
+    var channel = (ev.submitter && ev.submitter.value) || sigChannel;
     var org = document.getElementById("sigOrg").value.trim();
-    if (!org) return;
-    var person = document.getElementById("sigPerson").value.trim();
+    var role = document.getElementById("sigRole").value.trim();
+    if (!org || !role) return;
     var logo = document.getElementById("sigLogo").value.trim();
     var dateEl = document.getElementById("sigDate");
     var date = dateEl.value || new Date().toISOString().slice(0, 10);
-    store.sigs.push({ org: org, person: person, logo: logo, date: date });
+    var version = window.MANIFEST_DATA.manifestVersion || "";
+    store.sigs.push({ org: org, role: role, logo: logo, date: date, version: version, channel: channel });
     persist();
     renderPending();
     this.reset();
     dateEl.value = "";
+    if (channel === "email") {
+      var body = [
+        "Toimija / organisaatio: " + org,
+        "Vastuuhenkilön rooli (julkinen): " + role,
+        "Vastuuhenkilön nimi (ei julkaista): ",
+        "Vastuuhenkilön puhelin (vapaaehtoinen, ei julkaista): ",
+        "Logo (URL tai liitetiedosto, vapaaehtoinen): " + logo,
+        "Liittymispäivä: " + date,
+        "Manifestin versio: " + version,
+        "Lähtötaso (perustaso / tavoitetaso): ",
+        "",
+        "Vahvistamme, että organisaatiomme sitoutuu manifestin perustason sitoumuksiin ja raportoi edistymisestä vähintään sisäisesti vuosittain.",
+        "",
+        "Lähetä tämä viesti organisaation omasta sähköpostiosoitteesta."
+      ].join("\n");
+      flash("Kiitos! Viimeistele ilmoitus avautuvassa sähköpostissa.");
+      window.location.href = "mailto:" + MAINTAINER_EMAIL +
+        "?subject=" + encodeURIComponent("Allekirjoitus: " + org) +
+        "&body=" + encodeURIComponent(body);
+      return;
+    }
     flash("Kiitos! Viimeistele ilmoitus avautuvalla GitHub-lomakkeella.");
     var ghUrl = "https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=liity-allekirjoittajaksi.yml"
       + "&org=" + encodeURIComponent(org)
-      + (person ? "&person=" + encodeURIComponent(person) : "")
+      + "&role=" + encodeURIComponent(role)
       + (logo ? "&logo=" + encodeURIComponent(logo) : "")
-      + (date ? "&date=" + encodeURIComponent(date) : "");
+      + (date ? "&date=" + encodeURIComponent(date) : "")
+      + (version ? "&version=" + encodeURIComponent(version) : "");
     window.open(ghUrl, "_blank", "noopener");
   });
 })();

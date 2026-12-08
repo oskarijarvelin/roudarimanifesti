@@ -3,9 +3,10 @@
 
 Tarkistaa:
   - taulukon otsikko ja erotinrivi ovat oikein
-  - rivillä on tasan viisi saraketta (logo | toimija | vastuuhenkilö | päivä | versio)
-  - logo on vapaaehtoinen; jos annettu, se on <img src="https://...">
-  - toimija ja vastuuhenkilö eivät ole tyhjiä
+  - rivillä on tasan viisi saraketta (logo | toimija | vastuurooli | päivä | versio)
+  - logo on vapaaehtoinen; jos annettu, se on <img src="https://..."> tai
+    <img src="logot/tiedosto.svg">, ja paikallinen tiedosto on olemassa
+  - toimija ja vastuurooli eivät ole tyhjiä
   - päivämäärä on todellinen päivä muodossa VVVV-KK-PP eikä tulevaisuudessa
   - versio on julkaistu manifestin versio (CHANGELOG.md)
   - toimijan nimi ei esiinny kahta kertaa
@@ -21,8 +22,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-LOGO_RE = re.compile(r'^<img src="https://[^"\s]+"[^<>]*>$')
-HEADER = ["logo", "toimija", "vastuuhenkilö", "liittymispäivä", "versio"]
+LOGO_RE = re.compile(r'^<img src="(https://[^"\s]+|logot/[a-z0-9][a-z0-9._-]*\.(?:svg|png|jpg|jpeg|webp))"[^<>]*>$')
+HEADER = ["logo", "toimija", "vastuurooli", "liittymispäivä", "versio"]
 NCOLS = len(HEADER)
 
 
@@ -72,21 +73,24 @@ def main() -> int:
 
     for n, line in enumerate(lines[header_idx + 2:], start=header_idx + 3):
         if not line.strip().startswith("|"):
-            continue
+            break  # taulukko päättyy ensimmäiseen ei-taulukkoriviin
         cells = parse_row(line)
         if len(cells) != NCOLS:
             errors.append(f"rivi {n}: odotettiin {NCOLS} saraketta, löytyi {len(cells)}: {line.strip()}")
             continue
-        logo, org, person, joined, version = cells
+        logo, org, role, joined, version = cells
         if not any(cells):
             notes.append(f"rivi {n}: tyhjä paikkamerkkirivi ohitettu")
             continue
         if not org:
             errors.append(f"rivi {n}: toimija puuttuu")
-        if not person:
-            errors.append(f"rivi {n}: vastuuhenkilö puuttuu ({org or '?'})")
-        if logo and not LOGO_RE.match(logo):
-            errors.append(f'rivi {n}: logon pitää olla muotoa <img src="https://..." height="28" alt="Nimi"> ({org or "?"})')
+        if not role:
+            errors.append(f"rivi {n}: vastuurooli puuttuu ({org or '?'})")
+        m = LOGO_RE.match(logo) if logo else None
+        if logo and not m:
+            errors.append(f'rivi {n}: logon pitää olla muotoa <img src="logot/nimi.svg" height="28" alt="Nimi"> tai https-osoite ({org or "?"})')
+        elif m and m.group(1).startswith("logot/") and not (path.parent / m.group(1)).exists():
+            errors.append(f"rivi {n}: logotiedostoa {m.group(1)} ei löydy ({org or '?'})")
         if not joined:
             errors.append(f"rivi {n}: liittymispäivä puuttuu ({org or '?'})")
         elif not DATE_RE.match(joined):

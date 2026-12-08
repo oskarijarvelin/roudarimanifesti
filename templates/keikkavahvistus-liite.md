@@ -10,7 +10,7 @@
 
 - **Kohtaaminen:** [paikka ja kellonaika]
 - **Työaika:** [arvioitu alkaminen ja loppuminen, sisältää purun]
-- **Palkkio:** [€ / peruste], lisät [TES] mukaan, maksu [pvm] mennessä
+- **Palkka tai palkkio:** [€ / peruste], lisät [TES] mukaan, maksu [pvm] mennessä
 - **Tauot ja vesi:** [tauotus, vesipisteiden sijainti]
 - **Säävarusteet:** [mitä kannattaa tuoda; ohje säätilanteen mukaan]
 - **Perehdytys:** [kuka opastaa, missä ja milloin]

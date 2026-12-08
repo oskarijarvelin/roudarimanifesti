@@ -124,17 +124,17 @@ Tavoite: manifestilla on taustatuki, ja työnantaja voi allekirjoittaa sen luott
 - [ ] **Taustayhteisö ja kumppanit.** Pyydetään kommentit ja mieluiten mukaantulo sekä tekijäpuolelta (esim. Teme ja muut alan liitot) että työnantajapuolelta (esim. alan työnantaja- ja toimialajärjestöt). Tavoite on vähintään yksi tekijä- ja yksi työnantajatahon kumppani.
 - [ ] **Lausuntokierros:** 5–10 roudaria tai freelanceria ja 3–5 työnantajaa lukevat manifestin ja pohjat. Palaute kirjataan issueiksi.
 - [ ] **Juristin tarkistus** sopimuspohjille (työsopimus, keikkasopimus, alihankintaliite, talkooselvitys) ja oikeusheetille. Jokaiseen pohjaan "tarkistettu pvm".
-- [ ] **Hallintomalli** (`HALLINTO.md`): kuka päättää muutoksista, miten tekijöiden ääni on mukana (esim. ohjausryhmä 50/50), miten versio julkaistaan.
-- [ ] **Allekirjoitus ilman GitHubia:** sähköposti tai yksinkertainen lomake. Allekirjoitus vahvistetaan organisaation domainin sähköpostilla ennen listalle lisäämistä.
-- [ ] **Rikkomus- ja poistomenettely:** miten tekijä voi ilmoittaa, ettei allekirjoittaja noudata sitoumuksia, ja mitä siitä seuraa (selvityspyyntö → korjausaika → poisto listalta).
-- [ ] **Tietosuoja:** tietosuojaseloste, vastuuhenkilön nimen sijaan rooli tai yleinen yhteysosoite julkisella listalla, logot repoon omiksi tiedostoiksi.
+- [x] **Hallintomalli** (`HALLINTO.md`): kuka päättää muutoksista, miten tekijöiden ääni on mukana (esim. ohjausryhmä 50/50), miten versio julkaistaan. *Tehty v1.1: [HALLINTO.md](HALLINTO.md), avoin verkosto ja ohjausryhmämalli.*
+- [x] **Allekirjoitus ilman GitHubia:** sähköposti tai yksinkertainen lomake. Allekirjoitus vahvistetaan organisaation domainin sähköpostilla ennen listalle lisäämistä. *Tehty v1.1: GitHub tai sähköposti (oskari@roudaa.fi), vahvistus organisaation osoitteesta.*
+- [x] **Rikkomus- ja poistomenettely:** miten tekijä voi ilmoittaa, ettei allekirjoittaja noudata sitoumuksia, ja mitä siitä seuraa (selvityspyyntö → korjausaika → poisto listalta). *Tehty v1.1: luottamuksellinen sähköposti-ilmoitus, ks. HALLINTO.md.*
+- [x] **Tietosuoja:** tietosuojaseloste, vastuuhenkilön nimen sijaan rooli tai yleinen yhteysosoite julkisella listalla, logot repoon omiksi tiedostoiksi. *Tehty v1.1: [TIETOSUOJA.md](TIETOSUOJA.md), listalla vain rooli, `logot/`-kansio.*
 - [ ] **3–5 pilottitoimijaa** käyvät käyttöönottopolun läpi. Kokemukset kirjataan ja ensimmäiset allekirjoitukset julkaistaan yhdessä.
 
 ### Vaihe 2: Manifestin sisältö, versio 1.1 tai 2.0 (rinnakkain vaiheen 1 kanssa)
 
 Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi todentaa.
 
-- [ ] **Uusi sitoumus freelancereista ja toimeksiannoista:** kirjallinen toimeksiantosopimus, maksuaika enintään 14 päivää, peruutuskorvaukset, ei näennäisyrittäjyyttä. Mukaan oma toimeksiantosopimusmalli.
+- [x] **Uusi sitoumus freelancereista ja toimeksiannoista:** kirjallinen toimeksiantosopimus, maksuaika enintään 14 päivää, peruutuskorvaukset, ei näennäisyrittäjyyttä. Mukaan oma toimeksiantosopimusmalli. *Tehty v1.1 tavoitetason sitoumuksena 10, mukana toimeksiantosopimusmalli.*
 - [ ] **Lisät ilman TES:iä:** manifestin oma vähimmäistaso tai velvoite nimetä sovellettava TES julkisesti (liittyy sitoumukseen 9).
 - [ ] **Häirintä ja yhdenvertaisuus** omaksi kohdakseen tai sitoumuksen 7 alle: ohje, ilmoituskanava, käsittelyprosessi.
 - [ ] **Matkat ja kiertue:** matka-aika, ajoturvallisuus lepoajan jälkeen, majoitus ja ruokailu.
@@ -173,9 +173,11 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 | Tekijäpalaute: "manifesti näkyy arjessa" | lähtötaso mitattu | paranee lähtötasosta |
 | Avoimet kriittiset bugit | 0 | 0 |
 
-## 5. Päätökset, jotka tarvitaan ylläpitäjältä
+## 5. Ylläpitäjän linjaukset (2026-12-08)
 
-1. **Omistajuus:** pysyykö manifesti henkilökohtaisena projektina vai siirretäänkö se yhdistykselle tai kumppanuusverkostolle?
-2. **Alusta:** pysyykö GitHub ainoana allekirjoituskanavana vai tuleeko rinnalle lomake ja sähköposti?
-3. **Julkinen vastuuhenkilö:** julkaistaanko nimi vai pelkkä rooli?
-4. **Laajuus:** tuleeko freelancer-sitoumus versioon 1.x vai 2.0?
+1. **Omistajuus:** avoin verkosto. Oskari Järvelin ylläpitää toistaiseksi, ja ohjausryhmä (tekijät ja työnantajat tasapuolisesti) kootaan, kun taustatahoja on molemmilta puolilta.
+2. **Allekirjoituskanava:** GitHub-lomake ja sähköposti (oskari@roudaa.fi). Allekirjoitus vahvistetaan organisaation omasta osoitteesta.
+3. **Julkinen vastuuhenkilö:** listalla näytetään vain rooli. Nimi annetaan ylläpitäjälle sähköpostilla.
+4. **Freelancer-sitoumus:** lisätty suoraan versioon 1.1 tavoitetason sitoumuksena 10.
+
+Rekisterinpitäjä tietosuojaselosteessa: Oskari Järvelin.

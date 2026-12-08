@@ -3,6 +3,10 @@ description: Lisää toimijasi Roudarimanifestin allekirjoittajalistaan.
 title: "Allekirjoitus: [toimijan nimi]"
 labels: ["allekirjoitus"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Tämä issue on julkinen.** Älä kirjoita tähän henkilöiden nimiä tai yhteystietoja. Vastuuhenkilön nimi ja yhteystiedot lähetetään sähköpostilla osoitteeseen oskari@roudaa.fi organisaation omasta sähköpostiosoitteesta. Ylläpitäjä vahvistaa allekirjoituksen sitä kautta ([hallintomalli](https://github.com/oskarijarvelin/roudarimanifesti/blob/main/HALLINTO.md), [tietosuoja](https://github.com/oskarijarvelin/roudarimanifesti/blob/main/TIETOSUOJA.md)).
   - type: input
     id: org
     attributes:
@@ -11,24 +15,24 @@ body:
     validations:
       required: true
   - type: input
-    id: person
+    id: role
     attributes:
-      label: Vastuuhenkilö
-      description: Manifestin sitoumuksista vastaava henkilö (nimi + rooli).
+      label: Vastuuhenkilön rooli
+      description: Julkaistaan listalla, esim. "Toiminnanjohtaja" tai "Tuotantopäällikkö". Ei nimeä.
     validations:
       required: true
   - type: input
     id: logo
     attributes:
       label: Organisaation logo (URL)
-      description: Suora linkki logoonsi (png, jpg tai svg). Näytetään allekirjoittajalistassa. Vapaaehtoinen.
+      description: Vapaaehtoinen. Ylläpitäjä tallentaa logon repositorion logot/-kansioon, jotta listaa katsovien tiedot eivät välity ulkoiselle palvelimelle.
     validations:
       required: false
   - type: input
     id: date
     attributes:
       label: Liittymispäivä
-      description: Muodossa VVVV-KK-PP. Jätä tyhjäksi, niin käytetään tämän päivän päivämäärää.
+      description: Muodossa VVVV-KK-PP. Jätä tyhjäksi, niin käytetään vahvistuspäivää.
     validations:
       required: false
   - type: dropdown
@@ -37,6 +41,7 @@ body:
       label: Manifestin versio
       description: Versio, johon organisaatio sitoutuu (ks. CHANGELOG.md).
       options:
+        - "1.1"
         - "1.0"
     validations:
       required: true
@@ -57,5 +62,7 @@ body:
       options:
         - label: Organisaatiomme sitoutuu manifestin perustason sitoumuksiin (kirjalliset sopimukset, lainmukaiset korvaukset ja lepoajat, työhyvinvoinnin vuosiseuranta).
           required: true
-        - label: Olemme valmiita raportoimaan edistymisen vähintään sisäisesti vuosittain.
+        - label: Olemme valmiita raportoimaan edistymisen vähintään sisäisesti vuosittain ja vastaamaan vuosittaiseen vahvistuspyyntöön.
+          required: true
+        - label: Lähetämme vastuuhenkilön nimen ja yhteystiedot sähköpostilla osoitteeseen oskari@roudaa.fi organisaation omasta sähköpostiosoitteesta.
           required: true

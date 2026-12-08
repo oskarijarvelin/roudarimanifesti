@@ -2,7 +2,7 @@
 
 *Sitoumus tapahtuma-alan reilummista työtavoista*
 
-*Versio 1.0 · 2026-12-08 · [Muutoshistoria](CHANGELOG.md)*
+*Versio 1.1 · 2026-12-08 · [Muutoshistoria](CHANGELOG.md) · [Hallintomalli](HALLINTO.md)*
 
 **Roudari** tarkoittaa tässä manifestissa kaikkia tapahtumien parissa työskenteleviä: teknikoita, valaisijoita, äänittäjiä, tuottajia, freelancereita ja muita tapahtumien tekijöitä.
 
@@ -14,7 +14,7 @@ Tapahtumat eivät synny ilman roudareita, teknikoita, tuottajia ja muita tekijö
 
 ## Sitoumukset
 
-Allekirjoittava toimija sitoutuu seuraaviin periaatteisiin ja käytäntöihin:
+Allekirjoittava toimija sitoutuu seuraaviin periaatteisiin ja käytäntöihin. Sitoumukset 1–9 koskevat kaikkia allekirjoittajia; sitoumus 10 on tavoitetasoa.
 
 ### 1. Kirjallinen työsopimus aina ennen työn aloittamista
 
@@ -54,21 +54,28 @@ Sitoumus koskee myös alihankkijoita. Allekirjoittava toimija kertoo työehtoper
 
 Allekirjoittava toimija kertoo avoimesti, minkä työsopimusten tai työehtokäytäntöjen varassa se toimii, ja osallistuu alan yhteiseen keskusteluun työtapojen kehittämisestä.
 
+### 10. Reilut ehdot myös freelancereille
+
+*Tavoitetaso.* Kun tekijä työskentelee yrittäjänä, laskutuspalvelun kautta tai muuten toimeksiantosuhteessa, toimeksiannon ehdot sovitaan kirjallisesti ennen työn alkua: tehtävä, palkkio, aikataulu, maksuaika, peruutusehdot, vakuutukset ja vastuut. Laskut maksetaan viimeistään 14 päivän kuluessa. Jos keikka perutaan tilaajasta johtuvasta syystä, tekijälle maksetaan etukäteen sovittu peruutuskorvaus.
+
+Toimeksiantoa ei käytetä työsuhteen kiertämiseen. Jos työtä tehdään tilaajan johdon ja valvonnan alaisena ja se muistuttaa muutenkin työsuhdetta, tekijä palkataan työsuhteeseen. Freelancereiden lepoajoista, turvallisuudesta ja perehdytyksestä huolehditaan samoin periaattein kuin työntekijöiden.
+
 ## Minimisitoumus ja kehittyminen
 
 Tämä manifesti tunnistaa, että toimijat lähtevät eri tilanteista:
 
 - **Perustaso (kaikille allekirjoittajille):** kirjalliset työsopimukset, lainmukaiset korvaukset ja lisät, lepoajat sekä työhyvinvoinnin vuosittainen seuranta.
-- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, koulutukset ja sitoumusten edellyttäminen koko alihankintaketjulta.
+- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, koulutukset, sitoumusten edellyttäminen koko alihankintaketjulta ja reilut ehdot freelancereille (sitoumus 10).
 
 Toimija voi liittyä mukaan perustasolla ja kehittyä kohti tavoitetasoa sovitussa tahdissa. Tärkeintä on, ettei kukaan jää ulkopuolelle siksi, että lähtötaso on työläs.
 
 ## Liittyminen ja seuranta
 
-1. Toimija ilmoittaa liittymisestään ja nimeää sitoumuksensa vastuuhenkilön.
+1. Toimija ilmoittaa liittymisestään ja nimeää sitoumuksensa vastuuhenkilön. Allekirjoitus vahvistetaan organisaation omasta sähköpostiosoitteesta ennen kuin toimija lisätään julkiselle listalle.
 2. Toimija tekee ensimmäisen sisäisen kartoituksen työhyvinvoinnin ja työtapojen nykytilasta kuuden kuukauden kuluessa liittymisestä.
 3. Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti.
 4. Manifestia päivitetään alan kehittyessä: käytännöt, jotka ovat nykyään tavoitetasoa, voivat tulevaisuudessa olla perustasoa.
+5. Sitoumusten laiminlyönnistä voi ilmoittaa luottamuksellisesti ylläpitäjälle. Selvitys-, korjaus- ja poistomenettely kuvataan [hallintomallissa](HALLINTO.md).
 
 ---
 

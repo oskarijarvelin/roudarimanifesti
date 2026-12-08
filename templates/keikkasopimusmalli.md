@@ -1,6 +1,6 @@
 # Keikkasopimusmalli (määräaikainen / keikkatyö)
 
-> **Huom:** Pohja, ei oikeudellinen neuvonta. Keikkakin on työsuhde, jonka määräaikaisuudelle tarvitaan perusteltu syy (esim. työn laatu; työsopimuslaki 1 luvun 3 §). Peruste kirjataan sopimukseen. Tarkista sovellettava TES.
+> **Huom:** Pohja, ei oikeudellinen neuvonta. Keikkakin on työsuhde, jonka määräaikaisuudelle tarvitaan perusteltu syy (esim. työn laatu; työsopimuslaki 1 luvun 3 §). Peruste kirjataan sopimukseen. Tarkista sovellettava TES. Jos tekijä työskentelee yrittäjänä omalla Y-tunnuksella, käytä toimeksiantosopimusmallia.
 
 ## Osapuolet
 
@@ -18,11 +18,11 @@
 | Aika | [pvm, kellonajat: lähtö/kuorma → purku] |
 | Määräaikaisuuden peruste | [työn laatu: yksittäinen tuotanto / tapahtuma] |
 
-## Palkkio ⚠️
+## Palkka ⚠️
 
 | | |
 |---|---|
-| Palkkio | [€ / tunti tai € / keikka] |
+| Palkka | [€ / tunti tai € / keikka] |
 | Peruste | [TES-taso, alan suositus] |
 | Maksuaika | [pvm viimeistään] |
 

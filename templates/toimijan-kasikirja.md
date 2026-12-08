@@ -53,6 +53,7 @@
 | Tarve | Työkalu |
 | --- | --- |
 | Uusi työntekijä tai keikkalainen | `tyosopimusmalli` / `keikkasopimusmalli` + `perehdytysviesti` |
+| Freelancer omalla Y-tunnuksella (tavoitetaso) | `toimeksiantosopimusmalli` + `perehdytysviesti` |
 | Uusi alihankintasopimus | `alihankintaliite` + `kumppanikirje` |
 | Keikkavahvistus lähetetään | `keikkavahvistus-liite` |
 | Tekijä kysyy oikeuksiaan | `oikeusheet` |

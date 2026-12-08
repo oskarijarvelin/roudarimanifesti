@@ -4,14 +4,16 @@
 
 Sitoumusdokumentti, johon tapahtuma-alan toimijat, festivaalit, tuotannot ja agentuurit voivat sitoutua osoittaakseen parantavansa alan työoloja ja seuraavansa vähintään työhyvinvointiin liittyviä asioita.
 
-Nykyinen versio on **1.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnistaa kaksi tasoa:
+Nykyinen versio on **1.1** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnistaa kaksi tasoa:
 
 - **Perustaso (kaikille allekirjoittajille):** kirjalliset työsopimukset, lainmukaiset korvaukset ja lisät, lepoajat sekä työhyvinvoinnin vuosittainen seuranta.
-- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset ja sitoumusten edellyttäminen koko alihankintaketjulta.
+- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, sitoumusten edellyttäminen koko alihankintaketjulta ja reilut ehdot freelancereille (sitoumus 10).
 
 ## Sisältö
 
-- `roudarimanifesti.md` – manifestin teksti: yhdeksän sitoumusta, perustaso ja tavoitetaso, liittymismalli
+- `roudarimanifesti.md` – manifestin teksti: kymmenen sitoumusta (1–9 kaikille, 10 tavoitetasoa), perustaso ja tavoitetaso, liittymismalli
+- `HALLINTO.md` – omistajuus, ohjausryhmä, muutosprosessi, allekirjoitusten vahvistus ja ilmoitukset laiminlyönneistä
+- `TIETOSUOJA.md` – tietosuojaseloste
 - `CHANGELOG.md` – manifestin versiot ja muutokset
 - `KEHITYSSUUNNITELMA.md` – kriittinen arvio ja vaiheistettu kehityssuunnitelma
 - `manifest-data.js` – sitoumusten, mittarien ja tarkennettujen tehtävien data: jokaisella tehtävällä on pysyvä tunniste, tulos, todiste, vastuurooli ja aikataulu
@@ -19,7 +21,7 @@ Nykyinen versio on **1.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnist
 - `templates/` – valmiit työkalut yrityksille PDF-muodossa (ensisijainen jaettava versio) ja markdownina (lähde):
   - `toimijan-kasikirja` – käyttöönotto 90 päivässä, vuosikello ja roolikohtaiset vastuut
   - `tyokalupakki` – käsikirja + kaikki pohjat yhdessä PDF:ssä (kansilehti ja sisällys)
-  - työskentelyn pohjat: sopimusmallit, työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi, alihankintaliite
+  - työskentelyn pohjat: sopimusmallit (työ-, keikka- ja toimeksiantosopimus), työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi, alihankintaliite
   - viestinnän pohjat: perehdytysviesti, keikkavahvistuksen liite, kumppanikirje, tekijöiden oikeusheet
 - `scripts/validate_signatories.py` – tarkistaa `ALLEKIRJOITTANEET.md`-taulukon muodon (ajetaan myös CI:ssä)
 - `scripts/generate_pdfs.py` – generoi PDF-pohjat markdown-lähteistä (`pip install fpdf2 && python3 scripts/generate_pdfs.py`)
@@ -47,14 +49,15 @@ Sivun voi julkaista GitHub Pagesin kautta: Repositorio -> Settings -> Pages -> D
 
 ## Allekirjoittaminen
 
-1. Avaa issue lomakkeella **"Liity allekirjoittajaksi"** (Issues -> New issue), niin ylläpitäjä lisää rivin puolestasi.
-2. Tai forkkaa repositorio, lisää rivi `ALLEKIRJOITTANEET.md`-tiedostoon (logo | toimija | vastuuhenkilö | liittymispäivä muodossa VVVV-KK-PP | manifestin versio, esim. 1.0) ja avaa pull request.
+1. Ilmoittaudu [GitHub-lomakkeella](https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=liity-allekirjoittajaksi.yml) tai sähköpostilla osoitteeseen oskari@roudaa.fi. Sivun allekirjoituslomake esitäyttää kummankin.
+2. Lähetä vastuuhenkilön nimi ja yhteystiedot sähköpostilla organisaation omasta osoitteesta. Julkisella listalla näytetään vain vastuuhenkilön rooli.
+3. Ylläpitäjä vahvistaa allekirjoituksen ja lisää rivin `ALLEKIRJOITTANEET.md`-tiedostoon (logo | toimija | vastuurooli | liittymispäivä VVVV-KK-PP | manifestin versio). Logot tallennetaan `logot/`-kansioon.
 
-Pull requestit tarkistetaan automaattisesti: rivimuoto, päivämäärät (todellinen päivä, ei tulevaisuudessa), manifestin versio ja duplikaatit validoidaan `scripts/validate_signatories.py`-skriptillä.
+Pull requestit tarkistetaan automaattisesti: rivimuoto, päivämäärät (todellinen päivä, ei tulevaisuudessa), logon muoto, manifestin versio ja duplikaatit validoidaan `scripts/validate_signatories.py`-skriptillä. Allekirjoitusten vahvistus, vuosittainen vahvistuspyyntö ja ilmoitukset laiminlyönneistä on kuvattu tiedostossa [HALLINTO.md](HALLINTO.md).
 
 ## Kehittäminen ja keskustelu
 
-Manifesti on tarkoitettu eläväksi dokumentiksi: käytännöt, jotka ovat nykyään tavoitetasoa, voivat tulevaisuudessa olla perustasoa. Ehdotukset ja parannukset ovat tervetulleita issuin (lomake "Ehdota muutosta manifestiin") ja pull requestien kautta. Tehtävien sisältöä muokataan `manifest-data.js`-tiedostoon, josta sivu lukee sen.
+Manifesti on tarkoitettu eläväksi dokumentiksi: käytännöt, jotka ovat nykyään tavoitetasoa, voivat tulevaisuudessa olla perustasoa. Ehdotukset ja parannukset ovat tervetulleita issuin (lomake "Ehdota muutosta manifestiin") ja pull requestien kautta. Muutosprosessi ja lausuntoajat on kuvattu tiedostossa [HALLINTO.md](HALLINTO.md). Tehtävien sisältöä muokataan `manifest-data.js`-tiedostoon, josta sivu lukee sen.
 
 ## Lisenssi
 

@@ -19,7 +19,7 @@
  */
 window.MANIFEST_DATA = {
   version: 3,
-  manifestVersion: "1.0",
+  manifestVersion: "1.1",
   commitments: [
     {
       id: "sopimukset",
@@ -451,6 +451,67 @@ window.MANIFEST_DATA = {
           evidence: "Julkaistu raportti (vähintään sisäisesti); pohja sivun vuosiraportti-työkalusta.",
           owner: "Manifestin vastuuhenkilö",
           cadence: "Vuosittain"
+        }
+      ]
+    },
+    {
+      id: "freelancerit",
+      title: "Reilut ehdot myös freelancereille",
+      summary: "Toimeksiannot kirjallisesti, laskut 14 päivässä, ei näennäisyrittäjyyttä.",
+      metrics: [
+        { label: "Kirjallisen toimeksiantosopimuksen kattavuus", target: "100 % toimeksiannoista, sopimus ennen työn alkua" },
+        { label: "Freelancereiden laskujen maksuaika", target: "Enintään 14 päivää; myöhästyneet laskut seurataan" },
+        { label: "Peruutusehdot sovittu", target: "100 % toimeksiannoista" },
+        { label: "Toistuvien toimeksiantojen työsuhdearvio", target: "Tehty vuosittain jokaiselle toistuvalle tekijälle" }
+      ],
+      tasks: [
+        {
+          id: "freelancerit-toimeksiantosopimus",
+          label: "Otetaan käyttöön kirjallinen toimeksiantosopimus freelancereille",
+          level: "dev",
+          outcome: "Vahvistettu toimeksiantosopimusmalli, jossa tehtävä, palkkio, aikataulu, maksuaika, peruutusehdot, vakuutukset ja vastuut.",
+          evidence: "Malli käytössä; allekirjoitetut toimeksiantosopimukset ennen työn alkua.",
+          owner: "Tuotantopäällikkö / talous",
+          cadence: "Kertaluontoinen, malli tarkistetaan vuosittain",
+          template: "templates/toimeksiantosopimusmalli.pdf"
+        },
+        {
+          id: "freelancerit-maksuaika",
+          label: "Maksetaan freelancereiden laskut viimeistään 14 päivän kuluessa",
+          level: "dev",
+          outcome: "Laskujen käsittely ja hyväksyntä järjestetty niin, että maksuaika on enintään 14 päivää.",
+          evidence: "Maksuaikaraportti: keskimääräinen maksuaika ja myöhästyneet laskut.",
+          owner: "Talous",
+          cadence: "Jatkuva, raportti kausittain"
+        },
+        {
+          id: "freelancerit-peruutukset",
+          label: "Sovitaan peruutuskorvauksista kirjallisesti",
+          level: "dev",
+          outcome: "Peruutusehdot porrastettuna peruutuksen ajankohdan mukaan, kirjattuna jokaiseen toimeksiantoon.",
+          evidence: "Peruutusehdot sopimusmallissa; maksetut peruutuskorvaukset kirjattuina.",
+          owner: "Tuotantopäällikkö",
+          cadence: "Jokainen toimeksianto",
+          template: "templates/toimeksiantosopimusmalli.pdf"
+        },
+        {
+          id: "freelancerit-tyosuhdearvio",
+          label: "Arvioidaan toistuvat toimeksiannot työsuhteen tunnusmerkkien näkökulmasta",
+          level: "dev",
+          outcome: "Vuosittainen arvio: tehdäänkö toistuvaa työtä tilaajan johdon ja valvonnan alaisena niin, että se pitäisi muuttaa työsuhteeksi.",
+          evidence: "Arviomuistio ja tehdyt päätökset (esim. työsuhteeseen siirretyt tekijät).",
+          owner: "Johto + HR",
+          cadence: "Vuosittain"
+        },
+        {
+          id: "freelancerit-olosuhteet",
+          label: "Ulotetaan lepoaika-, turvallisuus- ja perehdytyskäytännöt freelancereihin",
+          level: "dev",
+          outcome: "Freelancerit saavat saman perehdytyksen, turvallisuusohjeet ja lepoaikasuunnittelun kuin työntekijät.",
+          evidence: "Perehdytysviestit ja vuorosuunnitelmat, joissa freelancerit ovat mukana.",
+          owner: "Tuotantopäällikkö",
+          cadence: "Jokainen tuotanto",
+          template: "templates/perehdytysviesti.pdf"
         }
       ]
     }

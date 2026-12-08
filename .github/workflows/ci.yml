@@ -21,8 +21,9 @@ jobs:
             global.window = {};
             require('./manifest-data.js');
             const d = window.MANIFEST_DATA;
-            if (!d || !Array.isArray(d.commitments) || d.commitments.length !== 9) {
-              console.error('manifest-data.js: odotettiin 9 sitoumusta');
+            const expected = (require('fs').readFileSync('roudarimanifesti.md', 'utf8').match(/^### \\d+\\. /gm) || []).length;
+            if (!d || !Array.isArray(d.commitments) || d.commitments.length !== expected) {
+              console.error('manifest-data.js: odotettiin ' + expected + ' sitoumusta (roudarimanifesti.md)');
               process.exit(1);
             }
             let tasks = 0;
@@ -44,7 +45,7 @@ jobs:
                 tasks++;
               }
             }
-            console.log('manifest-data.js ok: 9 sitoumusta, ' + tasks + ' tehtävää');
+            console.log('manifest-data.js ok: ' + d.commitments.length + ' sitoumusta, ' + tasks + ' tehtävää');
           "
 
       - name: Tarkista pohjaviittaukset

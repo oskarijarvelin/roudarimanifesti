@@ -22,7 +22,7 @@ body:
     id: link
     attributes:
       label: Linkki vuosiraporttiin
-      description: "Suora linkki raporttiin organisaatiosi verkkosivuilla (esim. roudarimanifesti- tai vastuullisuussivulla). Vaihtoehtoisesti manifestisivun jakolinkki: koosta vuosiraportti sivulla ja kopioi jakolinkki (#tila=...)."
+      description: "Suora linkki raporttiin organisaatiosi verkkosivuilla (esim. roudarimanifesti- tai vastuullisuussivulla). Vaihtoehtoisesti manifestisivun jakolinkki (#tila=...). Huom: jakolinkki sisältää tehtäviin kirjatut vastuuhenkilöiden nimet, ja tämä issue on julkinen."
     validations:
       required: true
   - type: textarea
