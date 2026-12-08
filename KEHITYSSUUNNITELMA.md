@@ -142,16 +142,16 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 - [ ] Porsaanreiät tiukemmiksi: "kannattavassa toiminnassa" täsmennetään, "suosii" muutetaan mitattavaksi (esim. % hankinnoista), julkinen vuosiraportti on **perustasoa** vähintään tiivistelmänä.
 - [ ] **Perustaso = laki todennettavasti** sanotaan johdannossa ääneen. Tavoitetaso on se, mikä menee lain yli.
 - [ ] **Mittarit uudistetaan:** nollatavoitteiden sijaan määrä, trendi ja toimenpiteet. Yhteinen 5–8 mittarin ydinjoukko, jonka jokainen raportoi, jotta raportit ovat vertailukelpoisia.
-- [ ] **Oikeusheetiin** ulkoiset avun kanavat (työsuojeluviranomainen, liitto, luottamusmies) ja ero sen välillä, mitä laki takaa ja mihin organisaatio on sitoutunut.
+- [x] **Oikeusheetiin** ulkoiset avun kanavat (työsuojeluviranomainen, liitto, luottamusmies) ja ero sen välillä, mitä laki takaa ja mihin organisaatio on sitoutunut. *Tehty vaiheessa 3.*
 
 ### Vaihe 3: Työkalut ja tekninen laatu (2–4 kuukautta)
 
-- [ ] **Testit:** yksikkötestit työaikalaskurin laskennalle (Node, ilman riippuvuuksia) ja kevyt selaintesti tallennukselle, viennille ja tuonnille. Ajetaan CI:ssä.
-- [ ] **PDF-build CI:ssä:** PDF:t generoidaan julkaisun yhteydessä tai CI tarkistaa, että ne vastaavat lähteitä.
+- [x] **Testit:** yksikkötestit työaikalaskurin laskennalle (Node, ilman riippuvuuksia) ja kevyt selaintesti tallennukselle, viennille ja tuonnille. Ajetaan CI:ssä. *Tehty: `tests/sivut.test.js` (jsdom), ajetaan CI:ssä.*
+- [x] **PDF-build CI:ssä:** PDF:t generoidaan julkaisun yhteydessä tai CI tarkistaa, että ne vastaavat lähteitä. *Tehty: `scripts/check_pdfs.py` vertaa PDF:ien tekstisisältöä lähteisiin CI:ssä.*
 - [ ] **Yksi lähde:** manifestiteksti ja data samasta lähteestä (esim. otsikot ja tiivistelmät datasta, md generoidaan) tai CI-tarkistus, että otsikot täsmäävät.
-- [ ] **Työaikalaskuri 2.0:** useampi vuoro per päivä, kuukausirajan yli jatkuva laskenta, CSV-vienti, tekijän oma näkymä ("tarkista oma keikkani").
-- [ ] **Pienen toimijan polku:** kevyt versio 1–5 hengen tuotantoyhtiöille, joilla ei ole HR:ää.
-- [ ] **Tekijän näkökulma sivulle:** oma osio roudarille (mitä voin odottaa allekirjoittajalta, miten ilmoitan rikkeestä), nyt sivu puhuttelee vain työnantajaa.
+- [x] **Työaikalaskuri 2.0:** useampi vuoro per päivä, kuukausirajan yli jatkuva laskenta, CSV-vienti, tekijän oma näkymä ("tarkista oma keikkani"). *Osittain tehty: kaksi vuoroa päivässä, kuukausirajan yli jatkuva laskenta ja CSV-vienti. Tekijän oma näkymä puuttuu.*
+- [x] **Pienen toimijan polku:** kevyt versio 1–5 hengen tuotantoyhtiöille, joilla ei ole HR:ää. *Tehty: käsikirjan osio "Pienen toimijan polku".*
+- [x] **Tekijän näkökulma sivulle:** oma osio roudarille (mitä voin odottaa allekirjoittajalta, miten ilmoitan rikkeestä), nyt sivu puhuttelee vain työnantajaa. *Tehty: sivun osio "Tekijälle" ja oikeusheetiin ulkoiset avun kanavat.*
 - [ ] **Saavutettavuus:** WCAG 2.2 AA -läpikäynti, näppäimistö- ja ruudunlukijatestaus. Vaalea teema ja tulostusystävällisyys.
 - [ ] **Kieliversiot:** ruotsi ja englanti (kansainväliset kiertuecrew't).
 

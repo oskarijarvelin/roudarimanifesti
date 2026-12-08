@@ -25,6 +25,24 @@
 3. **Ensimmäinen sisäinen tilannekuva**: avaa sivun interaktiivinen versio, ruksaa toteutuneet, vie tila tiedostona talteen. Tämä on perustaso, josta kasvetaan.
 4. **Ilmoita liittymisestä manifestiin** ja lisää organisaatiosi allekirjoittajalistalle.
 
+## Pienen toimijan polku
+
+Jos organisaatiossa on 1–5 vakituista ihmistä eikä erillistä HR:ää tai taloushallintoa, sama henkilö hoitaa useimmat roolit. Perustaso on silti sama kaikille, mutta sen voi toteuttaa kevyemmin. Ensimmäisen kartoituksen määräaika on kuusi kuukautta liittymisestä.
+
+| Sitoumus | Kevyt tapa täyttää perustaso |
+| --- | --- |
+| 1. Sopimukset | Käytä `tyosopimusmalli`- ja `keikkasopimusmalli`-pohjia sellaisenaan. Omistaja tai toiminnanjohtaja tekee ja hyväksyy sopimukset; roolijaoksi riittää yksi lause. |
+| 2. Palkka | Tarkista lisien laskenta kerran tilitoimiston tai palkanlaskijan kanssa esimerkkilaskelmalla. Kirjaa lisävastuun periaate yhteen kappaleeseen. |
+| 3. Työaika | Jokainen tekijä kirjaa työaikansa työaikalaskuriin tai `tyoaikakirjanpito`-pohjaan. Resursointisuunnitelmaksi riittää kauden kalenteri, johon vuorot ja varahenkilöt on merkitty. |
+| 4. Talkoot | Täytä `talkooselvitys` vain, jos käytätte talkoolaisia. |
+| 5. Hyvinvointi | Lähetä `hyvinvointikysely` kerran vuodessa lomakkeella. Pienessä porukassa tulokset voi käsitellä yhteisessä palaverissa, kunhan toimenpiteet ja vastuut kirjataan. |
+| 6. Palaute | Nimettömyys ei toteudu muutaman hengen porukassa. Sovi ulkopuolinen vastaanottaja (esim. luotettu yhteistyökumppani), jolle tekijä voi kertoa asiasta ja joka välittää sen eteenpäin ilman nimeä. |
+| 7. Turvallisuus | Täytä `riskienarviointi` jokaisesta tuotannosta ja liitä `helleohje` kesätapahtumiin. Turvallisuusvastuun voi nimetä tuotantokohtaisesti. |
+| 8. Ketju | Liitä `alihankintaliite` uusiin alihankintasopimuksiin. |
+| 9. Pelisäännöt | Yksi sivu omilla verkkosivuilla: sovellettava TES tai palkkaperiaate ja sopimuskäytännöt. |
+
+**Mitä ei tarvitse tehdä erikseen:** erillistä henkilöstöohjetta, prosessikaavioita tai johtoryhmäkäsittelyä. Riittää, että päätökset on kirjattu johonkin, mistä ne löytyvät (esim. jaettu kansio), ja että tekijät tietävät, mistä ne löytyvät.
+
 ## Vuosikello
 
 | Ajanjakso | Aihe | Pohjat ja työkalut |

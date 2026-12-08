@@ -9,7 +9,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Tarkista ALLEKIRJOITTANEET.md
         run: python3 scripts/validate_signatories.py ALLEKIRJOITTANEET.md
@@ -84,3 +84,30 @@ jobs:
             if (bad) process.exit(1);
             console.log('Manifesti, data ja muutoshistoria täsmäävät (versio ' + v + ')');
           "
+
+  sivutestit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Asenna riippuvuudet
+        run: npm ci
+
+      - name: Testaa index.html ja tyoaikalaskuri.html
+        run: npm test
+
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Tarkista, että PDF:t vastaavat lähteitään
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet fpdf2==2.9.0 pypdf==7.3.1
+          .venv/bin/python scripts/check_pdfs.py

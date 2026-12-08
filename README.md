@@ -26,19 +26,21 @@ Nykyinen versio on **1.1** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnist
 - `scripts/validate_signatories.py` – tarkistaa `ALLEKIRJOITTANEET.md`-taulukon muodon (ajetaan myös CI:ssä)
 - `scripts/generate_pdfs.py` – generoi PDF-pohjat markdown-lähteistä (`pip install fpdf2 && python3 scripts/generate_pdfs.py`)
 - `scripts/generate_toolkit.py` – kokoaa työkalupakki-PDF:n (`pip install fpdf2 pypdf && python3 scripts/generate_toolkit.py`)
+- `scripts/check_pdfs.py` – tarkistaa, että PDF:t vastaavat markdown-lähteitään (ajetaan CI:ssä)
+- `tests/sivut.test.js` – sivujen ja työaikalaskurin testit jsdomissa (`npm ci && npm test`, ajetaan CI:ssä)
 
 ## Interaktiivisen version käyttö
 
 Avaa `index.html` suoraan selaimessa. Sivu on täysin itsenäinen: ei ulkoisia kirjastoja eikä verkkoyhteyksiä (`manifest-data.js` ladataan samasta kansiosta). Julkinen allekirjoittajalista luetaan `ALLEKIRJOITTANEET.md`-tiedostosta, joten se näkyy vain, kun sivu avataan verkko-osoitteesta (GitHub Pages tai paikallisesti esim. `python3 -m http.server`).
 
-Sivun **"Aloita tästä"**-osio vie työnantajan neljän askeleen polkuun: 1) toimijan käsikirja, 2) työkalupakki-PDF, 3) itsearviointi sitoumusten kautta, 4) allekirjoittaminen.
+Sivun **"Aloita tästä"**-osio vie työnantajan neljän askeleen polkuun: 1) toimijan käsikirja (myös pienen toimijan polku), 2) työkalupakki-PDF, 3) itsearviointi sitoumusten kautta, 4) allekirjoittaminen. **"Tekijälle"**-osio kertoo roudarille, mitä allekirjoittajalta voi odottaa ja minne ottaa yhteyttä, jos sitoumukset eivät toteudu.
 
 Seurantaominaisuudet:
 
 - **Aloita tästä** -osio vie työnantajan neljän askeleen polkuun (käsikirja, työkalupakki, itsearviointi, allekirjoittaminen).
 - Jokaisen tehtävän alta löytyvät tulos, todiste, vastuurooli ja aikataulu, sekä linkki valmiiseen pohjaan `templates/`-kansiosta.
 - Ruksittuun tehtävään voi kirjata toteutumispäivän ja vastuuhenkilön.
-- **Työaikalaskuri** (omalla sivullaan `tyoaikalaskuri.html`): yhden tekijän kuukausikirjanpito — laskuri laskee päivä-, viikko- ja kuukausitunnit sekä lepoajat automaattisesti ja varoittaa, kun vuorokausilepo (11 h), viikkolepo (35 h) tai sovittu työaika (h/vko tai h/kk) ylittyy. Kenttien välillä siirrytään Enterillä ja nuolilla.
+- **Työaikalaskuri** (omalla sivullaan `tyoaikalaskuri.html`): yhden tekijän kuukausikirjanpito. Laskuri laskee päivä-, viikko- ja kuukausitunnit sekä lepoajat automaattisesti, myös kuukauden vaihteen yli, ja varoittaa, kun vuorokausilepo (11 h), viikkolepo (35 h) tai sovittu työaika (h/vko tai h/kk) ylittyy. Päivälle voi kirjata kaksi erillistä vuoroa, ja kuukauden voi ladata CSV-tiedostona. Kenttien välillä siirrytään Enterillä ja nuolilla.
 - **Vie tila tiedostoon / tuo tila tiedostosta:** edistymisen varmuuskopio ja siirto koneelta toiselle (sisältää työaikalaskurin).
 - **Kopioi jakolinkki:** tila voidaan jakaa sisäisesti linkkinä.
 - **Koosta vuosiraportti:** tulostettava kooste toteutuneista tehtävistä ja mittareista (liittymisen ja seurannan kohta 3: vuosittainen raportointi).

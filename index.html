@@ -227,6 +227,10 @@
     text-decoration: none;
   }
   .step a:hover { text-decoration: underline; }
+  .getstarted h3 { margin: 18px 0 6px; font-size: 1rem; }
+  .worker-list { margin: 0; padding-left: 20px; font-size: .92rem; }
+  .worker-list li { margin-bottom: 6px; }
+  .getstarted .worker-links { margin: 14px 0 0; font-size: .9rem; color: var(--text); }
 
   /* Commitment cards */
   .commitments { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
@@ -555,7 +559,7 @@
 
   <section class="getstarted">
     <h2>Aloita tästä: työnantajan polku</h2>
-    <p>Neljä askelta manifestin viemiseksi käytäntöön: käsikirja kertoo mitä ja missä järjestyksessä, työkalupakki sisältää kaikki täytettävät pohjat, sivun sitoumukset toimivat itsearviointina ja seurantana.</p>
+    <p>Neljä askelta manifestin viemiseksi käytäntöön: käsikirja kertoo mitä ja missä järjestyksessä, työkalupakki sisältää kaikki täytettävät pohjat, sivun sitoumukset toimivat itsearviointina ja seurantana. Pieni toimija ilman HR:ää? Käsikirjassa on <a href="templates/toimijan-kasikirja.pdf">pienen toimijan polku</a>. Teetkö itse keikkaa? Katso, <a href="#tekijalle">mitä voit odottaa allekirjoittajalta</a>.</p>
     <div class="steps">
       <div class="step">
         <span class="step-num">1</span>
@@ -582,6 +586,26 @@
         <a href="https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=liity-allekirjoittajaksi.yml" target="_blank" rel="noopener">Liity allekirjoittajaksi</a>
       </div>
     </div>
+  </section>
+
+  <section class="getstarted worker" id="tekijalle">
+    <h2>Tekijälle: mitä voit odottaa allekirjoittajalta</h2>
+    <p>Jos teet keikkaa, vuoroja tai toimeksiantoja manifestin allekirjoittaneelle toimijalle, sinulla on oikeus odottaa vähintään tätä.</p>
+    <ul class="worker-list">
+      <li><b>Kirjallinen sopimus ennen ensimmäistä vuoroa</b>, jossa näkyvät tehtävä, palkka, työaika ja osapuolet.</li>
+      <li><b>Palkka ja lisät</b> lain ja sovellettavan työehtosopimuksen mukaan, myös keikka- ja määräaikaisille.</li>
+      <li><b>Lepo:</b> vähintään 11 tuntia vuorojen välissä ja 35 tuntia kerran viikossa. Ylityö vain suostumuksellasi.</li>
+      <li><b>Turvallisuus ja olosuhteet:</b> vesi, tauot, sääsuojat ja nimetty turvallisuusvastuuhenkilö jokaisessa tapahtumassa.</li>
+      <li><b>Palautekanava</b>, jota voi käyttää myös nimettömästi ja josta ei seuraa vastatoimia.</li>
+      <li><b>Freelancerina</b> (tavoitetason allekirjoittajat): kirjallinen toimeksianto, laskut maksetaan 14 päivässä ja peruutuskorvauksista sovitaan etukäteen.</li>
+    </ul>
+    <h3>Jos sitoumukset eivät toteudu</h3>
+    <ol class="worker-list">
+      <li>Kerro esihenkilölle tai käytä organisaation palautekanavaa.</li>
+      <li>Jos asia ei korjaannu, ilmoita luottamuksellisesti manifestin ylläpitäjälle: <a href="mailto:oskari@roudaa.fi">oskari@roudaa.fi</a>. Henkilöllisyyttäsi ei kerrota organisaatiolle ilman suostumustasi (<a href="HALLINTO.html">hallintomalli</a>).</li>
+      <li>Jos epäilet lainvastaisuutta, ota yhteys myös <a href="https://www.tyosuojelu.fi" target="_blank" rel="noopener">työsuojeluviranomaiseen</a> ja omaan liittoosi tai luottamushenkilöösi.</li>
+    </ol>
+    <p class="worker-links"><a href="templates/oikeusheet.pdf">Tekijän oikeusheet (PDF)</a> · <a href="tyoaikalaskuri.html">Kirjaa omat työaikasi työaikalaskuriin</a></p>
   </section>
 
   <div class="progress-panel">

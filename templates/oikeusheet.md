@@ -19,7 +19,11 @@
 ## Jos näin ei käy
 
 - Kerro ensin esihenkilöllesi tai tuotantopäällikölle.
-- Ei muutosta? Käytä anonyymiä palautekanavaa — vastaus tulee viimeistään 14 päivässä.
+- Ei muutosta? Käytä palautekanavaa, myös nimettömästi — vastaus tulee viimeistään 14 päivässä.
 - Seuranta on vuosittaista, ja tulosten perusteella tehdyt korjaukset raportoidaan avoimesti.
+- Jos organisaatio ei korjaa asiaa, voit ilmoittaa siitä luottamuksellisesti Roudarimanifestin ylläpitäjälle: oskari@roudaa.fi.
+- Jos epäilet lainvastaisuutta (palkka, työaika, työturvallisuus), ota yhteys työsuojeluviranomaiseen (tyosuojelu.fi) ja omaan liittoosi tai luottamushenkilöösi.
+
+Osa näistä oikeuksista perustuu lakiin, osa organisaation omaan sitoumukseen. Kumpikin on voimassa.
 
 Tämä sheet pohjautuu organisaation Roudarimanifesti-sitoumukseen: [organisaatio] on sitoutunut näihin periaatteisiin.

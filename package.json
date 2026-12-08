@@ -1,0 +1,12 @@
+{
+  "name": "roudarimanifesti",
+  "private": true,
+  "description": "Roudarimanifestin sivujen testit",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "test": "node tests/sivut.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3"
+  }
+}

@@ -208,16 +208,18 @@
       <table class="ts-table">
         <thead>
           <tr>
-            <th>Pvm</th><th>Sisään</th><th>Ulos</th><th>Tauot (h)</th>
-            <th class="ts-num">Tunnit (h)</th><th class="ts-num">Lepo edellisestä (h)</th><th>Tila</th>
+            <th scope="col">Pvm</th><th scope="col">Sisään</th><th scope="col">Ulos</th>
+            <th scope="col">2. vuoro sisään</th><th scope="col">2. vuoro ulos</th><th scope="col">Tauot (h)</th>
+            <th scope="col" class="ts-num">Tunnit (h)</th><th scope="col" class="ts-num">Lepo edellisestä (h)</th><th scope="col">Tila</th>
           </tr>
         </thead>
         <tbody id="tsBody"></tbody>
       </table>
     </div>
-    <p class="hint">Nopea syöttö: <kbd>Enter</kbd> siirtyy seuraavaan kenttään (sisään → ulos → tauot → seuraavan päivän sisään), <kbd>↑</kbd>/<kbd>↓</kbd> liikkuu sarakkeessa päivittäin, <kbd>Shift</kbd>+<kbd>Enter</kbd> edelliseen kenttään. Kuukauden vaihteessa lepoajat lasketaan myös viereisten kuukausien kirjauksista. Viikkolepo: jokaisella viikolla (ma–su) pitää alkaa vähintään 35 tunnin vapaa; se saa jatkua seuraavan viikon puolelle.</p>
+    <p class="hint">Nopea syöttö: <kbd>Enter</kbd> siirtyy seuraavaan kenttään (sisään → ulos → 2. vuoro → tauot → seuraavan päivän sisään), <kbd>↑</kbd>/<kbd>↓</kbd> liikkuu sarakkeessa päivittäin, <kbd>Shift</kbd>+<kbd>Enter</kbd> edelliseen kenttään. Kuukauden vaihteessa lepoajat lasketaan myös viereisten kuukausien kirjauksista. Viikkolepo: jokaisella viikolla (ma–su) pitää alkaa vähintään 35 tunnin vapaa; se saa jatkua seuraavan viikon puolelle. Toista vuoroa käytetään, kun samana päivänä on kaksi erillistä työjaksoa (esim. kuormaus aamulla ja keikka illalla); niiden välinen aika ei ole vuorokausilepoa.</p>
     <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
       <button class="btn-ghost" id="tsExport">Vie tila tiedostoon</button>
+      <button class="btn-ghost" id="tsCsv">Lataa kuukausi CSV:nä</button>
       <button class="btn-ghost" id="tsClear">Tyhjennä laskuri</button>
       <a class="btn-ghost" href="templates/tyoaikakirjanpito.pdf" style="text-decoration:none; display:inline-block; color:var(--accent); border-color:var(--line);">Tulostettava pohja (PDF)</a>
     </div>
@@ -296,16 +298,28 @@
     var m = dt.getUTCMonth() + 1;
     return dt.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m;
   }
-  /* Palauttaa vuoron {d, start, end, hours}, null jos ajat puuttuvat, false jos tauot ylittävät vuoron. */
+  /* Palauttaa päivän työjakson {d, start, end, hours}, null jos ajat puuttuvat, false jos ajat
+     ovat ristiriitaiset (tauot ylittävät työajan tai jakso venyy yli vuorokauden).
+     Toinen vuoro alkaa ensimmäisen vuoron jälkeen; jos sen kellonaika on aiemmin, se on yön yli. */
   function tsShift(y, mo, d, r) {
     var s = tsToMin(r && r.s), e = tsToMin(r && r.e);
     if (s === null || e === null) return null;
     var b = parseFloat(String(r.b).replace(",", ".")) || 0;
-    var span = (e - s + 1440) % 1440;
-    var dur = span - b * 60;
-    if (dur < 0) return false;
     var start = tsDayStart(y, mo, d) + s;
-    return { d: d, start: start, end: start + span, hours: dur / 60 };
+    var worked = (e - s + 1440) % 1440;
+    var end = start + worked;
+    var s2 = tsToMin(r.s2), e2 = tsToMin(r.e2);
+    if (s2 !== null && e2 !== null) {
+      var start2 = tsDayStart(y, mo, d) + s2;
+      while (start2 < end) start2 += 1440;
+      var span2 = (e2 - s2 + 1440) % 1440;
+      worked += span2;
+      end = start2 + span2;
+      if (end - start > 1440) return false;
+    }
+    var dur = worked - b * 60;
+    if (dur < 0) return false;
+    return { d: d, start: start, end: end, hours: dur / 60, split: s2 !== null && e2 !== null };
   }
   function tsMonthShifts(key) {
     var md = store.worktime.months[key];
@@ -342,9 +356,11 @@
       if (!md.rows[d]) md.rows[d] = r;
       tr.innerHTML =
         '<td><b>' + d + '.</b> ' + TS_DAYS[date.getDay()] + '</td>' +
-        '<td><input type="time" data-d="' + d + '" data-f="s" value="' + (r.s || "") + '"></td>' +
-        '<td><input type="time" data-d="' + d + '" data-f="e" value="' + (r.e || "") + '"></td>' +
-        '<td><input type="number" data-d="' + d + '" data-f="b" step="0.25" min="0" value="' + (r.b || "") + '"></td>' +
+        '<td><input type="time" data-d="' + d + '" data-f="s" value="' + (r.s || "") + '" aria-label="' + d + '. sisään"></td>' +
+        '<td><input type="time" data-d="' + d + '" data-f="e" value="' + (r.e || "") + '" aria-label="' + d + '. ulos"></td>' +
+        '<td><input type="time" data-d="' + d + '" data-f="s2" value="' + (r.s2 || "") + '" aria-label="' + d + '. toinen vuoro sisään"></td>' +
+        '<td><input type="time" data-d="' + d + '" data-f="e2" value="' + (r.e2 || "") + '" aria-label="' + d + '. toinen vuoro ulos"></td>' +
+        '<td><input type="number" data-d="' + d + '" data-f="b" step="0.25" min="0" value="' + (r.b || "") + '" aria-label="' + d + '. tauot tunteina"></td>' +
         '<td class="ts-num" data-out="h-' + d + '"></td>' +
         '<td class="ts-num" data-out="r-' + d + '"></td>' +
         '<td data-out="w-' + d + '"></td>';
@@ -393,7 +409,12 @@
       for (var i = 0; i < shifts.length; i++) {
         if (shifts[i].d === ref.d) { shift = shifts[i]; break; }
       }
-      if (shift && prev) {
+      if (ref._badDur) {
+        ref.r.textContent = "";
+        ref.w.textContent = "Tarkista ajat";
+        ref.tr.classList.add("ts-row-warn");
+        ref.w.className = "ts-warn";
+      } else if (shift && prev) {
         var restH = (shift.start - prev.end) / 60;
         ref.r.textContent = tsFmt(restH);
         if (restH < 0) {
@@ -540,12 +561,55 @@
       next = inputs[idx + (ev.shiftKey ? -1 : 1)];
     } else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
       ev.preventDefault();
-      next = inputs[idx + (ev.key === "ArrowDown" ? 3 : -3)];
+      next = inputs[idx + (ev.key === "ArrowDown" ? 5 : -5)];
     } else {
       return;
     }
     if (ev.key === "Enter") ev.preventDefault();
     if (next) next.focus();
+  });
+
+  /* CSV-vienti: puolipiste-erotin ja desimaalipilkku, jotta tiedosto aukeaa suomenkielisessä Excelissä. */
+  function tsCsvCell(v) {
+    v = v == null ? "" : String(v);
+    return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  document.getElementById("tsCsv").addEventListener("click", function () {
+    var md = tsMonthData();
+    var key = store.worktime.active || tsNow();
+    var p = key.split("-");
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10);
+    var lines = [
+      ["Tekijä", md.name || ""],
+      ["Kuukausi", key],
+      ["Sovittu työaika (h/vko)", md.aw || ""],
+      ["Sovittu työaika (h/kk)", md.am || ""],
+      [],
+      ["Päivä", "Viikonpäivä", "Sisään", "Ulos", "2. vuoro sisään", "2. vuoro ulos", "Tauot (h)", "Tunnit (h)", "Lepo edellisestä (h)", "Tila"]
+    ];
+    tsRefs.forEach(function (ref) {
+      var r = md.rows[ref.d] || {};
+      var date = new Date(y, mo - 1, ref.d);
+      lines.push([
+        key + "-" + (ref.d < 10 ? "0" : "") + ref.d, TS_DAYS[date.getDay()],
+        r.s || "", r.e || "", r.s2 || "", r.e2 || "", String(r.b || "").replace(".", ","),
+        ref.h.textContent, ref.r.textContent, ref.w.textContent
+      ]);
+    });
+    lines.push([]);
+    Array.prototype.forEach.call(document.querySelectorAll("#tsSummary .ts-chip"), function (c) {
+      lines.push([c.textContent]);
+    });
+    var csv = "﻿" + lines.map(function (l) { return l.map(tsCsvCell).join(";"); }).join("\r\n") + "\r\n";
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    var who = (md.name || "").toLowerCase().replace(/[^a-z0-9åäö]+/g, "-").replace(/^-|-$/g, "");
+    a.download = "tyoaika-" + (who ? who + "-" : "") + key + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
   });
 
   document.getElementById("tsExport").addEventListener("click", function () {
