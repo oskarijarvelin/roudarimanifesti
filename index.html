@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Roudarimanifesti" />
 <meta name="twitter:description" content="Reilumpi huominen tehdään yhdessä tänään. Sitoumukset, mittarit ja työkalut kaikille tapahtumien parissa työskenteleville." />
 <meta name="twitter:image" content="https://oskarijarvelin.github.io/roudarimanifesti/og-image.png" />
-<meta name="description" content="Roudarimanifesti on suomalaisen tapahtuma-alan sitoumus reilummista työehdoista: 10 sitoumusta, mittarit, tehtävälistat ja käyttövalmiit työkalupohjat kaikille tapahtumien parissa työskenteleville." />
+<meta name="description" content="Roudarimanifesti on suomalaisen tapahtuma-alan sitoumus reilummista työehdoista: 9 sitoumusta, mittarit, tehtävälistat ja käyttövalmiit työkalupohjat kaikille tapahtumien parissa työskenteleville." />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0e1116" />
 <link rel="canonical" href="https://oskarijarvelin.github.io/roudarimanifesti/" />
@@ -56,6 +56,16 @@
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--accent); color: #14161a; padding: 8px 14px;
+    border-radius: 8px; font-weight: 600; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -82,6 +92,7 @@
   }
   .hero h1 .r { color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .35); }
   .hero .sub { color: var(--muted); font-style: italic; margin: 0 0 0; }
+  .hero .version { color: var(--muted); font-size: .78rem; letter-spacing: .04em; margin: 10px 0 0; }
 
   /* Progress */
   .progress-panel {
@@ -255,8 +266,9 @@
   }
   .commit.open .commit-num { background: var(--accent); color: #141414; }
   .commit-title { flex: 1; min-width: 0; }
-  .commit-title h3 { margin: 0; font-size: 1.05rem; }
-  .commit-title p { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
+  .commit-heading { margin: 0; font-size: inherit; font-weight: inherit; }
+  .commit-title .ct-h { display: block; margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .commit-title .ct-sub { display: block; margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
   .commit-meta { display: flex; align-items: center; gap: 12px; flex: none; }
   .mini-progress {
     width: 74px;
@@ -433,6 +445,16 @@
     min-width: 140px;
   }
   .sig-form input:focus { outline: none; border-color: var(--accent); }
+  .sigs-h { margin: 22px 0 4px; font-size: 1rem; }
+  .pending-sigs {
+    margin-top: 12px;
+    font-size: .85rem;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .pending-sigs ul { margin: 6px 0 0; padding-left: 18px; }
   table.sigs {
     width: 100%;
     border-collapse: collapse;
@@ -497,7 +519,7 @@
   /* Tulostus: vain vuosiraportti */
   @media print {
     body { background: #fff; color: #111; }
-    .hero, .progress-panel, .commitments, .tracking-panel, .join, footer, .flash, #reportClose { display: none !important; }
+    .hero, .intro, .getstarted, .progress-panel, .commitments, .tracking-panel, .join, footer, .flash, .skip-link, #reportClose { display: none !important; }
     .report { display: block !important; }
     .report h2 { color: #111; }
     .report h3 { color: #333; }
@@ -509,14 +531,16 @@
 </head>
 <body>
 
+<a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+
 <header class="hero">
   <h1><span class="r">Roudari</span>manifesti</h1>
   <p class="sub">Reilumpi huominen tehdään yhdessä tänään.</p>
+  <p class="version" id="manifestVersion">Versio 1.0</p>
 </header>
 
-
-
 <div class="wrap">
+<main id="sisalto" tabindex="-1">
 
   <section class="intro">
     <h2>Miksi tämä manifesti on olemassa</h2>
@@ -573,7 +597,7 @@
 
   <section class="tracking-panel">
     <h2>Edistymisen seuranta</h2>
-    <p>Ruksitut tehtävät, päivämäärät ja vastuuhenkilöt tallentuvat tähän selaimeen. Vie tila tiedostoon varmuuden vuoksi, tuo se toisella koneella tai jaa se linkkinä. Vuosiraportti kokoaa toteutuneet tehtävät ja mittarit tulostettavaan muotoon (sitoumus 9).</p>
+    <p>Ruksitut tehtävät, päivämäärät ja vastuuhenkilöt tallentuvat tähän selaimeen. Vie tila tiedostoon varmuuden vuoksi, tuo se toisella koneella tai jaa se linkkinä. Vuosiraportti kokoaa toteutuneet tehtävät ja mittarit tulostettavaan muotoon (liittymisen ja seurannan kohta 3).</p>
     <div class="tracking-buttons">
       <button id="btnExport">Vie tila tiedostoon</button>
       <button id="btnImport">Tuo tila tiedostosta</button>
@@ -608,21 +632,29 @@
       <li>Toimija raportoi edistymisen vuosittain, vähintään sisäisesti ja mielellään julkisesti: julkaise vuosiraportti omilla verkkosivuillaan ja <a href="https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=vuosiraportti.yml" target="_blank" rel="noopener">toimita linkki siihen</a>.</li>
       <li>Manifestia päivitetään alan kehittyessä: tavoitetason käytännöt voivat tulla perustasoa.</li>
     </ol>
-    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Merkitse oma organisaatiosi allekirjoittaneeksi. Lomake tallentaa tilan tähän selaimeen ja avaa esitäytetyn GitHub-lomakkeen, jolla organisaatio saadaan julkiselle allekirjoittajalistalle.</p>
+    <p style="margin:0 0 10px; font-size:.9rem; color:var(--muted)">Ilmoita organisaatiosi allekirjoittajaksi. Lomake avaa esitäytetyn GitHub-lomakkeen, jonka ylläpitäjä käsittelee ennen kuin organisaatio lisätään julkiselle allekirjoittajalistalle.</p>
     <form class="sig-form" id="sigForm">
+      <label class="sr-only" for="sigOrg">Toimija / organisaatio</label>
       <input type="text" id="sigOrg" placeholder="Toimija / organisaatio" required />
+      <label class="sr-only" for="sigPerson">Vastuuhenkilö</label>
       <input type="text" id="sigPerson" placeholder="Vastuuhenkilö" />
+      <label class="sr-only" for="sigLogo">Organisaation logo (URL, valinnainen)</label>
       <input type="url" id="sigLogo" placeholder="Organisaation logo (URL, valinnainen)" />
+      <label class="sr-only" for="sigDate">Liittymispäivä</label>
       <input type="date" id="sigDate" />
       <button type="submit">Allekirjoita</button>
     </form>
+    <div id="pendingSigs" class="pending-sigs" hidden></div>
+    <h3 class="sigs-h">Allekirjoittaneet</h3>
     <table class="sigs">
       <thead>
-        <tr><th>Logo</th><th>Toimija</th><th>Vastuuhenkilö</th><th>Liittymispäivä</th></tr>
+        <tr><th scope="col">Logo</th><th scope="col">Toimija</th><th scope="col">Vastuuhenkilö</th><th scope="col">Liittymispäivä</th><th scope="col">Versio</th></tr>
       </thead>
       <tbody id="sigBody"></tbody>
     </table>
   </section>
+
+</main>
 
   <footer>
     <a href="https://github.com/oskarijarvelin/roudarimanifesti" target="_blank" rel="noopener" aria-label="GitHub: oskarijarvelin/roudarimanifesti">
@@ -647,7 +679,34 @@
   var COMMITMENTS = window.MANIFEST_DATA.commitments;
 
   var STORAGE_KEY = "roudarimanifesti-v2";
-  var store = { tasks: {}, open: [], sigs: [] };
+  var SCHEMA = 3;
+  var store = { schema: SCHEMA, tasks: {}, open: [], sigs: [], worktime: { active: "", months: {} } };
+
+  /* Datan versiossa 2 tehtävät tallennettiin järjestysnumerolla (esim. "palkka-t0").
+     Tämä jäädytetty taulukko kertoo, mikä pysyvä id vastasi kutakin vanhaa avainta. */
+  var LEGACY_V2_ORDER = {
+    sopimukset: ["sopimukset-mallit", "sopimukset-pakolliset-kohdat", "sopimukset-roolijako", "sopimukset-perehdytys", "sopimukset-varausprosessi"],
+    palkka: ["palkka-palkkakartoitus", "palkka-lisien-laskenta", "palkka-lisavastuu", "palkka-palkkaperiaate"],
+    tyoaika: ["tyoaika-resursointi", "tyoaika-tyoaikakirjanpito", "tyoaika-ylityokaytanto", "tyoaika-vuorolistat"],
+    talkoot: ["talkoot-ydinroolit", "talkoot-vakuutus-vero", "talkoot-talkoolaisohje", "talkoot-palkallistaminen"],
+    hyvinvointi: ["hyvinvointi-kysely", "hyvinvointi-freelancerit", "hyvinvointi-tulosten-kasittely", "hyvinvointi-psyykkinen-kuormitus"],
+    palaute: ["palaute-kanava", "palaute-kasittelyprosessi", "palaute-palauteselvitys", "palaute-nollatoleranssi"],
+    turvallisuus: ["turvallisuus-tuotantosuunnitelma", "turvallisuus-helleohje", "turvallisuus-turvallisuusvastuu", "turvallisuus-psykososiaalinen"],
+    ketju: ["ketju-alihankintaliite", "ketju-kumppanikeskustelut", "ketju-hankintakriteerit"],
+    pelisaannot: ["pelisaannot-tyoehdot-julki", "pelisaannot-alan-keskustelu", "pelisaannot-vuosiraportti"]
+  };
+
+  /* Muuntaa vanhat järjestysnumeroavaimet pysyviksi id:iksi. Tuntemattomat avaimet säilytetään. */
+  function migrateTaskKeys(tasks) {
+    var out = {};
+    Object.keys(tasks || {}).forEach(function (k) {
+      var m = /^([a-z]+)-t(\d+)$/.exec(k);
+      var mapped = m && LEGACY_V2_ORDER[m[1]] && LEGACY_V2_ORDER[m[1]][parseInt(m[2], 10)];
+      var key = mapped || k;
+      if (!out[key] || (tasks[k] && tasks[k].done)) out[key] = tasks[k];
+    });
+    return out;
+  }
 
   function migrateV1() {
     try {
@@ -664,15 +723,42 @@
   try {
     var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && typeof saved === "object") {
-      store.tasks = saved.tasks || store.tasks;
-      store.open = saved.open || store.open;
-      store.sigs = saved.sigs || store.sigs;
+      /* Säilytetään kaikki kentät, myös työaikalaskurin worktime, jota tämä sivu ei itse muokkaa. */
+      Object.keys(saved).forEach(function (k) { store[k] = saved[k]; });
+      if (saved.schema !== SCHEMA) store.tasks = migrateTaskKeys(saved.tasks || {});
+      store.schema = SCHEMA;
     }
   } catch (e) { /* storage ei käytettävissä, jatketaan muistissa */ }
+  if (!store.tasks || typeof store.tasks !== "object") store.tasks = {};
+  if (!Array.isArray(store.open)) store.open = [];
+  if (!Array.isArray(store.sigs)) store.sigs = [];
+  if (!store.worktime || typeof store.worktime !== "object") store.worktime = { active: "", months: {} };
 
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+    try {
+      /* Luetaan tuore tila ennen kirjoitusta, jotta toisessa välilehdessä auki oleva
+         työaikalaskuri ei menetä kirjauksiaan. */
+      var latest = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (latest && latest.worktime) store.worktime = latest.worktime;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (e) {}
   }
+
+  /* Jakolinkistä tuonti: kysytään ennen kuin oma tila korvataan. */
+  (function importFromHash() {
+    var m = window.location.hash.match(/^#tila=(.+)$/);
+    if (!m) return;
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    var data;
+    try { data = JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { return; }
+    if (!data || typeof data.tasks !== "object") return;
+    var hasOwn = Object.keys(store.tasks).some(function (k) { return store.tasks[k] && store.tasks[k].done; });
+    if (hasOwn && !window.confirm("Avasit jakolinkin, jossa on toisen tallentama edistyminen. Korvataanko tämän selaimen oma edistyminen linkin tiedoilla?\n\nVinkki: vie oma tila ensin tiedostoon, jos haluat säilyttää sen.")) return;
+    store.tasks = migrateTaskKeys(data.tasks);
+    store.sigs = Array.isArray(data.sigs) ? data.sigs : [];
+    persist();
+    window.setTimeout(function () { flash("Tila tuotu jakolinkistä."); }, 0);
+  })();
 
   function taskState(tid) {
     if (!store.tasks[tid]) store.tasks[tid] = { done: false, date: "", owner: "" };
@@ -694,24 +780,31 @@
     var card = document.createElement("div");
     card.className = "commit" + (store.open.indexOf(c.id) >= 0 ? " open" : "");
 
+    var heading = document.createElement("h3");
+    heading.className = "commit-heading";
     var head = document.createElement("button");
+    head.type = "button";
     head.className = "commit-head";
     head.setAttribute("aria-expanded", card.classList.contains("open") ? "true" : "false");
+    head.setAttribute("aria-controls", "commit-body-" + c.id);
     head.innerHTML =
-      '<span class="commit-num">' + (ci + 1) + "</span>" +
-      '<span class="commit-title"><h3>' + esc(c.title) + "</h3><p>" + esc(c.summary) + "</p></span>" +
+      '<span class="commit-num" aria-hidden="true">' + (ci + 1) + "</span>" +
+      '<span class="commit-title"><span class="ct-h">' + esc(c.title) + '</span><span class="ct-sub">' + esc(c.summary) + "</span></span>" +
       '<span class="commit-meta">' +
         '<span class="mini-label" id="miniLabel-' + ci + '">0/0</span>' +
         '<span class="mini-progress"><span class="mini-fill" style="display:block"></span></span>' +
-        '<span class="chevron">▼</span>' +
+        '<span class="chevron" aria-hidden="true">▼</span>' +
       "</span>";
 
     var body = document.createElement("div");
     body.className = "commit-body";
+    body.id = "commit-body-" + c.id;
 
     var levels = document.createElement("div");
     levels.className = "levels";
-    c.levels.forEach(function (l) {
+    ["base", "dev"].filter(function (l) {
+      return c.tasks.some(function (t) { return t.level === l; });
+    }).forEach(function (l) {
       var span = document.createElement("span");
       span.className = "level " + l;
       span.textContent = l === "base" ? "Perustaso" : "Tavoitetaso";
@@ -743,7 +836,7 @@
     c.tasks.forEach(function (t, ti) {
       totalTasks++;
       if (t.level === "base") baseTotal++; else devTotal++;
-      var tid = c.id + "-t" + ti;
+      var tid = t.id;
       var st = taskState(tid);
       if (st.done) {
         doneTasks++;
@@ -834,7 +927,8 @@
       persist();
     });
 
-    card.appendChild(head);
+    heading.appendChild(head);
+    card.appendChild(heading);
     card.appendChild(body);
     card._commit = c;
     card._fill = head.querySelector(".mini-fill");
@@ -849,7 +943,7 @@
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i]._commit;
       var done = 0;
-      c.tasks.forEach(function (t, ti) { if (store.tasks[c.id + "-t" + ti] && store.tasks[c.id + "-t" + ti].done) done++; });
+      c.tasks.forEach(function (t) { if (store.tasks[t.id] && store.tasks[t.id].done) done++; });
       cards[i]._fill.style.width = pct(done, c.tasks.length) + "%";
       cards[i]._label.textContent = done + "/" + c.tasks.length;
     }
@@ -877,8 +971,10 @@
   });
   tsUpdateToggleLabel();
   document.getElementById("btnReset").addEventListener("click", function () {
-    if (!window.confirm("Nollataanko kaikki tehtävävalinnat, päivämäärät ja allekirjoitukset?")) return;
-    store = { tasks: {}, open: [], sigs: [], worktime: { active: "", months: {} } };
+    if (!window.confirm("Nollataanko kaikki tehtävävalinnat, päivämäärät ja allekirjoitusmerkinnät?\n\nTyöaikalaskurin kirjaukset säilyvät; ne nollataan työaikalaskurin omalla painikkeella.")) return;
+    store.tasks = {};
+    store.open = [];
+    store.sigs = [];
     persist();
     window.location.reload();
   });
@@ -896,6 +992,7 @@
     var payload = {
       app: "roudarimanifesti",
       dataVersion: window.MANIFEST_DATA.version,
+      schema: SCHEMA,
       exported: new Date().toISOString(),
       tasks: store.tasks,
       sigs: store.sigs,
@@ -927,10 +1024,10 @@
           return;
         }
         if (!window.confirm("Tuodaanko tila tiedostosta? Nykyiset valinnat korvataan.")) return;
-        store.tasks = data.tasks || {};
-        store.sigs = data.sigs || [];
-        store.worktime = data.worktime && typeof data.worktime === "object" ? data.worktime : { active: "", months: {} };
-        persist();
+        store.tasks = data.schema === SCHEMA ? (data.tasks || {}) : migrateTaskKeys(data.tasks);
+        store.sigs = Array.isArray(data.sigs) ? data.sigs : [];
+        var wt = data.worktime && typeof data.worktime === "object" ? data.worktime : null;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, store, wt ? { worktime: wt } : {}))); } catch (e) {}
         window.location.reload();
       } catch (e) {
         flash("Tiedostoa ei voitu lukea.", true);
@@ -954,22 +1051,6 @@
     }
   });
 
-  /* Jakolinkistä tuonti */
-  (function importFromHash() {
-    var m = window.location.hash.match(/^#tila=(.+)$/);
-    if (!m) return;
-    try {
-      var data = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
-      if (data && typeof data.tasks === "object") {
-        store.tasks = data.tasks;
-        store.sigs = data.sigs || [];
-        persist();
-        flash("Tila tuotu jakolinkistä.");
-      }
-    } catch (e) { /* huono linkki, ohitetaan */ }
-    history.replaceState(null, "", window.location.pathname + window.location.search);
-  })();
-
   /* Vuosiraportti */
   function buildReport() {
     var body = document.getElementById("reportBody");
@@ -981,8 +1062,8 @@
 
     COMMITMENTS.forEach(function (c) {
       var rows = "";
-      c.tasks.forEach(function (t, ti) {
-        var s = store.tasks[c.id + "-t" + ti];
+      c.tasks.forEach(function (t) {
+        var s = store.tasks[t.id];
         if (!s || !s.done) return;
         rows += "<li>" + esc(t.label) +
           (s.date ? ' <span class="rep-date">toteutunut ' + esc(s.date) + "</span>" : "") +
@@ -990,8 +1071,8 @@
           (t.evidence ? "<br/><span class='rep-owner'>Todiste: " + esc(t.evidence) + "</span>" : "") +
           "</li>";
       });
-      var done = c.tasks.filter(function (t, ti) {
-        var s = store.tasks[c.id + "-t" + ti];
+      var done = c.tasks.filter(function (t) {
+        var s = store.tasks[t.id];
         return s && s.done;
       }).length;
       html += "<h3>" + c.num + ". " + esc(c.title) + " (" + done + "/" + c.tasks.length + ")</h3>";
@@ -1020,27 +1101,89 @@
     document.getElementById("report").classList.remove("active");
   });
 
-  /* Allekirjoitukset */
+  /* Allekirjoitukset
+     Julkinen lista luetaan ALLEKIRJOITTANEET.md-tiedostosta (sama lähde kuin repossa).
+     Tällä selaimella lähetetyt ilmoitukset näytetään erikseen käsittelyä odottavina. */
   var sigBody = document.getElementById("sigBody");
+  var pendingEl = document.getElementById("pendingSigs");
 
-  function renderSigs() {
+  function sigMessage(text) {
     sigBody.innerHTML = "";
-    if (!store.sigs.length) {
+    var tr = document.createElement("tr");
+    var td = document.createElement("td");
+    td.colSpan = 5;
+    td.className = "empty-row";
+    td.textContent = text;
+    tr.appendChild(td);
+    sigBody.appendChild(tr);
+  }
+
+  function parseSignatories(md) {
+    var rows = [];
+    var inTable = false;
+    md.split(/\r?\n/).forEach(function (line) {
+      var t = line.trim();
+      if (!t.startsWith("|")) { inTable = false; return; }
+      var cells = t.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+      if (cells[0].toLowerCase() === "logo") { inTable = true; return; }
+      if (!inTable || /^:?-+:?$/.test(cells[0])) return;
+      if (!cells.some(function (c) { return c; })) return;
+      var src = /src="(https:\/\/[^"]+)"/.exec(cells[0] || "");
+      rows.push({ logo: src ? src[1] : "", org: cells[1] || "", person: cells[2] || "", date: cells[3] || "", version: cells[4] || "" });
+    });
+    return rows;
+  }
+
+  function renderPublicSigs(rows) {
+    if (!rows.length) { sigMessage("Ei vielä allekirjoittaneita. Ole ensimmäinen."); return; }
+    sigBody.innerHTML = "";
+    rows.forEach(function (s) {
       var tr = document.createElement("tr");
-      tr.innerHTML = '<td colspan="4" class="empty-row">Ei vielä allekirjoittaneita. Ole ensimmäinen.</td>';
-      sigBody.appendChild(tr);
-      return;
-    }
-    store.sigs.forEach(function (s) {
-      var tr = document.createElement("tr");
-      var logoCell = s.logo
-        ? '<td><img class="sig-logo" src="' + esc(s.logo) + '" alt="' + esc(s.org) + '" onerror="this.remove()"></td>'
-        : "<td>-</td>";
-      tr.innerHTML = logoCell + "<td>" + esc(s.org) + "</td><td>" + esc(s.person || "-") + "</td><td>" + esc(s.date || "-") + "</td>";
+      var logoTd = document.createElement("td");
+      if (s.logo) {
+        var img = document.createElement("img");
+        img.className = "sig-logo";
+        img.src = s.logo;
+        img.alt = s.org;
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", function () { img.remove(); });
+        logoTd.appendChild(img);
+      } else {
+        logoTd.textContent = "-";
+      }
+      tr.appendChild(logoTd);
+      [s.org, s.person || "-", s.date || "-", s.version || "-"].forEach(function (v) {
+        var td = document.createElement("td");
+        td.textContent = v;
+        tr.appendChild(td);
+      });
       sigBody.appendChild(tr);
     });
   }
-  renderSigs();
+
+  function renderPending() {
+    if (!store.sigs.length) { pendingEl.hidden = true; return; }
+    pendingEl.hidden = false;
+    pendingEl.innerHTML = "<b>Tällä selaimella lähetetyt ilmoitukset</b> (näkyvät julkisella listalla, kun ylläpitäjä on käsitellyt ne):<ul>" +
+      store.sigs.map(function (s) {
+        return "<li>" + esc(s.org) + (s.person ? " / " + esc(s.person) : "") + (s.date ? ", " + esc(s.date) : "") + "</li>";
+      }).join("") + "</ul>";
+  }
+
+  sigMessage("Ladataan allekirjoittajia…");
+  renderPending();
+  if (window.fetch && window.location.protocol !== "file:") {
+    fetch("ALLEKIRJOITTANEET.md", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (md) { renderPublicSigs(parseSignatories(md)); })
+      .catch(function () { sigMessage("Allekirjoittajalistaa ei voitu ladata. Katso lista tiedostosta ALLEKIRJOITTANEET.md."); });
+  } else {
+    sigMessage("Allekirjoittajalista näkyy, kun sivu avataan verkko-osoitteesta. Katso lista tiedostosta ALLEKIRJOITTANEET.md.");
+  }
+
+  var versionEl = document.getElementById("manifestVersion");
+  if (versionEl && window.MANIFEST_DATA.manifestVersion) versionEl.textContent = "Versio " + window.MANIFEST_DATA.manifestVersion;
 
   document.getElementById("sigForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -1052,10 +1195,10 @@
     var date = dateEl.value || new Date().toISOString().slice(0, 10);
     store.sigs.push({ org: org, person: person, logo: logo, date: date });
     persist();
-    renderSigs();
+    renderPending();
     this.reset();
     dateEl.value = "";
-    flash("Kiitos sitoumuksesta! Paikallinen tila tallennettu.");
+    flash("Kiitos! Viimeistele ilmoitus avautuvalla GitHub-lomakkeella.");
     var ghUrl = "https://github.com/oskarijarvelin/roudarimanifesti/issues/new?template=liity-allekirjoittajaksi.yml"
       + "&org=" + encodeURIComponent(org)
       + (person ? "&person=" + encodeURIComponent(person) : "")

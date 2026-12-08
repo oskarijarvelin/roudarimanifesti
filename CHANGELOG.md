@@ -1,0 +1,16 @@
+# Muutoshistoria
+
+Manifestin versiot. Allekirjoittaja sitoutuu siihen versioon, joka on merkitty allekirjoittajalistan Versio-sarakkeeseen. Uusi versio ei sido aiempia allekirjoittajia, ennen kuin he vahvistavat sen.
+
+Versiointi: **pääversio** (2.0) muuttaa sitoumusten sisältöä tai perustasoa, **väliversio** (1.1) tarkentaa tai lisää tavoitetason käytäntöjä, ja korjaukset (kirjoitusvirheet, työkalut) eivät muuta versionumeroa.
+
+## 1.0 – 2026-12-08
+
+Ensimmäinen versioitu julkaisu. Ennen versiointia tehdyt tarkennukset:
+
+- **Sitoumus 8 (Vastuu koko ketjusta):** perustaso ja tavoitetaso erotettu. Perustasolla työehtoperiaatteet kerrotaan alihankkijoille ja liitetään uusiin sopimuksiin; tavoitetasolla niiden noudattaminen edellytetään koko alihankintaketjulta.
+- **Palkkakartoitus** on tavoitetason tehtävä, kuten manifestin tekstissä (aiemmin tehtävälistassa perustasoa).
+- **Palautekanava:** mittari vaatii nimettömän käyttömahdollisuuden; pienissä organisaatioissa palaute ohjataan ulkopuoliselle vastaanottajalle.
+- **Vuorolistat kaksi viikkoa etukäteen** merkitty käsikirjassa tavoitetasoksi.
+- Vuosiraportointi viittaa kohtaan "Liittyminen ja seuranta, kohta 3" (aiemmin virheellisesti sitoumukseen 9).
+- Kirjoitusvirheet ja keikkasopimusmallin lakiviittaus (työsopimuslaki 1:3) korjattu.

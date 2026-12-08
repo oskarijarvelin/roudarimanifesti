@@ -8,19 +8,19 @@
 |---|---|---|
 | Lämpötila (varjo) | +25 °C | Muistutus veden juomisesta, lisätauot varjoissa |
 | Lämpötila | +28 °C | Pakotetut tauot vähintään 15 min / 2 työtuntia, työkierron lyhentäminen |
-| Lämpötila | +30 °C tai pakkanen alle −15 °C (tuulivilta huomioiden) | Raskaan työn ajoitus aamu/ilta-ajalle; sisä- tai varjotyökierto |
-| Ukkosen lähellä (< 15 s salaman ja ukkonen välissä) | — | Korkean työn ja avoimen kentän työ keskeytetään; pakenemisohje |
+| Lämpötila | +30 °C tai pakkanen alle −15 °C (tuulen jäähdyttävä vaikutus huomioiden) | Raskaan työn ajoitus aamu/ilta-ajalle; sisä- tai varjotyökierto |
+| Ukkonen lähellä (< 15 s salaman ja jyrinän välillä) | — | Korkean työn ja avoimen kentän työ keskeytetään; pakenemisohje |
 | Sade / kylmä / märkä | — | Kuivatumis- ja lämpenemispaikka + vaihtovaatteiden mahdollisuus |
 
 ## Jokaisesta tapahtumasta huolehditaan
 
 - **Vesi:** juomavesipisteiden sijainti ja tarkistusväli kirjattu tuotantosuunnitelmaan (työntekijöille ilmainen, kaikilla työpisteillä < 100 m).
 - **Tauko- ja varjopaikat:** varjoisa taukoalue, johon mahtuu koko tekijämäärä.
-- **Lämpö:** talvella lämpimä taukotila, käsineet ja kuivatakkeja; kesällä viilentämismahdollisuus.
+- **Lämpö:** talvella lämpimä taukotila, käsineet ja kuivia takkeja; kesällä viilentämismahdollisuus.
 - **Suojavarusteet:** aurinko, kuulo, hanskat, kenkä — tehtävittäin määriteltynä.
-- **Viestintä:** olosuhde tiedote työvuoron alussa ("tänään helte, tauot joka tunti").
+- **Viestintä:** olosuhdetiedote työvuoron alussa ("tänään helle, tauot joka tunti").
 
-## Ensimmäisen helle-/kylmäkipailan toiminta
+## Ensiapu helle- tai kylmäoireisiin
 
 1. Siirrä henkilö viileään/lämpimään ja anna lepo.
 2. Anna vettä (kylmälle: lämmintä makeaa).

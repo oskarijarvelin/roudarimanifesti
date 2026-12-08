@@ -1,12 +1,12 @@
 # Keikkasopimusmalli (määräaikainen / keikkatyö)
 
-> **Huom:** Pohja, ei oikeudellinen neuvonta. Keikkakin on työsuhte, johon tarvitaan perustelu määräaikaisuudelle (työn laatu tai syy kirjattava, työsopimuslaki 1 luvun 1 §:n mukaisesti). Tarkista sovellettava TES.
+> **Huom:** Pohja, ei oikeudellinen neuvonta. Keikkakin on työsuhde, jonka määräaikaisuudelle tarvitaan perusteltu syy (esim. työn laatu; työsopimuslaki 1 luvun 3 §). Peruste kirjataan sopimukseen. Tarkista sovellettava TES.
 
 ## Osapuolet
 
 | | |
 |---|---|
-| Tilanne osapuoli (työnantaja) | [toimija, Y-tunnus] |
+| Tilaava osapuoli (työnantaja) | [toimija, Y-tunnus] |
 | Tekijä | [nimi, yhteystiedot] |
 
 ## Keikka ⚠️
@@ -37,7 +37,7 @@ Todelliset työajat kirjataan työaikakirjanpitoon (ks. `templates/tyoaikakirjan
 - Peruutusehdot: [molempien osapuolten]
 - Matkat, majoitus, per diem: [korvataanko, miten]
 - Vakuutus: [työtapaturmavakuutus voimassa keikan ajan]
-- Työturvallisuus: [osapuolille toimitettava turvallisuusohje / riskiarvio osoite]
+- Työturvallisuus: [tekijälle toimitettava turvallisuusohje ja riskienarvio tai linkki niihin]
 
 ## Allekirjoitukset ⚠️
 

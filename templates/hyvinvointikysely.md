@@ -6,32 +6,32 @@
 
 1 = täysin eri mieltä … 5 = täysin samaa mieltä
 
-## Osio A – Kuormitus ja lepo (situsointi 3)
+## Osio A – Kuormitus ja lepo (sitoumus 3)
 
 1. Työmäärä on pysynyt sellaisena, että jaksan palautua vapaa-ajallani.
-2. Minulta ei odoteta työtä lepoajojen (11 h/vrk, 35 h/vko) aikana.
+2. Minulta ei odoteta työtä lepoaikojen (11 h/vrk, 35 h/vko) aikana.
 3. Ylityöt on tehty vain minun suostumuksellani ja ne on maksettu.
 4. Ruuhkasesonkit on suunniteltu etukäteen, ei sovittu vasta paikan päällä.
 
-## Osio B – Sopimukset ja palkka (situsoinnit 1–2)
+## Osio B – Sopimukset ja palkka (sitoumukset 1–2)
 
 5. Työsuhteeni ehdot on sovittu kirjallisesti ennen työn aloittamista.
 6. Palkka vastaa työn määrää, vaativuutta ja vastuuta.
-7. Lisävastuu (tiimiveto, budjetti, esihenkilötyö) on huomioitu palkassani.
+7. Lisävastuu (tiiminveto, budjetti, esihenkilötyö) on huomioitu palkassani.
 8. Saan palkkani aina sovitusti ja lisät lasketaan oikein.
 
-## Osio C – Turvallisuus ja olosuhteet (situsointi 7)
+## Osio C – Turvallisuus ja olosuhteet (sitoumus 7)
 
-9. Tauot, vesi ja lämpö- tai sääsuojat ovat riittävästi järjestetty tuotannoissa.
+9. Tauot, vesi ja lämpö- tai sääsuojat on järjestetty tuotannoissa riittävästi.
 10. Voin tuoda turvallisuusongelman esiin ilman, että pelkään seurauksia.
 11. Olen saanut riittävän perehdytyksen tehtäviini.
 
-## Osio D – Yhteisö ja palaute (situsoinnit 5–6)
+## Osio D – Yhteisö ja palaute (sitoumukset 5–6)
 
 12. Voin tuoda epäkohdat esiin ilman pelkoa keikkaselvityksille tai työtarjousten loppumiselle.
-13. Palautteeseeni on vastattu ja jostain on korjattu.
+13. Palautteeseeni on vastattu ja epäkohtia on korjattu.
 14. Olen saanut riittävästi tukea esihenkilöltäni tai tuotantotiimiltäni.
-15. Tunnen, että tekemiseni arvostetaan organisaatiossa.
+15. Tunnen, että työtäni arvostetaan organisaatiossa.
 
 ## Avokysymykset
 

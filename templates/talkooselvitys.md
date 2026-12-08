@@ -7,7 +7,7 @@
 - Talkootehtävät ja niiden laajuus (tunnit/arvio): ___
 - Onko tehtävä ydinrooli (näyttämö, turvallisuus, tuotanto)? **Jos kyllä → ei talkoiksi**, järjestetään palkallisena.
 - Onko toiminta kannattavaa tai liiketoimintaluonteista? **Jos kyllä → palkallista työtä, ei talkoita.**
-- Mukana alaikäisiä? Jos kyllä: huoltajan suostumus + erityissovinnukset kirjattu.
+- Mukana alaikäisiä? Jos kyllä: huoltajan suostumus + erityisjärjestelyt kirjattu.
 
 ## 2. Vakuutus
 
@@ -28,11 +28,11 @@
 - Jokaisella talkoolaisella nimetty esihenkilö / kontakti: ☐
 - Ohje (tehtävät, tauot, vesi, wc, turvallisuus) jaettu **ennen talkoita**: ☐
 - Tauotus ja vesi/ruoka huolehdittu kuin palkallisilla: ☐
-- Palautetapa talkokokemuksista: ☐ (esim. sama kysely kuin `templates/hyvinvointikysely.pdf`)
+- Palautetapa talkookokemuksista: ☐ (esim. sama kysely kuin `templates/hyvinvointikysely.pdf`)
 
 ## 5. Päätökset ja seuranta
 
-- Talkoisten määrä, tunnit ja kokemus kauden päätteeksi: ___
+- Talkoiden määrä, tunnit ja kokemus kauden päätteeksi: ___
 - Mitkä talkoitehtävät pitäisi muuttaa palkallisiksi ensi kaudella: ___
 - Selvityksen tarkistuspäivä (vuosittain): ___
 

@@ -1,4 +1,4 @@
-# Tekijän oikeusheet — mitä sinulla on oikeus olla
+# Tekijän oikeusheet — mihin sinulla on oikeus
 
 > Yksi sivu, joka jaetaan jokaiselle tekijälle perehdytyksessä ja löytyy helposti. Tulosta näkyville tai liitä perehdytyspakettiin.
 
@@ -10,7 +10,7 @@
 
 3. **...lepoon.** Vähintään 11 tunnin vuorokausilepo ja 35 tunnin viikkolepo — myös festivaalipaineissa. Ylityötä tehdään vain suostumuksellasi ja se maksetaan.
 
-4. **...siihen, että työsi on palkallista.** Ydintehtävät (esim. näyttämö, tuotanto, turvallisuus) eivät ole talkootalkoita kannattavassa toiminnassa.
+4. **...siihen, että työsi on palkallista.** Ydintehtävät (esim. näyttämö, tuotanto, turvallisuus) eivät ole talkoita kannattavassa toiminnassa.
 
 5. **...turvalliseen työhön.** Tauot, vesi, lämpö- ja sääsuojat on järjestetty, ja jokaisessa tapahtumassa on nimetty turvallisuusvastuuhenkilö.
 

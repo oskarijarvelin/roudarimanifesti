@@ -2,6 +2,8 @@
 
 *Sitoumus tapahtuma-alan reilummista työtavoista*
 
+*Versio 1.0 · 2026-12-08 · [Muutoshistoria](CHANGELOG.md)*
+
 **Roudari** tarkoittaa tässä manifestissa kaikkia tapahtumien parissa työskenteleviä: teknikoita, valaisijoita, äänittäjiä, tuottajia, freelancereita ja muita tapahtumien tekijöitä.
 
 ## Miksi tämä manifesti on olemassa
@@ -18,7 +20,7 @@ Allekirjoittava toimija sitoutuu seuraaviin periaatteisiin ja käytäntöihin:
 
 Työsuhteen ehdot sovitaan kirjallisesti ennen ensimmäistäkään työvuoroa. Sopimuksesta ilmenee vähintään työn sisältö, palkka, työaika ja osapuolet. Suullista sovintoa ei käytetä työsuhteen perustana.
 
-Työn aloittamista edeltää lisäksi perehdytys, jossa tekijälle käydään läpi tehtävät, palkka ja työaika, leposäännöt, turvallisuusohjeet sekä palautekanavat. Jokainen uusi tekijä saa kirjallisen yhteenvedon oikeuksistaan ja ehoistaan.
+Työn aloittamista edeltää lisäksi perehdytys, jossa tekijälle käydään läpi tehtävät, palkka ja työaika, leposäännöt, turvallisuusohjeet sekä palautekanavat. Jokainen uusi tekijä saa kirjallisen yhteenvedon oikeuksistaan ja ehdoistaan.
 
 ### 2. Reilu palkka todelliseen työhön perustuen
 
@@ -32,7 +34,7 @@ Vähintään 11 tunnin vuorokausilepo ja 35 tunnin viikkolepo toteutuvat myös t
 
 Kannattavassa toiminnassa ydinhenkilöstöä ei korvata palkattomalla talkootyöllä. Talkootyötä käytettäessä sen ehdot, vakuutukset ja verokohtelu hoidetaan lain vaatimalla tavalla ja talkoolaisia kohdellaan työntekijöinä, ei täytteenä.
 
-### 5. Työhyvinvointia seurataan ja sen näkyy teoissa
+### 5. Työhyvinvointia seurataan ja se näkyy teoissa
 
 Allekirjoittava toimija seuraa henkilöstönsä ja keskeisten freelancer-kumppaniensa työhyvinvointia vähintään vuosittain, esimerkiksi kyselyllä tai palautteen keruulla. Tulosten perusteella sovitaan konkreettisista parannuksista, ja edellisen kauden toimien toteutumista tarkastellaan avoimesti. Pelkkä mittaaminen ei ole tavoite, vaan minimisitoumus.
 
@@ -46,7 +48,7 @@ Työturvallisuus, lämpö- ja sääolosuhteiden hallinta, vesipisteet, tauotus j
 
 ### 8. Vastuu koko ketjusta
 
-Sitoumus koskee myös alihankkijoita. Kun alalle tilataan palveluja, allekirjoittava toimija suosii kumppaneita, jotka noudattavat samoja työehtoperiaatteita, eikä hintakilpailua ajeta työntekijöiden ehdoilla.
+Sitoumus koskee myös alihankkijoita. Allekirjoittava toimija kertoo työehtoperiaatteensa alihankkijoilleen ja liittää ne uusiin alihankinta- ja palvelusopimuksiin, eikä hintakilpailua ajeta työntekijöiden ehdoilla. Tavoitetasolla periaatteiden noudattaminen edellytetään koko alihankintaketjulta, ja hankinnoissa suositaan kumppaneita, jotka noudattavat samoja työehtoperiaatteita.
 
 ### 9. Pelisäännöt julki
 
@@ -57,7 +59,7 @@ Allekirjoittava toimija kertoo avoimesti, minkä työsopimusten tai työehtokäy
 Tämä manifesti tunnistaa, että toimijat lähtevät eri tilanteista:
 
 - **Perustaso (kaikille allekirjoittajille):** kirjalliset työsopimukset, lainmukaiset korvaukset ja lisät, lepoajat sekä työhyvinvoinnin vuosittainen seuranta.
-- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, koulutukset ja sitoumusten ulottaminen koko alihankintaketjuun.
+- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, koulutukset ja sitoumusten edellyttäminen koko alihankintaketjulta.
 
 Toimija voi liittyä mukaan perustasolla ja kehittyä kohti tavoitetasoa sovitussa tahdissa. Tärkeintä on, ettei kukaan jää ulkopuolelle siksi, että lähtötaso on työläs.
 

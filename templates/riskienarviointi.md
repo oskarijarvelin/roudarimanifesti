@@ -21,10 +21,10 @@
 
 **Tarkistuslistat (ruksaa huomioidut):**
 
-- ☐ Raskaiden nosta-/roudaus-työt: apuvälineet tai nostoapu, nostokoulutus
-- ☐ Korkealta työ: turvavaljaat, tukevat telineet
+- ☐ Raskaat nostot ja roudaus: apuvälineet tai nostoapu, nostokoulutus
+- ☐ Työ korkealla: turvavaljaat, tukevat telineet
 - ☐ Sähkö- ja aggregaattityöt: pätevät tekijät, RCD-suojaus
-- ☐ Liikenne ja kuormaus: erotettu jalankulkuväylät, heijastimet, yöaikaan valot
+- ☐ Liikenne ja kuormaus: erotetut jalankulkuväylät, heijastimet, yöaikaan valot
 - ☐ Väentungos ja sekajoukko: tekijöiden erottava tunniste (liivi/ranneke)
 - ☐ Sää- ja lämpöolosuhteet: ks. `templates/helleohje.pdf`
 - ☐ Vesi, wc, taukotila, ensiapupiste: sijainnit merkitty ja viestitty
@@ -32,8 +32,8 @@
 
 ## Psykososiaaliset riskit
 
-- ☐ Yksintyöskentely (myöhäiset pikkunäytökset, isol purku): parivuorot tai turvayhteys puhelimella
-- ☐ Ahat tilanteet (asiakkaat/yleisö): häirintätilanteiden toimintaohje ja osoitettu tukihenkilö
+- ☐ Yksintyöskentely (myöhäiset pikkunäytökset, iso purku): parivuorot tai turvayhteys puhelimella
+- ☐ Kuormittavat asiakas- ja yleisötilanteet: häirintätilanteiden toimintaohje ja osoitettu tukihenkilö
 - ☐ Ajoittainen eristäminen ja unirytmin rikkoutuminen: vuorolistojen inhimillisyys
 - ☐ Väkivalta- tai uhkailuriskit: turvajärjestelyt ja selustan tuki
 - ☐ Kuormittava sisältö tai traumaattiset tilanteet (esim. hätätilanteet): jälkipuintimahdollisuus
@@ -42,6 +42,6 @@
 
 - Turvallisuushavainto- ja läheltä piti -loki tapahtuman ajan: ___
 - Jokaisesta tapaturmasta ja läheltä piti -tilanteesta lyhyt selvitys (mitä, miksi, korjaus): ___
-- Narviointi seuraavaan tuotantoon: ___
+- Arviointi seuraavaa tuotantoa varten: ___
 
 Vastuuhenkilön nimi ja pvm: ___

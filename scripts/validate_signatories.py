@@ -3,10 +3,11 @@
 
 Tarkistaa:
   - taulukon otsikko ja erotinrivi ovat oikein
-  - rivillä on tasan neljä saraketta (logo | toimija | vastuuhenkilö | päivä)
-  - logo on vapaaehtoinen
+  - rivillä on tasan viisi saraketta (logo | toimija | vastuuhenkilö | päivä | versio)
+  - logo on vapaaehtoinen; jos annettu, se on <img src="https://...">
   - toimija ja vastuuhenkilö eivät ole tyhjiä
-  - päivämäärä on muodossa VVVV-KK-PP
+  - päivämäärä on todellinen päivä muodossa VVVV-KK-PP eikä tulevaisuudessa
+  - versio on julkaistu manifestin versio (CHANGELOG.md)
   - toimijan nimi ei esiinny kahta kertaa
   - tyhjät paikkamerkkirivit ohitetaan huomautuksella
 
@@ -16,10 +17,19 @@ Poistuukoodi 0 = ok, 1 = virhe.
 
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-HEADER = ["logo", "toimija", "vastuuhenkilö", "liittymispäivä"]
+LOGO_RE = re.compile(r'^<img src="https://[^"\s]+"[^<>]*>$')
+HEADER = ["logo", "toimija", "vastuuhenkilö", "liittymispäivä", "versio"]
+NCOLS = len(HEADER)
+
+
+def published_versions(changelog: Path) -> set[str]:
+    if not changelog.exists():
+        return set()
+    return set(re.findall(r"^## (\d+\.\d+)\b", changelog.read_text(encoding="utf-8"), re.M))
 
 
 def parse_row(line: str) -> list[str]:
@@ -47,9 +57,13 @@ def main() -> int:
 
     # Erotinrivi heti otsikon jälkeen
     sep = lines[header_idx + 1] if header_idx + 1 < len(lines) else ""
-    if not re.match(r"^\|(\s*:?-+:?\s*\|){4}$", sep.strip()):
-        print("VIRHE: taulukolta puuttuu erotinrivi (| --- | --- | --- | --- |) otsikon alta")
+    if not re.match(r"^\|(\s*:?-+:?\s*\|){%d}$" % NCOLS, sep.strip()):
+        print("VIRHE: taulukolta puuttuu erotinrivi (| --- | --- | --- | --- | --- |) otsikon alta")
         return 1
+
+    versions = published_versions(path.parent / "CHANGELOG.md")
+    # Päivämäärä saa olla enintään vuorokauden edellä (aikavyöhykkeet).
+    latest_allowed = date.today() + timedelta(days=1)
 
     seen: dict[str, int] = {}
     errors: list[str] = []
@@ -60,21 +74,35 @@ def main() -> int:
         if not line.strip().startswith("|"):
             continue
         cells = parse_row(line)
-        if len(cells) != 4:
-            errors.append(f"rivi {n}: odotettiin 4 saraketta, löytyi {len(cells)}: {line.strip()}")
+        if len(cells) != NCOLS:
+            errors.append(f"rivi {n}: odotettiin {NCOLS} saraketta, löytyi {len(cells)}: {line.strip()}")
             continue
-        _logo, org, person, date = cells
-        if not org and not person and not date and not _logo:
+        logo, org, person, joined, version = cells
+        if not any(cells):
             notes.append(f"rivi {n}: tyhjä paikkamerkkirivi ohitettu")
             continue
         if not org:
             errors.append(f"rivi {n}: toimija puuttuu")
         if not person:
             errors.append(f"rivi {n}: vastuuhenkilö puuttuu ({org or '?'})")
-        if not date:
+        if logo and not LOGO_RE.match(logo):
+            errors.append(f'rivi {n}: logon pitää olla muotoa <img src="https://..." height="28" alt="Nimi"> ({org or "?"})')
+        if not joined:
             errors.append(f"rivi {n}: liittymispäivä puuttuu ({org or '?'})")
-        elif not DATE_RE.match(date):
-            errors.append(f"rivi {n}: päivämäärän pitää olla muodossa VVVV-KK-PP, oli '{date}'")
+        elif not DATE_RE.match(joined):
+            errors.append(f"rivi {n}: päivämäärän pitää olla muodossa VVVV-KK-PP, oli '{joined}'")
+        else:
+            try:
+                d = date.fromisoformat(joined)
+            except ValueError:
+                errors.append(f"rivi {n}: päivämäärää '{joined}' ei ole olemassa")
+            else:
+                if d > latest_allowed:
+                    errors.append(f"rivi {n}: liittymispäivä '{joined}' on tulevaisuudessa")
+        if not version:
+            errors.append(f"rivi {n}: manifestin versio puuttuu ({org or '?'})")
+        elif versions and version not in versions:
+            errors.append(f"rivi {n}: versiota '{version}' ei löydy CHANGELOG.md:stä (julkaistut: {', '.join(sorted(versions))})")
         if org:
             key = org.lower()
             if key in seen:

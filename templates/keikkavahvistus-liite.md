@@ -20,7 +20,7 @@
 
 - Työaikasi kirjataan — tarkista merkinnät ja ilmoita puutteista heti.
 - Jos lepoaikaan (11 h) ei ole mahdollisuutta ennen seuraavaa vuoroa, ota yhteyttä **ennen** kuin hyväksyt vuoron.
-- Turvallisuusasia tai huoli? Sano se kuka tahansa tiimistä tai anonyymisti: [palautekanavan linkki].
+- Turvallisuusasia tai huoli? Kerro siitä kenelle tahansa tiimistä tai nimettömästi: [palautekanavan linkki].
 - Peruutusehdot sopimuksen mukaisesti: [lyhyt yhteenveto].
 
 Tervetuloa — ilman sinua tapahtumaa ei ole!

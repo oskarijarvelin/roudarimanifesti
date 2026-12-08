@@ -4,15 +4,17 @@
 
 Sitoumusdokumentti, johon tapahtuma-alan toimijat, festivaalit, tuotannot ja agentuurit voivat sitoutua osoittaakseen parantavansa alan työoloja ja seuraavansa vähintään työhyvinvointiin liittyviä asioita.
 
-Manifesti tunnistaa kaksi tasoa:
+Nykyinen versio on **1.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnistaa kaksi tasoa:
 
 - **Perustaso (kaikille allekirjoittajille):** kirjalliset työsopimukset, lainmukaiset korvaukset ja lisät, lepoajat sekä työhyvinvoinnin vuosittainen seuranta.
-- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset ja sitoumusten ulottaminen koko alihankintaketjuun.
+- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset ja sitoumusten edellyttäminen koko alihankintaketjulta.
 
 ## Sisältö
 
 - `roudarimanifesti.md` – manifestin teksti: yhdeksän sitoumusta, perustaso ja tavoitetaso, liittymismalli
-- `manifest-data.js` – sitoumusten, mittarien ja tarkennettujen tehtävien data: jokaisella tehtävällä on tulos, todiste, vastuurooli ja aikataulu
+- `CHANGELOG.md` – manifestin versiot ja muutokset
+- `KEHITYSSUUNNITELMA.md` – kriittinen arvio ja vaiheistettu kehityssuunnitelma
+- `manifest-data.js` – sitoumusten, mittarien ja tarkennettujen tehtävien data: jokaisella tehtävällä on pysyvä tunniste, tulos, todiste, vastuurooli ja aikataulu
 - `index.html` – interaktiivinen versio: mittarit, tehtävälistat ja edistymisen seuranta
 - `templates/` – valmiit työkalut yrityksille PDF-muodossa (ensisijainen jaettava versio) ja markdownina (lähde):
   - `toimijan-kasikirja` – käyttöönotto 90 päivässä, vuosikello ja roolikohtaiset vastuut
@@ -25,7 +27,7 @@ Manifesti tunnistaa kaksi tasoa:
 
 ## Interaktiivisen version käyttö
 
-Avaa `index.html` suoraan selaimessa. Sivu on täysin itsenäinen: ei ulkoisia kirjastoja eikä verkkoyhteyksiä (`manifest-data.js` ladataan samasta kansiosta).
+Avaa `index.html` suoraan selaimessa. Sivu on täysin itsenäinen: ei ulkoisia kirjastoja eikä verkkoyhteyksiä (`manifest-data.js` ladataan samasta kansiosta). Julkinen allekirjoittajalista luetaan `ALLEKIRJOITTANEET.md`-tiedostosta, joten se näkyy vain, kun sivu avataan verkko-osoitteesta (GitHub Pages tai paikallisesti esim. `python3 -m http.server`).
 
 Sivun **"Aloita tästä"**-osio vie työnantajan neljän askeleen polkuun: 1) toimijan käsikirja, 2) työkalupakki-PDF, 3) itsearviointi sitoumusten kautta, 4) allekirjoittaminen.
 
@@ -37,7 +39,7 @@ Seurantaominaisuudet:
 - **Työaikalaskuri** (omalla sivullaan `tyoaikalaskuri.html`): yhden tekijän kuukausikirjanpito — laskuri laskee päivä-, viikko- ja kuukausitunnit sekä lepoajat automaattisesti ja varoittaa, kun vuorokausilepo (11 h), viikkolepo (35 h) tai sovittu työaika (h/vko tai h/kk) ylittyy. Kenttien välillä siirrytään Enterillä ja nuolilla.
 - **Vie tila tiedostoon / tuo tila tiedostosta:** edistymisen varmuuskopio ja siirto koneelta toiselle (sisältää työaikalaskurin).
 - **Kopioi jakolinkki:** tila voidaan jakaa sisäisesti linkkinä.
-- **Koosta vuosiraportti:** tulostettava kooste toteutuneista tehtävistä ja mittareista (situsointi 9:n vuosiselvitys).
+- **Koosta vuosiraportti:** tulostettava kooste toteutuneista tehtävistä ja mittareista (liittymisen ja seurannan kohta 3: vuosittainen raportointi).
 
 Ruksitut tehtävät, päivämäärät ja allekirjoitukset tallentuvat selaimeen. Nollaa valinnat "Nollaa valinnat" -painikkeella.
 
@@ -46,9 +48,9 @@ Sivun voi julkaista GitHub Pagesin kautta: Repositorio -> Settings -> Pages -> D
 ## Allekirjoittaminen
 
 1. Avaa issue lomakkeella **"Liity allekirjoittajaksi"** (Issues -> New issue), niin ylläpitäjä lisää rivin puolestasi.
-2. Tai forkkaa repositorio, lisää rivi `ALLEKIRJOITTANEET.md`-tiedostoon (toimija | vastuuhenkilö | liittymispäivä muodossa VVVV-KK-PP) ja avaa pull request.
+2. Tai forkkaa repositorio, lisää rivi `ALLEKIRJOITTANEET.md`-tiedostoon (logo | toimija | vastuuhenkilö | liittymispäivä muodossa VVVV-KK-PP | manifestin versio, esim. 1.0) ja avaa pull request.
 
-Pull requestit tarkistetaan automaattisesti: rivimuoto, päivämäärät ja duplikaatit validoidaan `scripts/validate_signatories.py`-skriptillä.
+Pull requestit tarkistetaan automaattisesti: rivimuoto, päivämäärät (todellinen päivä, ei tulevaisuudessa), manifestin versio ja duplikaatit validoidaan `scripts/validate_signatories.py`-skriptillä.
 
 ## Kehittäminen ja keskustelu
 

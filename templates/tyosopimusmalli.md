@@ -17,7 +17,7 @@ Työn keskeiset tehtävät: [kuvaus konkreettisesti]
 
 Työpaikka: [tapahtuma / katuosoite / etätyö-osuus]
 
-## Työn alkamis- ja kesto ⚠️
+## Työn alkaminen ja kesto ⚠️
 
 | | |
 |---|---|
@@ -52,4 +52,4 @@ Sopimus on luettu ja hyväksytty. Yksi allekirjoitettu kappale kummallekin osapu
 
 | Työnantaja | Työntekijä |
 |---|---|
-| Päikka, pvm, allekirjoitus | Paikka, pvm, allekirjoitus |
+| Paikka, pvm, allekirjoitus | Paikka, pvm, allekirjoitus |

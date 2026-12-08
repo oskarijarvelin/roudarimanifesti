@@ -1,6 +1,6 @@
 # Vuosiraportit
 
-Organisaatioiden Roudarimanifestin toteutumista koskevat vuosiraportit (sitoumus 9: edistymisestä raportoidaan vuosittain, vähintään sisäisesti ja mielellään julkisesti).
+Organisaatioiden Roudarimanifestin toteutumista koskevat vuosiraportit (Liittyminen ja seuranta, kohta 3: edistymisestä raportoidaan vuosittain, vähintään sisäisesti ja mielellään julkisesti).
 
 | Toimija | Vuosi | Linkki raporttiin | Keskeiset havainnot |
 | --- | --- | --- | --- |

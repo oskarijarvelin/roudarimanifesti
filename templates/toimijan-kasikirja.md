@@ -1,6 +1,6 @@
 # Toimijan käsikirja
 
-> Tämä käsikirja vie yrityksen manifestin käyttöön 90 päivässä ja pitää sen käynnissä vuosirytmissä. Työkalut löytyvät tämän paketin pohjaosasta; käsikirja kertoo, mitä, milloin ja kenen toimesta.
+> Tämä käsikirja vie yrityksen manifestin käyttöön 90 päivässä ja pitää sen käynnissä vuosirytmissä. Manifesti edellyttää ensimmäisen nykytilan kartoituksen kuuden kuukauden kuluessa liittymisestä; 90 päivän polku on suositeltu tahti, ei vaatimus. Tavoitetason tehtävät on merkitty erikseen. Työkalut löytyvät tämän paketin pohjaosasta; käsikirja kertoo, mitä, milloin ja kenen toimesta.
 
 ## Ensimmäiset 30 päivää — perusta
 
@@ -16,7 +16,7 @@
 2. **Talkooselvitys ajantasalle** (`talkooselvitys`): rajaa ydinroolit pois talkoista, varmista vakuutukset ja verokohtelu.
 3. **Alihankintaliite uusiin sopimuksiin** (`alihankintaliite`): liitä työehtoperiaatteet jokaiseen uuteen alihankinta- ja palvelusopimukseen.
 4. **Turvallisuus tuotantosuunnitelmaan** (`riskienarviointi`, `helleohje`): nimetty turvallisuusvastuu jokaiseen tapahtumaan, olosuhteet suunniteltu etukäteen.
-5. **Vuorolistat vähintään kaksi viikkoa etukäteen**, sesonkiresursointi suunniteltu ennen kauden ensimmäistä tuotantoa.
+5. **Sesonkiresursointi** suunniteltu ennen kauden ensimmäistä tuotantoa. *Tavoitetaso:* vuorolistat julkaistaan vähintään kaksi viikkoa etukäteen.
 
 ## Päivät 61–90 — seuranta päälle
 
@@ -33,7 +33,7 @@
 | Maaliskuu–toukokuu | Sesonkivalmistelu: resursointisuunnitelma, turvallisuus, helle- ja sääohjeet | `riskienarviointi`, `helleohje`, `tyoaikakirjanpito` |
 | Kesä–elokuu | Kauden aikana: työaikakirjanpito, lepoaikaseuranta, havaintolokit | `tyoaikakirjanpito`, `riskienarviointi` |
 | Syyskuu | Työhyvinvointikysely koko henkilöstölle ja keskeisille freelancereille | `hyvinvointikysely` |
-| Lokakuu | Tulosten käsittely ja toimenpiteet (14 pv sisällä), palkkakartoitus joka toinen vuosi | `hyvinvointikysely`, palkkaperiaate |
+| Lokakuu | Tulosten käsittely ja toimenpiteet (14 pv sisällä); tavoitetasolla palkkakartoitus joka toinen vuosi | `hyvinvointikysely`, palkkaperiaate |
 | Marraskuu | Kumppanikeskustelut: manifesti läpi keskeisten alihankkijoiden kanssa | `alihankintaliite`, `kumppanikirje` |
 | Joulukuu | Vuosiraportti manifestin toteutumisesta (vähintään sisäinen), seuraavan vuoden tavoitteet | Sivun vuosiraportti-työkalu |
 

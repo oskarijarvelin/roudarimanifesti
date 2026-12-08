@@ -6,7 +6,7 @@
 
 Hei [yhteyshenkilö, yritys],
 
-Arvostamme yhteistyötänne [tapahtuma / tuotanto] -projektissa. Haluamme kertoa avoimesti, millä periaatteilla me toimimme ja mitä odotamme koko työnketjultamme — samat ehdot koskevat meitä ja kumppaneitamme.
+Arvostamme yhteistyötänne [tapahtuma / tuotanto] -projektissa. Haluamme kertoa avoimesti, millä periaatteilla me toimimme ja mitä odotamme koko alihankintaketjulta — samat ehdot koskevat meitä ja kumppaneitamme.
 
 Liitteenä on **työehtoliite**, joka liitetään sopimukseemme. Lyhyesti se tarkoittaa:
 

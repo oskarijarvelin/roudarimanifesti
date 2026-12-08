@@ -24,7 +24,7 @@ Tilaaja ja toimittaja todentavat, että toimittajan tuottamassa työssä noudate
 
 - Tilaaja kertoo tapahtumakohtaiset turvallisuusohjeet ja olosuhteet (vesi, taukotila, lämpö) toimittajalle **ennen työn alkua**.
 - Tilaaja ei painosta aikatauluilla, jotka vaativat lepoaikarikkeitä tai maksamatonta työtä.
-- Tarjouskilpailuissa hintaa ei ole ainoa arvointikriteeri: työehtojen noudattaminen on vähintään yhtä painava valintaperuste.
+- Tarjouskilpailuissa hinta ei ole ainoa arviointikriteeri: työehtojen noudattaminen on vähintään yhtä painava valintaperuste.
 
 ## Poikkeamat
 

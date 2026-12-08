@@ -1,5 +1,5 @@
 name: Jaa vuosiraportti
-description: Ilmoita organisaatiosi Roudarimanifestin vuosiraportti (sitoumus 9).
+description: Ilmoita organisaatiosi Roudarimanifestin vuosiraportti (Liittyminen ja seuranta, kohta 3).
 title: "Vuosiraportti: [toimija] [vuosi]"
 labels: ["vuosiraportti"]
 body:
@@ -10,14 +10,12 @@ body:
       description: Nimi samassa muodossa kuin allekirjoittajalistassa.
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: year
     attributes:
       label: Raportointivuosi
-      options:
-        - "2026"
-        - "2025"
-        - "2024"
+      description: Vuosi, jota raportti koskee, muodossa VVVV.
+      placeholder: "2026"
     validations:
       required: true
   - type: input

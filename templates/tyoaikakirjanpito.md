@@ -1,6 +1,6 @@
 # Työaikakirjanpitopohja ja lepoaikaseuranta
 
-> Manifestin sitoumus 3: lepoaikarikkeiden (11 h/vrk, 35 h/vko) tavoite on 0. Yksi sivu = yksi tekijä = yksi kuukausi. Web-versiossa (index.html, Työaikalaskuri) tunnit ja lepoajat lasketaan automaattisesti.
+> Manifestin sitoumus 3: lepoaikarikkeiden (11 h/vrk, 35 h/vko) tavoite on 0. Yksi sivu = yksi tekijä = yksi kuukausi. Verkkoversiossa (tyoaikalaskuri.html) tunnit ja lepoajat lasketaan automaattisesti.
 
 ## Kuukausikirjanpito
 
@@ -47,7 +47,7 @@ Sovittu työaika: __________ h/vko  tai  __________ h/kk
 ## Säännöt, jotka pohja valvoo
 
 1. **Vuorokausilepo:** viimeisen työvuoron päättymisestä seuraavan alkamiseen vähintään **11 tuntia**. Jos lepo < 11 h, merkitse rike ja sovita lisälepo.
-2. **Viikkolepo:** jokaiselle 7 päivän jaksoon vähintään **35 tunnin yhtäjaksoinen lepo**.
+2. **Viikkolepo:** jokaisella viikolla vähintään **35 tunnin yhtäjaksoinen lepo**.
 3. **Ylityö:** vain kirjallisella suostumuksella, joka on annettu ennen työn tekemistä; korvaukset TES:n mukaan.
 4. **Keikkalaiset:** myös kertakeikat kirjataan — sama pohja riittää.
 

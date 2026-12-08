@@ -26,15 +26,19 @@ jobs:
               process.exit(1);
             }
             let tasks = 0;
+            const ids = new Set();
             for (const c of d.commitments) {
               if (!c.id || !c.title || !Array.isArray(c.metrics) || !Array.isArray(c.tasks) || c.tasks.length === 0) {
                 console.error('manifest-data.js: sitoumukselta puuttuu kenttiä: ' + (c.title || c.id));
                 process.exit(1);
               }
               for (const t of c.tasks) {
-                for (const k of ['label', 'level', 'outcome', 'evidence', 'owner', 'cadence']) {
+                for (const k of ['id', 'label', 'level', 'outcome', 'evidence', 'owner', 'cadence']) {
                   if (!t[k]) { console.error('Tehtävältä puuttuu ' + k + ': ' + (t.label || '?')); process.exit(1); }
                 }
+                if (!t.id.startsWith(c.id + '-')) { console.error('Tehtävän id:n pitää alkaa sitoumuksen id:llä: ' + t.id); process.exit(1); }
+                if (ids.has(t.id)) { console.error('Tehtävän id on jo käytössä: ' + t.id); process.exit(1); }
+                ids.add(t.id);
                 if (!['base', 'dev'].includes(t.level)) { console.error('Tuntematon taso: ' + t.level); process.exit(1); }
                 if (t.template) console.log('POHJA ' + t.template);
                 tasks++;
@@ -58,4 +62,24 @@ jobs:
                 }
             if (missing) process.exit(1);
             console.log('Kaikki viitatut pohjat löytyvät templates/-kansiosta');
+          "
+
+      - name: Tarkista manifestin ja datan yhtenäisyys
+        run: |
+          node -e "
+            global.window = {};
+            require('./manifest-data.js');
+            const fs = require('fs');
+            const d = window.MANIFEST_DATA;
+            const md = fs.readFileSync('roudarimanifesti.md', 'utf8');
+            const titles = [...md.matchAll(/^### \\d+\\. (.+)$/gm)].map(m => m[1].trim());
+            let bad = 0;
+            d.commitments.forEach((c, i) => {
+              if (titles[i] !== c.title) { console.error('Otsikko ' + (i + 1) + ' eroaa: manifesti \\'' + titles[i] + '\\' vs data \\'' + c.title + '\\''); bad++; }
+            });
+            const v = d.manifestVersion;
+            if (!md.includes('Versio ' + v + ' ')) { console.error('roudarimanifesti.md ei mainitse versiota ' + v); bad++; }
+            if (!fs.readFileSync('CHANGELOG.md', 'utf8').includes('## ' + v + ' ')) { console.error('CHANGELOG.md:stä puuttuu versio ' + v); bad++; }
+            if (bad) process.exit(1);
+            console.log('Manifesti, data ja muutoshistoria täsmäävät (versio ' + v + ')');
           "

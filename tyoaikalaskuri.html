@@ -215,7 +215,7 @@
         <tbody id="tsBody"></tbody>
       </table>
     </div>
-    <p class="hint">Nopea syöttö: <kbd>Enter</kbd> siirtyy seuraavaan kenttään (sisään → ulos → tauot → seuraavan päivän sisään), <kbd>↑</kbd>/<kbd>↓</kbd> liikkuu sarakkeessa päivittäin, <kbd>Shift</kbd>+<kbd>Enter</kbd> edelliseen kenttään.</p>
+    <p class="hint">Nopea syöttö: <kbd>Enter</kbd> siirtyy seuraavaan kenttään (sisään → ulos → tauot → seuraavan päivän sisään), <kbd>↑</kbd>/<kbd>↓</kbd> liikkuu sarakkeessa päivittäin, <kbd>Shift</kbd>+<kbd>Enter</kbd> edelliseen kenttään. Kuukauden vaihteessa lepoajat lasketaan myös viereisten kuukausien kirjauksista. Viikkolepo: jokaisella viikolla (ma–su) pitää alkaa vähintään 35 tunnin vapaa; se saa jatkua seuraavan viikon puolelle.</p>
     <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
       <button class="btn-ghost" id="tsExport">Vie tila tiedostoon</button>
       <button class="btn-ghost" id="tsClear">Tyhjennä laskuri</button>
@@ -244,8 +244,16 @@
   if (!store.worktime || typeof store.worktime !== "object") store.worktime = { active: "", months: {} };
   if (!store.worktime.months) store.worktime.months = {};
 
+  /* Kirjoitetaan vain työaikadata tuoreen tallennetun tilan päälle, jotta toisessa
+     välilehdessä auki olevan manifestisivun ruksit eivät katoa. */
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+    try {
+      var latest = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {};
+      latest.worktime = store.worktime;
+      store.tasks = latest.tasks || store.tasks;
+      store.sigs = latest.sigs || store.sigs;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(latest));
+    } catch (e) {}
   }
 
   var TS_DAYS = ["su", "ma", "ti", "ke", "to", "pe", "la"];
@@ -278,6 +286,38 @@
     var fday = (firstThu.getDay() + 6) % 7;
     firstThu.setDate(firstThu.getDate() - fday + 3);
     return 1 + Math.round((date - firstThu) / (7 * 864e5));
+  }
+  /* Ajat käsitellään minuutteina kiinteällä aikajanalla (UTC-päivämäärät seinäkelloajoilla),
+     jotta kesäajan vaihdos ei vääristä lepoaikoja. */
+  function tsDayStart(y, mo, d) { return Date.UTC(y, mo - 1, d) / 60000; }
+  function tsShiftKey(key, delta) {
+    var p = key.split("-");
+    var dt = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1 + delta, 1));
+    var m = dt.getUTCMonth() + 1;
+    return dt.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m;
+  }
+  /* Palauttaa vuoron {d, start, end, hours}, null jos ajat puuttuvat, false jos tauot ylittävät vuoron. */
+  function tsShift(y, mo, d, r) {
+    var s = tsToMin(r && r.s), e = tsToMin(r && r.e);
+    if (s === null || e === null) return null;
+    var b = parseFloat(String(r.b).replace(",", ".")) || 0;
+    var span = (e - s + 1440) % 1440;
+    var dur = span - b * 60;
+    if (dur < 0) return false;
+    var start = tsDayStart(y, mo, d) + s;
+    return { d: d, start: start, end: start + span, hours: dur / 60 };
+  }
+  function tsMonthShifts(key) {
+    var md = store.worktime.months[key];
+    if (!md || !md.rows) return [];
+    var p = key.split("-");
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10);
+    var out = [];
+    for (var d = 1, n = tsDaysInMonth(key); d <= n; d++) {
+      var sh = tsShift(y, mo, d, md.rows[d]);
+      if (sh) out.push(sh);
+    }
+    return out;
   }
   function tsDaysInMonth(key) {
     var p = key.split("-");
@@ -331,42 +371,29 @@
 
     var shifts = [];
     var restViolations = 0;
+    var monthTotal = 0;
     tsRefs.forEach(function (ref) {
-      var r = md.rows[ref.d] || {};
-      var s = tsToMin(r.s), e = tsToMin(r.e);
-      var b = parseFloat(String(r.b).replace(",", ".")) || 0;
-      var hours = null;
-      if (s !== null && e !== null) {
-        var dur = (e - s + 1440) % 1440 - b * 60;
-        if (dur < 0) {
-          ref.h.textContent = "";
-          ref._hours = null;
-          ref._badDur = true;
-          return;
-        }
-        hours = dur / 60;
-        ref.h.textContent = tsFmt(hours);
-        ref._hours = hours;
-        ref._badDur = false;
-        shifts.push({
-          d: ref.d,
-          start: (ref.d - 1) * 1440 + s,
-          end: (ref.d - 1) * 1440 + s + Math.max(dur, 0) + b * 60
-        });
-      } else {
-        ref.h.textContent = "";
-        ref._hours = null;
-        ref._badDur = false;
-      }
+      var sh = tsShift(y, mo, ref.d, md.rows[ref.d] || {});
+      ref._hours = null;
+      ref._badDur = sh === false;
+      if (!sh) { ref.h.textContent = ""; return; }
+      ref.h.textContent = tsFmt(sh.hours);
+      ref._hours = sh.hours;
+      monthTotal += sh.hours;
+      shifts.push(sh);
     });
 
-    var prev = null;
+    /* Kuukauden vaihteessa lepoajat lasketaan myös edellisen ja seuraavan kuukauden kirjauksista. */
+    var before = tsMonthShifts(tsShiftKey(key, -1));
+    var after = tsMonthShifts(tsShiftKey(key, 1));
+
+    var prev = before.length ? before[before.length - 1] : null;
     tsRefs.forEach(function (ref) {
       var shift = null;
       for (var i = 0; i < shifts.length; i++) {
         if (shifts[i].d === ref.d) { shift = shifts[i]; break; }
       }
-      if (shift && prev && prev.d !== shift.d) {
+      if (shift && prev) {
         var restH = (shift.start - prev.end) / 60;
         ref.r.textContent = tsFmt(restH);
         if (restH < 0) {
@@ -397,50 +424,48 @@
       if (shift) prev = shift;
     });
 
-    var weeks = {};
-    tsRefs.forEach(function (ref) {
-      if (!ref._hours) return;
-      var wk = tsIsoWeek(y, mo, ref.d);
-      if (!weeks[wk]) weeks[wk] = { total: 0, days: [], minStart: null, maxEnd: null };
-      weeks[wk].total += ref._hours;
-      var s = tsToMin(md.rows[ref.d].s);
-      var e = tsToMin(md.rows[ref.d].e);
-      var start = (ref.d - 1) * 1440 + s;
-      var end = start + (e - s + 1440) % 1440;
-      weeks[wk].days.push(ref.d);
-      weeks[wk].minStart = weeks[wk].minStart === null ? start : Math.min(weeks[wk].minStart, start);
-      weeks[wk].maxEnd = weeks[wk].maxEnd === null ? end : Math.max(weeks[wk].maxEnd, end);
+    /* Viikkolepo: jokaisella ISO-viikolla (ma–su) pitää alkaa vähintään 35 tunnin keskeytymätön
+       vapaa. Vapaa lasketaan täysimittaisena sille viikolle, jolla se alkaa, vaikka se jatkuisi
+       seuraavan viikon puolelle (esim. la 16 – ma 8). Kirjaamattomat päivät tallennettujen
+       kuukausien sisällä ovat vapaata; niiden ulkopuolelle vapaata ei oleteta. */
+    var all = before.concat(shifts, after);
+    var knownStart = tsDayStart(y, mo, 1), knownEnd = tsDayStart(y, mo, days) + 1440;
+    var prevKey = tsShiftKey(key, -1), nextKey = tsShiftKey(key, 1);
+    if (store.worktime.months[prevKey]) knownStart = tsDayStart(parseInt(prevKey.slice(0, 4), 10), parseInt(prevKey.slice(5), 10), 1);
+    if (store.worktime.months[nextKey]) knownEnd = tsDayStart(parseInt(nextKey.slice(0, 4), 10), parseInt(nextKey.slice(5), 10), tsDaysInMonth(nextKey)) + 1440;
+    var rests = [], restFrom = knownStart;
+    all.forEach(function (sh) {
+      if (sh.start > restFrom) rests.push({ from: restFrom, to: sh.start });
+      restFrom = Math.max(restFrom, sh.end);
     });
-    var monthTotal = 0, overtime = 0, weekWarnings = 0, weekChips = [];
-    Object.keys(weeks).sort(function (a, b) { return a - b; }).forEach(function (wk) {
-      var w = weeks[wk];
-      w.total = Math.round(w.total * 100) / 100;
-      monthTotal += w.total;
-      var over = agreedWeek !== null ? Math.max(0, w.total - agreedWeek) : 0;
-      overtime += over;
-      var first = w.days[0], last = w.days[w.days.length - 1];
-      var gaps = [];
-      if (first > 1) gaps.push(w.minStart / 60);
-      var prevEnd = null;
-      w.days.forEach(function (dd) {
-        var s = tsToMin(md.rows[dd].s);
-        var e = tsToMin(md.rows[dd].e);
-        var start = (dd - 1) * 1440 + s;
-        var end = start + (e - s + 1440) % 1440;
-        if (prevEnd !== null) gaps.push((start - prevEnd) / 60);
-        prevEnd = end;
+    if (knownEnd > restFrom) rests.push({ from: restFrom, to: knownEnd });
+    var firstDay = tsDayStart(y, mo, 1), lastDay = tsDayStart(y, mo, days);
+    var dow = (new Date(firstDay * 60000).getUTCDay() + 6) % 7;
+    var overtime = 0, weekWarnings = 0, weekChips = [];
+    for (var ws = firstDay - dow * 1440; ws <= lastDay; ws += 7 * 1440) {
+      var we = ws + 7 * 1440;
+      var inWeek = all.filter(function (sh) { return sh.end > ws && sh.start < we; });
+      if (!inWeek.length) continue;
+      var total = 0;
+      all.forEach(function (sh) { if (sh.start >= ws && sh.start < we) total += sh.hours; });
+      total = Math.round(total * 100) / 100;
+      var longest = 0;
+      rests.forEach(function (r) {
+        if (r.from >= ws && r.from < we) longest = Math.max(longest, (r.to - r.from) / 60);
       });
-      if (last < days) gaps.push((days * 1440 - w.maxEnd) / 60);
-      var longest = gaps.length ? Math.max.apply(null, gaps) : null;
-      var label = "V" + wk + ": <b>" + tsFmt(w.total) + " h</b>";
+      var thu = new Date((ws + 3 * 1440) * 60000);
+      var wk = tsIsoWeek(thu.getUTCFullYear(), thu.getUTCMonth() + 1, thu.getUTCDate());
+      var over = agreedWeek !== null ? Math.max(0, total - agreedWeek) : 0;
+      overtime += over;
+      var label = "V" + wk + ": <b>" + tsFmt(total) + " h</b>";
       var warnTxt = "";
       if (over > 0) warnTxt += " (ylityö +" + tsFmt(over) + " h)";
-      if (longest !== null && longest < 35) {
+      if (longest < 35) {
         warnTxt += " (viikkolepo " + tsFmt(longest) + " h < 35 h)";
         weekWarnings++;
       }
       weekChips.push({ label: label, warn: !!warnTxt, detail: warnTxt });
-    });
+    }
     monthTotal = Math.round(monthTotal * 100) / 100;
 
     var sum = document.getElementById("tsSummary");
@@ -527,6 +552,7 @@
     var payload = {
       app: "roudarimanifesti",
       exported: new Date().toISOString(),
+      schema: store.schema,
       tasks: store.tasks,
       sigs: store.sigs,
       worktime: store.worktime

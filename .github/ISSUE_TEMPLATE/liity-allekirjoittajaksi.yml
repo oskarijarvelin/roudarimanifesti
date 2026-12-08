@@ -32,6 +32,15 @@ body:
     validations:
       required: false
   - type: dropdown
+    id: version
+    attributes:
+      label: Manifestin versio
+      description: Versio, johon organisaatio sitoutuu (ks. CHANGELOG.md).
+      options:
+        - "1.0"
+    validations:
+      required: true
+  - type: dropdown
     id: level
     attributes:
       label: Lähtötaso
