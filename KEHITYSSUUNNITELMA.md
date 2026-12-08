@@ -1,6 +1,6 @@
 # Roudarimanifestin kehityssuunnitelma
 
-*Laadittu 2026-12-08 kriittisen läpikäynnin pohjalta. Koskee manifestitekstiä, tehtävädataa, pohjia, sivustoa ja hallintomallia.*
+*Laadittu 2026-12-08 kriittisen läpikäynnin pohjalta. Koskee manifestitekstiä, tehtävädataa, pohjia, sivustoa ja hallintomallia. Tila päivitetty 2026-12-08 (manifestin versio 2.0).*
 
 ## 1. Tiivistelmä
 
@@ -12,6 +12,33 @@ Projekti on teknisesti kunnianhimoinen. Siinä on yhdeksän sitoumusta, 35 teht�
 4. **Toimivatko työkalut?** Kahdessa työkalussa on bugeja, jotka hävittävät käyttäjän dataa tai antavat väärän kuvan lepoajoista. Ne syövät luottamusta juuri siellä, missä manifesti lupaa täsmällisyyttä.
 
 Suositus: korjaa ensin bugit ja tekstivirheet (vaihe 0). Hanki sen jälkeen manifestille taustatukea ja juridinen tarkistus (vaihe 1) ennen kuin sitä markkinoidaan laajemmin.
+
+> Tiivistelmä ja luku 2 kuvaavat lähtötilannetta ennen korjauksia (versio ilman numeroa, 9 sitoumusta). Nykytila on alla.
+
+### Tilannekatsaus 2026-12-08
+
+**Tehty.** Kaikki koodilla ja tekstillä tehtävissä oleva on toteutettu, ja manifesti on versiossa **2.0**:
+
+| Vaihe | Tila | Mitä tehtiin |
+| --- | --- | --- |
+| 0 Korjaukset | ✅ valmis | Kaikki 13 bugia, kielivirheet ja ristiriidat korjattu; versiointi ja muutoshistoria (v1.0) |
+| 1 Legitimiteetti | ◐ hallinto valmis | Hallintomalli, allekirjoitus sähköpostilla ja vahvistus, rikkomus- ja poistomenettely, tietosuoja (v1.1) |
+| 2 Sisältö | ✅ valmis | Versio 2.0: 11 sitoumusta, perustaso = laki todennettavasti, freelancerit, häirintä, kiertueet, erityisriskit, julkinen vuositiivistelmä ja 8 ydinmittaria |
+| 3 Työkalut | ◐ koodi valmis | Testit ja PDF-tarkistus CI:ssä, työaikalaskurin kaksi vuoroa ja kuukausirajat, tekijän osio, pienen toimijan polku, saavutettavuus ja vaalea teema, ruotsin- ja englanninkielinen manifesti ja oikeusheet |
+| 4 Vaikuttavuus | ◐ työkalut valmiit | Tekijäkyselyn pohja, ydinmittarien kirjaus ja vuosikatsausskripti, vuosikello hallintomallissa |
+
+Tilanne numeroina: 11 sitoumusta, 52 tehtävää, 19 pohjaa (17 suomeksi, oikeusheet myös ruotsiksi ja englanniksi), 0 allekirjoittajaa. CI tarkistaa allekirjoittajat, datan, manifestin ja käännösten yhtenäisyyden, ydinmittarit, sivut (jsdom) ja PDF:t.
+
+**Avoinna, tärkeysjärjestyksessä:**
+
+1. **Taustatahot** tekijä- ja työnantajapuolelta (vaihe 1). Manifestin uskottavuus riippuu eniten tästä.
+2. **Juristin tarkistus** sopimuspohjille, oikeusheetille ja version 2.0 lakiviittauksille (melun toiminta-arvot, 30 hengen raja suunnitelmille, sunnuntaityön korotus). Samalla sopimuspohjiin TSL 2:4 §:n tietovaatimukset ja vaihteleva työaika (vaihe 1).
+3. **Tekijäkyselyn lähtötaso** ennen laajempaa julkistusta (vaihe 4).
+4. **Lausuntokierros ja 3–5 pilottitoimijaa**, joiden kanssa julkaistaan ensimmäiset allekirjoitukset (vaihe 1).
+5. **Käännösten tarkistus** äidinkielisellä lukijalla ja **saavutettavuuden käyttäjätestaus** (vaihe 3).
+6. Seuraavaan manifestiversioon: järjestäytymisvapaus ja luottamushenkilöt (vaihe 2). Työaikalaskurin tekijän oma näkymä (vaihe 3).
+
+Kohdat 1–5 vaativat ylläpitäjän omaa työtä tai ulkopuolisia ihmisiä; kohta 6 voidaan tehdä repositoriossa.
 
 ---
 
@@ -115,15 +142,16 @@ Tavoite: kaikki, mikä on jo julkaistu, on oikein ja toimii.
 - [x] Manifestin versio **1.0** ja `CHANGELOG.md`. Allekirjoittajataulukossa ja -lomakkeessa on versiosarake. CI tarkistaa, että manifestin ja datan otsikot ja versio täsmäävät.
 - [x] Repon kuvaus ja kotisivu-URL asetettu, Discussions-linkki poistettu.
 
-Jäljelle jäi vaiheeseen 3: sivujen automaattitestit CI:hin (testit ajettiin nyt käsin jsdomilla) ja PDF:ien tarkistus CI:ssä.
+Jäljelle jäi vaiheeseen 3: sivujen automaattitestit CI:hin ja PDF:ien tarkistus CI:ssä. *Tehty vaiheessa 3.*
 
-### Vaihe 1: Legitimiteetti ennen lanseerausta (1–3 kuukautta)
+### Vaihe 1: Legitimiteetti ennen lanseerausta (1–3 kuukautta) – hallinto-osat tehty, yhteistyöosat avoinna
 
 Tavoite: manifestilla on taustatuki, ja työnantaja voi allekirjoittaa sen luottavaisin mielin.
 
 - [ ] **Taustayhteisö ja kumppanit.** Pyydetään kommentit ja mieluiten mukaantulo sekä tekijäpuolelta (esim. Teme ja muut alan liitot) että työnantajapuolelta (esim. alan työnantaja- ja toimialajärjestöt). Tavoite on vähintään yksi tekijä- ja yksi työnantajatahon kumppani.
 - [ ] **Lausuntokierros:** 5–10 roudaria tai freelanceria ja 3–5 työnantajaa lukevat manifestin ja pohjat. Palaute kirjataan issueiksi.
-- [ ] **Juristin tarkistus** sopimuspohjille (työsopimus, keikkasopimus, alihankintaliite, talkooselvitys) ja oikeusheetille. Jokaiseen pohjaan "tarkistettu pvm".
+- [ ] **Juristin tarkistus** sopimuspohjille (työsopimus, keikkasopimus, toimeksiantosopimus, alihankintaliite, talkooselvitys), oikeusheetille, häirintäohjeelle ja version 2.0 lakiviittauksille. Jokaiseen pohjaan "tarkistettu pvm".
+- [ ] **Sopimuspohjien lakisisältö:** TSL 2:4 §:n tietovaatimukset (mm. tapaturmavakuutuksen vakuutuslaitos, irtisanomismenettely) ja vaihtelevan työajan ehdot (TSL 1:11) työ- ja keikkasopimusmalliin. Kannattaa tehdä juristin tarkistuksen yhteydessä.
 - [x] **Hallintomalli** (`HALLINTO.md`): kuka päättää muutoksista, miten tekijöiden ääni on mukana (esim. ohjausryhmä 50/50), miten versio julkaistaan. *Tehty v1.1: [HALLINTO.md](HALLINTO.md), avoin verkosto ja ohjausryhmämalli.*
 - [x] **Allekirjoitus ilman GitHubia:** sähköposti tai yksinkertainen lomake. Allekirjoitus vahvistetaan organisaation domainin sähköpostilla ennen listalle lisäämistä. *Tehty v1.1: GitHub tai sähköposti (oskari@roudaa.fi), vahvistus organisaation osoitteesta.*
 - [x] **Rikkomus- ja poistomenettely:** miten tekijä voi ilmoittaa, ettei allekirjoittaja noudata sitoumuksia, ja mitä siitä seuraa (selvityspyyntö → korjausaika → poisto listalta). *Tehty v1.1: luottamuksellinen sähköposti-ilmoitus, ks. HALLINTO.md.*
@@ -143,13 +171,15 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 - [x] **Perustaso = laki todennettavasti** sanotaan johdannossa ääneen. Tavoitetaso on se, mikä menee lain yli.
 - [x] **Mittarit uudistetaan:** nollatavoitteiden sijaan määrä, trendi ja toimenpiteet. Yhteinen 5–8 mittarin ydinjoukko, jonka jokainen raportoi, jotta raportit ovat vertailukelpoisia.
 - [x] **Oikeusheetiin** ulkoiset avun kanavat (työsuojeluviranomainen, liitto, luottamusmies) ja ero sen välillä, mitä laki takaa ja mihin organisaatio on sitoutunut. *Tehty vaiheessa 3.*
+- [ ] **Järjestäytymisvapaus ja edustus** seuraavaan versioon: järjestäytymisvapauden kunnioittaminen sekä luottamusmiehen tai -valtuutetun ja työsuojeluvaltuutetun asema, myös keikkatyössä. Luvun 2.1 havainto, jota versio 2.0 ei vielä käsittele.
 
-### Vaihe 3: Työkalut ja tekninen laatu (2–4 kuukautta)
+### Vaihe 3: Työkalut ja tekninen laatu (2–4 kuukautta) – koodiosat tehty
 
 - [x] **Testit:** yksikkötestit työaikalaskurin laskennalle (Node, ilman riippuvuuksia) ja kevyt selaintesti tallennukselle, viennille ja tuonnille. Ajetaan CI:ssä. *Tehty: `tests/sivut.test.js` (jsdom), ajetaan CI:ssä.*
 - [x] **PDF-build CI:ssä:** PDF:t generoidaan julkaisun yhteydessä tai CI tarkistaa, että ne vastaavat lähteitä. *Tehty: `scripts/check_pdfs.py` vertaa PDF:ien tekstisisältöä lähteisiin CI:ssä.*
 - [x] **Yksi lähde:** CI tarkistaa, että sitoumusten määrä, otsikot ja järjestys, versio sekä taso (*Tavoitetaso.*-merkintä manifestissa ↔ datan tehtävätasot) täsmäävät manifestin, datan ja muutoshistorian välillä.
-- [x] **Työaikalaskuri 2.0:** useampi vuoro per päivä, kuukausirajan yli jatkuva laskenta, CSV-vienti, tekijän oma näkymä ("tarkista oma keikkani"). *Osittain tehty: kaksi vuoroa päivässä, kuukausirajan yli jatkuva laskenta ja CSV-vienti. Tekijän oma näkymä puuttuu.*
+- [x] **Työaikalaskuri 2.0:** kaksi vuoroa päivässä, kuukausirajan yli jatkuva lepolaskenta ja CSV-vienti.
+- [ ] **Työaikalaskurin tekijän oma näkymä** ("tarkista oma keikkani"): yksinkertaistettu näkymä, jolla tekijä tarkistaa yhden keikan tai viikon lepoajat ilman koko kuukauden kirjanpitoa.
 - [x] **Pienen toimijan polku:** kevyt versio 1–5 hengen tuotantoyhtiöille, joilla ei ole HR:ää. *Tehty: käsikirjan osio "Pienen toimijan polku".*
 - [x] **Tekijän näkökulma sivulle:** oma osio roudarille (mitä voin odottaa allekirjoittajalta, miten ilmoitan rikkeestä), nyt sivu puhuttelee vain työnantajaa. *Tehty: sivun osio "Tekijälle" ja oikeusheetiin ulkoiset avun kanavat.*
 - [x] **Saavutettavuus, koodiin tehtävät osat:** värikontrastit laskettu (tekstit vähintään 4.5:1, kenttien reunat ja fokus vähintään 3:1 molemmissa teemoissa), näkyvä fokus, ilmoitusten `aria-live`, laskuriin ohituslinkki, `<main>` ja päivä riviotsikoksi, `prefers-reduced-motion`. Vaalea teema ja teemavalitsin (`teema.css`, `teema.js`), oletuksena käyttöjärjestelmän asetus.
@@ -169,13 +199,15 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 
 ## 4. Mistä tietää, että suunnitelma toimii
 
-| Mittari | 6 kk | 12 kk |
-| --- | --- | --- |
-| Taustatahot (tekijä- ja työnantajapuoli) | ≥ 2 | ≥ 4 |
-| Vahvistetut allekirjoittajat | ≥ 10 | ≥ 30 |
-| Julkaistut vuosiraportit | – | ≥ 50 % allekirjoittajista |
-| Tekijäpalaute: "manifesti näkyy arjessa" | lähtötaso mitattu | paranee lähtötasosta |
-| Avoimet kriittiset bugit | 0 | 0 |
+| Mittari | Nyt (2026-12-08) | 6 kk | 12 kk |
+| --- | --- | --- | --- |
+| Taustatahot (tekijä- ja työnantajapuoli) | 0 | ≥ 2 | ≥ 4 |
+| Vahvistetut allekirjoittajat | 0 | ≥ 10 | ≥ 30 |
+| Julkaistut vuosiraportit | – | – | ≥ 50 % allekirjoittajista |
+| Tekijäpalaute: "manifesti näkyy arjessa" | lähtötaso mittaamatta | lähtötaso mitattu | paranee lähtötasosta |
+| Avoimet kriittiset bugit | 0 | 0 | 0 |
+
+Seuranta ja vuosikatsaus: [VAIKUTTAVUUS.md](VAIKUTTAVUUS.md).
 
 ## 5. Ylläpitäjän linjaukset (2026-12-08)
 
@@ -184,5 +216,8 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 3. **Julkinen vastuuhenkilö:** listalla näytetään vain rooli. Nimi annetaan ylläpitäjälle sähköpostilla.
 4. **Freelancer-sitoumus:** lisätty suoraan versioon 1.1 tavoitetason sitoumuksena 10.
 5. **Versio 2.0** julkaistiin suoraan ilman lausuntoaikaa, koska allekirjoittajia ei vielä ollut. Linjaukset: noudatettava TES tai omat lisäehdot kerrotaan julkisesti (perustaso), häirintä ja syrjintä omana sitoumuksena 11, julkinen vuositiivistelmä ydinmittareineen on perustasoa.
+
+6. **Kieliversiot:** manifesti ja oikeusheet ruotsiksi ja englanniksi. Suomenkielinen versio on sitova, ja käännökset päivitetään samassa yhteydessä.
+7. **Vuosikello:** vuositiivistelmät edellisestä vuodesta 31.3. mennessä, vuosikatsaus huhtikuussa, päivityskierros touko–kesäkuussa ja tekijäkysely loka–marraskuussa. Tavoitetason käytännön nostamisen ehdot perustasoon on kirjattu [HALLINTO.md](HALLINTO.md):hen.
 
 Rekisterinpitäjä tietosuojaselosteessa: Oskari Järvelin.
