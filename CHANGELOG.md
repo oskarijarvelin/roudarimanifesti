@@ -4,6 +4,22 @@ Manifestin versiot. Allekirjoittaja sitoutuu siihen versioon, joka on merkitty a
 
 Versiointi: **pääversio** (2.0) muuttaa sitoumusten sisältöä tai perustasoa, **väliversio** (1.1) tarkentaa tai lisää tavoitetason käytäntöjä, ja korjaukset (kirjoitusvirheet, työkalut) eivät muuta versionumeroa.
 
+## 2.0 – 2026-12-08
+
+Pääversio: perustaso muuttuu. Julkaistu ilman hallintomallin 60 päivän lausuntoaikaa, koska allekirjoittajia ei vielä ollut (ylläpitäjän päätös). Seuraavat pääversiot noudattavat muutosprosessia.
+
+- **Perustaso = laki todennettavasti.** Sitoumusten johdanto sanoo suoraan, että perustaso on lain ja noudatettavan työehtosopimuksen noudattamista todennettavasti ja avoimesti, ja tavoitetaso on se, mikä menee niiden yli. Jokainen sitoumus koskee kaikkia allekirjoittajia.
+- **Sitoumus 2: lisät ilman TES:iä.** Ylityö- ja sunnuntaityökorvaukset perustuvat työaikalakiin, ilta- ja yölisät työehtosopimukseen. Toimija kertoo julkisesti, mitä TES:iä se noudattaa, tai omat lisäehtonsa. Tavoitetasolla lisät maksetaan ilman sitovaa TES:iä vähintään alan keskeisen TES:n tasolla.
+- **Sitoumus 3: matkat ja kiertue.** Ajoon ei lähdetä pitkän vuoron jälkeen ilman lepoa, ja yöpymistä vaativilla keikoilla järjestetään majoitus ja ruokailu. Tavoitetasolla matka-aika korvataan.
+- **Sitoumus 4: talkoot täsmennetty.** "Kannattavassa toiminnassa" korvattu selvällä rajalla: ydinrooleja ei hoideta talkoilla, jos toimija on yritys tai tapahtumassa maksetaan palkkaa muille. Talkoolaisten olosuhteet, turvallisuus ja kohtelu ovat samaa tasoa kuin työntekijöillä.
+- **Sitoumus 7: alan erityisriskit** (melu, nostot, korkealla työskentely ja riggaus, yötyö) käsitellään jokaisessa riskienarvioinnissa.
+- **Sitoumus 8:** "suosii" korvattu mitattavalla: tavoitetasolla työehdoilla on kirjattu painoarvo hankinnoissa, ja sitoutuneiden kumppanien osuus hankinnoista raportoidaan.
+- **Sitoumus 9:** noudatettava TES tai omat ehdot ja vuositiivistelmä ovat julkisia.
+- **Sitoumus 10 (freelancerit) on nyt kaikkia koskeva.** Perustasolla toimeksiannon keskeiset ehdot vahvistetaan kirjallisesti ennen työn alkua, freelancerit saavat saman turvallisuusperehdytyksen ja toimeksiantoa ei käytetä työsuhteen kiertämiseen. Täysi toimeksiantosopimus, 14 päivän maksuaika, peruutuskorvaukset ja lepoaikasuunnittelu ovat tavoitetasoa.
+- **Uusi sitoumus 11: Ei häirintää eikä syrjintää.** Kirjallinen ohje ilmoittamiseen ja käsittelyyn, nimetty yhteyshenkilö jokaisessa tapahtumassa, suoja vastatoimilta ja lakisääteiset suunnitelmat, kun henkilöstöä on vähintään 30. Uusi pohja: häirintä- ja yhdenvertaisuusohje.
+- **Julkinen vuositiivistelmä on perustasoa**, ja jokainen raportoi samat kahdeksan ydinmittaria (määrä, muutos ja toimenpiteet). Nollatavoitteet on korvattu raportoinnilla. Uusi pohja: vuositiivistelmän pohja.
+- Pohjat päivitetty: riskienarviointi (erityisriskit, matkat), oikeusheet, perehdytysviesti, keikkavahvistus, toimeksiantosopimusmalli ja toimijan käsikirja.
+
 ## 1.1 – 2026-12-08
 
 Väliversio: lisää tavoitetason käytäntöjä, perustaso ei muutu. Versioon 1.0 sitoutuneiden allekirjoitukset pysyvät voimassa sellaisenaan.

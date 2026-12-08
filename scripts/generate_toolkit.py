@@ -21,16 +21,18 @@ PARTS = [
     ("Osa 1 — Toimijan käsikirja", "Käyttöönotto 90 päivässä, vuosikello ja roolivastuut", [
         "toimijan-kasikirja",
     ]),
-    ("Osa 2 — Työskentelyn pohjat", "Sopimukset, työaika, turvallisuus ja ketjun vastuu", [
+    ("Osa 2 — Työskentelyn pohjat", "Sopimukset, työaika, turvallisuus, häirintä, ketjun vastuu ja raportointi", [
         "tyosopimusmalli",
         "keikkasopimusmalli",
         "toimeksiantosopimusmalli",
         "tyoaikakirjanpito",
         "talkooselvitys",
         "hyvinvointikysely",
+        "hairintaohje",
         "riskienarviointi",
         "helleohje",
         "alihankintaliite",
+        "vuosiraporttipohja",
     ]),
     ("Osa 3 — Viestinnän pohjat", "Valmiit viestit tekijöille ja kumppaneille", [
         "perehdytysviesti",

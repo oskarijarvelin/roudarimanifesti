@@ -6,17 +6,20 @@
 
 1. **Nimeä manifestin vastuuhenkilö** — yksi henkilö, jolla on toimeksianto viedä asiat käytäntöön ja raportoida edistymisestä.
 2. **Tee nykytilan kartoitus** (vastuu: vastuuhenkilö + johto): mitä pohjista on jo olemassa, mitä puuttuu. Käy läpi alla oleva työkalulista ja merkitse puuttuvat.
-3. **Täytä ja vahvista sopimusmallit** (`tyosopimusmalli`, `keikkasopimusmalli`): lisää sovellettava TES, palkkatasot ja lisäkäytännöt. Jokainen uusi työsuhte alkaa tästä — kirjallinen sopimus aina ennen ensimmäistä työvuoroa.
-4. **Varmista lisien laskenta** (vastuu: talous): testaa ilta-, yö-, sunnuntai- ja ylityölisät keikka- ja määräaikaissopimuksilla esimerkkilaskelmilla.
+3. **Täytä ja vahvista sopimusmallit** (`tyosopimusmalli`, `keikkasopimusmalli`): lisää noudatettava TES (tai omat lisäehdot, jos sitovaa TES:iä ei ole), palkkatasot ja lisäkäytännöt. Jokainen uusi työsuhde alkaa tästä — kirjallinen sopimus aina ennen ensimmäistä työvuoroa.
+4. **Varmista lisien laskenta** (vastuu: talous): testaa sunnuntai- ja ylityökorvaukset sekä TES:n tai omien ehtojen ilta- ja yölisät keikka- ja määräaikaissopimuksilla esimerkkilaskelmilla.
 5. **Avaa palautekanava** ja kerro siitä kaikille: palkkalistoilla oleville, freelancereille ja talkoolaisille.
+6. **Vahvista häirintäohje** (`hairintaohje`): ilmoitus- ja käsittelyprosessi, vastuuhenkilöt ja määräajat. Liitä se perehdytysviestiin.
+7. **Julkaise pelisäännöt:** kerro verkkosivuilla, mitä TES:iä noudatatte, tai omat palkka- ja lisäehdot.
 
 ## Päivät 31–60 — arjen käytännöt
 
-1. **Työaikakirjanpito käyttöön** (`tyoaikakirjanpito`): kaikkien, myös keikkalaisten, työajat ja lepoajat kirjataan. Lepoaikarikkeiden tavoite: 0.
+1. **Työaikakirjanpito käyttöön** (`tyoaikakirjanpito`): kaikkien, myös keikkalaisten, työajat ja lepoajat kirjataan. Lepoaikapoikkeamat kirjataan rehellisesti ja korjataan; niiden määrä on ydinmittari.
 2. **Talkooselvitys ajantasalle** (`talkooselvitys`): rajaa ydinroolit pois talkoista, varmista vakuutukset ja verokohtelu.
 3. **Alihankintaliite uusiin sopimuksiin** (`alihankintaliite`): liitä työehtoperiaatteet jokaiseen uuteen alihankinta- ja palvelusopimukseen.
-4. **Turvallisuus tuotantosuunnitelmaan** (`riskienarviointi`, `helleohje`): nimetty turvallisuusvastuu jokaiseen tapahtumaan, olosuhteet suunniteltu etukäteen.
-5. **Sesonkiresursointi** suunniteltu ennen kauden ensimmäistä tuotantoa. *Tavoitetaso:* vuorolistat julkaistaan vähintään kaksi viikkoa etukäteen.
+4. **Turvallisuus tuotantosuunnitelmaan** (`riskienarviointi`, `helleohje`): nimetty turvallisuusvastuu ja häirintäasioiden yhteyshenkilö jokaiseen tapahtumaan, alan erityisriskit (melu, nostot, korkealla työskentely, yötyö) arvioitu ja olosuhteet suunniteltu etukäteen.
+5. **Sesonkiresursointi** suunniteltu ennen kauden ensimmäistä tuotantoa, kiertueilla myös ajovuorot, kuljettajien lepo, majoitus ja ruokailu. *Tavoitetaso:* vuorolistat julkaistaan vähintään kaksi viikkoa etukäteen.
+6. **Freelancereiden ehdot kirjallisesti** (`toimeksiantosopimusmalli`): vähintään tehtävä, palkkio, aikataulu ja maksuaika ennen työn alkua. Arvioi toistuvat toimeksiannot työsuhteen tunnusmerkkien kannalta.
 
 ## Päivät 61–90 — seuranta päälle
 
@@ -24,6 +27,7 @@
 2. **Sovittu käsittelyprosessi**: kyselyn tulokset käsitellään 14 päivän kuluessa, toimenpiteillä nimetty vastuu ja aikataulu.
 3. **Ensimmäinen sisäinen tilannekuva**: avaa sivun interaktiivinen versio, ruksaa toteutuneet, vie tila tiedostona talteen. Tämä on perustaso, josta kasvetaan.
 4. **Ilmoita liittymisestä manifestiin** ja lisää organisaatiosi allekirjoittajalistalle.
+5. **Aloita ydinmittarien kirjaus** (`vuosiraporttipohja`): päätä, mistä kunkin mittarin luvut saadaan, jotta ensimmäinen julkinen vuositiivistelmä on helppo koota.
 
 ## Pienen toimijan polku
 
@@ -39,7 +43,9 @@ Jos organisaatiossa on 1–5 vakituista ihmistä eikä erillistä HR:ää tai ta
 | 6. Palaute | Nimettömyys ei toteudu muutaman hengen porukassa. Sovi ulkopuolinen vastaanottaja (esim. luotettu yhteistyökumppani), jolle tekijä voi kertoa asiasta ja joka välittää sen eteenpäin ilman nimeä. |
 | 7. Turvallisuus | Täytä `riskienarviointi` jokaisesta tuotannosta ja liitä `helleohje` kesätapahtumiin. Turvallisuusvastuun voi nimetä tuotantokohtaisesti. |
 | 8. Ketju | Liitä `alihankintaliite` uusiin alihankintasopimuksiin. |
-| 9. Pelisäännöt | Yksi sivu omilla verkkosivuilla: sovellettava TES tai palkkaperiaate ja sopimuskäytännöt. |
+| 9. Pelisäännöt | Yksi sivu omilla verkkosivuilla: noudatettava TES tai omat palkka- ja lisäehdot ja sopimuskäytännöt. Vuositiivistelmä `vuosiraporttipohja`-pohjalla samalle sivulle. |
+| 10. Freelancerit | Vahvista tehtävä, palkkio, aikataulu ja maksuaika sähköpostilla ennen keikkaa. Lähetä sama perehdytysviesti kuin työntekijöille. |
+| 11. Häirintä | Täytä `hairintaohje`, nimeä itsesi tai luotettu kumppani vastaanottajaksi ja varahenkilö siltä varalta, että ilmoitus koskee sinua. |
 
 **Mitä ei tarvitse tehdä erikseen:** erillistä henkilöstöohjetta, prosessikaavioita tai johtoryhmäkäsittelyä. Riittää, että päätökset on kirjattu johonkin, mistä ne löytyvät (esim. jaettu kansio), ja että tekijät tietävät, mistä ne löytyvät.
 
@@ -53,16 +59,16 @@ Jos organisaatiossa on 1–5 vakituista ihmistä eikä erillistä HR:ää tai ta
 | Syyskuu | Työhyvinvointikysely koko henkilöstölle ja keskeisille freelancereille | `hyvinvointikysely` |
 | Lokakuu | Tulosten käsittely ja toimenpiteet (14 pv sisällä); tavoitetasolla palkkakartoitus joka toinen vuosi | `hyvinvointikysely`, palkkaperiaate |
 | Marraskuu | Kumppanikeskustelut: manifesti läpi keskeisten alihankkijoiden kanssa | `alihankintaliite`, `kumppanikirje` |
-| Joulukuu | Vuosiraportti manifestin toteutumisesta (vähintään sisäinen), seuraavan vuoden tavoitteet | Sivun vuosiraportti-työkalu |
+| Joulukuu | Julkinen vuositiivistelmä ydinmittareineen ja linkki ylläpitäjälle, seuraavan vuoden tavoitteet | `vuosiraporttipohja`, sivun vuosiraportti-työkalu |
 
 ## Roolikohtaiset vastuut
 
 | Rooli | Keskeiset vastuut | Pohjat |
 | --- | --- | --- |
-| Manifestin vastuuhenkilö | Kokonaisuus, vuosirytmi, edistymisraportti, allekirjoitusprosessi | Sivun seuranta- ja raporttityökalut |
+| Manifestin vastuuhenkilö | Kokonaisuus, vuosirytmi, julkinen vuositiivistelmä, allekirjoitusprosessi | `vuosiraporttipohja`, sivun seuranta- ja raporttityökalut |
 | Toiminnanjohtaja / johto | Sopimusten roolijako, palkkaperiaate, palautekanava, kumppanikeskustelut | `tyosopimusmalli`, `alihankintaliite`, `kumppanikirje` |
-| HR / esihenkilöt | Sopimukset ennen työn aloitusta, työaikakirjanpito, hyvinvointikysely, palautteen käsittely | `tyosopimusmalli`, `keikkasopimusmalli`, `tyoaikakirjanpito`, `hyvinvointikysely` |
-| Tuotantopäällikkö | Sesonkiresursointi, vuorolistat, turvallisuusvastuu tapahtumittain | `riskienarviointi`, `helleohje`, `tyoaikakirjanpito` |
+| HR / esihenkilöt | Sopimukset ennen työn aloitusta, työaikakirjanpito, hyvinvointikysely, palautteen ja häirintäilmoitusten käsittely | `tyosopimusmalli`, `keikkasopimusmalli`, `tyoaikakirjanpito`, `hyvinvointikysely`, `hairintaohje` |
+| Tuotantopäällikkö | Sesonkiresursointi, vuorolistat, matkat ja kiertueet, turvallisuusvastuu ja häirintäasioiden yhteyshenkilö tapahtumittain | `riskienarviointi`, `helleohje`, `tyoaikakirjanpito` |
 | Talous | Lisien laskenta, palkkakartoitukset, talkoovakuutukset ja verokohtelu | `talkooselvitys`, palkkalaskelmat |
 | Työturvallisuusvastuuhenkilö | Riskienarvioinnit, olosuhdeohjeet, havaintolokit | `riskienarviointi`, `helleohje` |
 
@@ -71,12 +77,14 @@ Jos organisaatiossa on 1–5 vakituista ihmistä eikä erillistä HR:ää tai ta
 | Tarve | Työkalu |
 | --- | --- |
 | Uusi työntekijä tai keikkalainen | `tyosopimusmalli` / `keikkasopimusmalli` + `perehdytysviesti` |
-| Freelancer omalla Y-tunnuksella (tavoitetaso) | `toimeksiantosopimusmalli` + `perehdytysviesti` |
+| Freelancer omalla Y-tunnuksella | `toimeksiantosopimusmalli` + `perehdytysviesti` |
+| Häirintä- tai syrjintäilmoitus | `hairintaohje` |
+| Kiertue tai matkaa vaativa keikka | `riskienarviointi` (matkaosio) + `keikkavahvistus-liite` |
 | Uusi alihankintasopimus | `alihankintaliite` + `kumppanikirje` |
 | Keikkavahvistus lähetetään | `keikkavahvistus-liite` |
 | Tekijä kysyy oikeuksiaan | `oikeusheet` |
 | Kausi alkaa | `riskienarviointi` + `helleohje` + resursointisuunnitelma |
-| Vuosi vaihtuu | Sivun vuosiraportti + hyvinvointikyselyn aikataulutus |
+| Vuosi vaihtuu | `vuosiraporttipohja` + sivun vuosiraportti + hyvinvointikyselyn aikataulutus |
 
 ## Itsearviointi ja seuranta
 

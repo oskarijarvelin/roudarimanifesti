@@ -10,11 +10,13 @@ Tervetuloa tekemään [tapahtuma / tuotanto] kanssamme! Tässä lyhyesti, miten 
 
 **Sopimus:** Liitteenä on kirjallinen työsopimus / keikkasopimus ([sopimusmallin nimi]). Pyydämme allekirjoittamaan ja palauttamaan sen **ennen ensimmäistä työvuoroa** — aloitamme työn vasta, kun sopimus on kunnossa. Siitä ilmenevät tehtäväsi, palkkasi, työaikasi ja osapuolet.
 
-**Palkka ja lisät:** Palkka on [summa / peruste]. Ilta-, yö-, sunnuntai- ja ylityölisät maksetaan [TES:n nimi] mukaisesti myös keikka- ja määräaikaissopimuksilla. Palkka maksetaan [palkkapäivä].
+**Palkka ja lisät:** Palkka on [summa / peruste]. Ylityö- ja sunnuntaityökorvaukset maksetaan työaikalain mukaan ja ilta- ja yölisät [noudatettavan TES:n nimi tai omat lisäehdot, linkki] mukaisesti myös keikka- ja määräaikaissopimuksilla. Palkka maksetaan [palkkapäivä].
 
 **Työaika ja lepo:** Työaikasi kirjataan työaikakirjanpitoon. Vuorokausilepo on vähintään 11 tuntia ja viikkolepo vähintään 35 tuntia — myös ruuhkissa. Ylityötä tehdään vain suostumuksellasi ja se maksetaan.
 
 **Turvallisuus:** Saat tuotannon turvallisuusohjeen ja riskienarvioinnin yhteenvedon. Tauot, vesi ja olosuhteet ovat järjestettyjä — kerro heti, jos jotain puuttuu.
+
+**Häirintä ja syrjintä:** Meillä ei hyväksytä häirintää eikä syrjintää, tuli se työyhteisöstä, esiintyjiltä tai yleisöstä. Liitteenä on häirintäohje, josta näet, miten asiasta ilmoitetaan. Paikan päällä voit kääntyä [yhteyshenkilön nimi ja puhelin] puoleen.
 
 **Palautetapa:** Jos jokin mietityttää milloin tahansa, voit tuoda sen esiin suoraan minulle tai anonyymisti: [palautekanavan linkki]. Palautteesta ei seuraa mitään kielteisiä seurauksia keikkaselvityksissä tai työtarjonnassa.
 

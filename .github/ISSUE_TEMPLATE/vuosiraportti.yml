@@ -21,15 +21,15 @@ body:
   - type: input
     id: link
     attributes:
-      label: Linkki vuosiraporttiin
-      description: "Suora linkki raporttiin organisaatiosi verkkosivuilla (esim. roudarimanifesti- tai vastuullisuussivulla). Vaihtoehtoisesti manifestisivun jakolinkki (#tila=...). Huom: jakolinkki sisältää tehtäviin kirjatut vastuuhenkilöiden nimet, ja tämä issue on julkinen."
+      label: Linkki vuositiivistelmään
+      description: "Suora linkki julkiseen vuositiivistelmään, jossa on ydinmittarit (pohja: templates/vuosiraporttipohja.pdf). Linkki raporttiin organisaatiosi verkkosivuilla (esim. roudarimanifesti- tai vastuullisuussivulla). Vaihtoehtoisesti manifestisivun jakolinkki (#tila=...). Huom: jakolinkki sisältää tehtäviin kirjatut vastuuhenkilöiden nimet, ja tämä issue on julkinen."
     validations:
       required: true
   - type: textarea
     id: summary
     attributes:
       label: Keskeiset havainnot (vapaaehtoinen)
-      description: "Lyhyt yhteenveto: mikä toteutui hyvin, mikä jäi kehitykseen ensi vuodelle."
+      description: "Lyhyt yhteenveto: mikä toteutui hyvin, mikä jäi kehitykseen ensi vuodelle. Voit liittää myös ydinmittarit tähän."
     validations:
       required: false
   - type: checkboxes

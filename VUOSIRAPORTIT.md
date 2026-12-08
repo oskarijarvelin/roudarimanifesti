@@ -1,6 +1,6 @@
 # Vuosiraportit
 
-Organisaatioiden Roudarimanifestin toteutumista koskevat vuosiraportit (Liittyminen ja seuranta, kohta 3: edistymisestä raportoidaan vuosittain, vähintään sisäisesti ja mielellään julkisesti).
+Organisaatioiden Roudarimanifestin toteutumista koskevat vuosiraportit (Liittyminen ja seuranta, kohta 3: versiosta 2.0 alkaen jokainen allekirjoittaja julkaisee vuosittain tiivistelmän ydinmittareineen).
 
 | Toimija | Vuosi | Linkki raporttiin | Keskeiset havainnot |
 | --- | --- | --- | --- |

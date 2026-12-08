@@ -21,7 +21,19 @@
  */
 window.MANIFEST_DATA = {
   version: 3,
-  manifestVersion: "1.1",
+  manifestVersion: "2.0",
+  /* Ydinmittarit, jotka jokainen allekirjoittaja raportoi julkisessa
+     vuositiivistelmässä (roudarimanifesti.md, Liittyminen ja seuranta). */
+  coreMetrics: [
+    "Kirjallisen työsopimuksen tai toimeksiannon kattavuus ennen työn alkua (% työsuhteista ja toimeksiannoista)",
+    "Lepoaikapoikkeamat (11 h vuorokausilepo, 35 h viikkolepo): määrä ja toimenpiteet",
+    "Ylityötunnit ja dokumentoidun ylityösuostumuksen kattavuus (%)",
+    "Työhyvinvointiseuranta: vastausaktiivisuus ja edellisen kauden toimenpiteiden toteuma",
+    "Palautteet ja häirintäilmoitukset: määrä, käsittelyaika ja toimenpiteet",
+    "Työtapaturmat ja läheltä piti -tilanteet: määrä ja korjaavat toimet",
+    "Talkootyö: talkoolaisten määrä ja mahdolliset talkootunnit ydinrooleissa",
+    "Freelancereiden laskujen maksuaika (keskimäärin ja pisin, päivinä)"
+  ],
   commitments: [
     {
       id: "sopimukset",
@@ -30,7 +42,7 @@ window.MANIFEST_DATA = {
       metrics: [
         { label: "Kirjallisen sopimuksen kattavuus", target: "100 % työsuhteista, myös yksittäisistä keikoista" },
         { label: "Sopimuksen ajoitus", target: "Sopimus allekirjoitettu ennen ensimmäistä työvuoroa" },
-        { label: "Suullisesti sovittuja työsuhteita", target: "0 kpl / kausi" }
+        { label: "Ilman kirjallista sopimusta alkaneet työsuhteet", target: "Määrä raportoidaan, ja jokaisesta kirjataan korjaava toimi" }
       ],
       tasks: [
         {
@@ -90,7 +102,8 @@ window.MANIFEST_DATA = {
       metrics: [
         { label: "Palkkakartoituksen tekeminen (tavoitetaso)", target: "Tehty vähintään joka toinen vuosi" },
         { label: "Palkkataso vertailussa", target: "Vähintään alan palkkasuosituksen (esim. Temen suositukset) mukainen" },
-        { label: "Lisäkorvausten virheiden osuus palkkalaskelmissa", target: "0 virhettä tarkastusjakson aikana" }
+        { label: "Lisäkorvausten virheet palkkalaskelmissa", target: "Määrä raportoidaan; virheet oikaistaan takautuvasti" },
+        { label: "Noudatettava TES tai omat lisäehdot", target: "Kerrottu julkisesti (sitoumus 9)" }
       ],
       tasks: [
         {
@@ -104,7 +117,7 @@ window.MANIFEST_DATA = {
         },
         {
           id: "palkka-lisien-laskenta",
-          label: "Varmistetaan ilta-, yö-, sunnuntai- ja ylityölisien laskenta myös keikka- ja määräaikaissopimuksilla",
+          label: "Varmistetaan sunnuntai- ja ylityökorvausten sekä TES:n lisien laskenta myös keikka- ja määräaikaissopimuksilla",
           level: "base",
           outcome: "Palkanlaskenta laskee lisät oikein myös keikka- ja määräaikaissopimuksille; laskenta testattu esimerkeillä.",
           evidence: "Palkkalaskelmaesimerkit eri sopimustyypeillä + lisien laskennan tarkastuspöytäkirja.",
@@ -128,6 +141,15 @@ window.MANIFEST_DATA = {
           evidence: "Julkaistu dokumentti, jonka jokainen työntekijä löytää.",
           owner: "Johto",
           cadence: "Kertaluontoinen, päivitetään kartoitusten yhteydessä"
+        },
+        {
+          id: "palkka-lisat-ilman-tes",
+          label: "Ilman sitovaa TES:iä maksetaan ilta-, yö- ja muut lisät vähintään alan keskeisen TES:n tasolla",
+          level: "dev",
+          outcome: "Kirjattu lisäkäytäntö, jossa lisien taso on verrattu alan keskeiseen työehtosopimukseen ja on vähintään sen tasoinen.",
+          evidence: "Julkaistut lisäehdot ja vertailulaskelma TES:iin.",
+          owner: "Talous + johto",
+          cadence: "Vuosittain ja TES-muutosten yhteydessä"
         }
       ]
     },
@@ -136,10 +158,11 @@ window.MANIFEST_DATA = {
       title: "Työaika ja lepo kunnioitetaan",
       summary: "Venyminen ei ole jatkuvuuden ehto, ja ylityö perustuu aina suostumukseen.",
       metrics: [
-        { label: "Lepoaikarikkeet (11 h / vrk, 35 h / vko)", target: "0 kpl / kausi" },
+        { label: "Lepoaikapoikkeamat (11 h / vrk, 35 h / vko)", target: "Määrä, trendi ja toimenpiteet raportoidaan (ydinmittari)" },
         { label: "Dokumentoitu ylityösuostumus", target: "100 % ylityötunneista" },
         { label: "Työaikakirjanpidon kattavuus", target: "100 % henkilöstöstä ja keikkalaisista" },
-        { label: "Keskimääräinen työpäivän pituus ruuhkasesongissa", target: "Seurataan ja raportoidaan sisäisesti" }
+        { label: "Keskimääräinen työpäivän pituus ruuhkasesongissa", target: "Seurataan ja raportoidaan sisäisesti" },
+        { label: "Kiertue- ja matka-ajot", target: "Ajovuorot ja kuljettajien lepo suunniteltu etukäteen jokaisessa ajossa" }
       ],
       tasks: [
         {
@@ -156,7 +179,7 @@ window.MANIFEST_DATA = {
           label: "Varmistetaan työaikakirjanpito myös keikkalaisille ja raksavuoroille",
           level: "base",
           outcome: "Työaikakirjanpito, joka kattaa kaikki, myös keikkalaiset; lepoaikarikkeet näkyvät siitä suoraan.",
-          evidence: "Kirjanpito + kausiraportti lepoaikarikkeistä (tavoite: 0).",
+          evidence: "Kirjanpito + kausiraportti lepoaikapoikkeamista ja niille tehdyistä toimenpiteistä.",
           owner: "HR / esihenkilöt",
           cadence: "Jatkuva, kausiraportti kauden päätteeksi",
           template: "templates/tyoaikakirjanpito.pdf"
@@ -178,22 +201,41 @@ window.MANIFEST_DATA = {
           evidence: "Listojen julkaisupäivämäärät seurattuna koko kauden ajan.",
           owner: "Esihenkilöt",
           cadence: "Koko kauden ajan"
+        },
+        {
+          id: "tyoaika-matkat",
+          label: "Suunnitellaan matkat ja kiertueet: ajovuorot, kuljettajien lepo, majoitus ja ruokailu",
+          level: "base",
+          outcome: "Matka- ja kiertuesuunnitelma, jossa ajovuorot, kuljettajat ja tauot on sovittu ja kukaan ei aja pitkän vuoron tai purun jälkeen ilman riittävää lepoa. Yöpymistä vaativille keikoille majoitus ja ruokailu.",
+          evidence: "Matkasuunnitelmat tuotantokohtaisesti; riskienarvioinnin matkaosio täytetty.",
+          owner: "Tuotantopäällikkö",
+          cadence: "Jokainen kiertue ja matkaa vaativa tuotanto",
+          template: "templates/riskienarviointi.pdf"
+        },
+        {
+          id: "tyoaika-matka-aika",
+          label: "Korvataan matka-aika sovitusti myös silloin, kun se ei ole työaikaa",
+          level: "dev",
+          outcome: "Kirjattu matka-aikakäytäntö (esim. tuntikorvaus tai kiinteä matkapäiväraha), joka kerrotaan sopimuksessa.",
+          evidence: "Matka-aikakäytäntö sopimusmalleissa; maksetut matka-aikakorvaukset.",
+          owner: "Talous + tuotantopäällikkö",
+          cadence: "Kertaluontoinen, tarkistetaan vuosittain"
         }
       ]
     },
     {
       id: "talkoot",
       title: "Työ on työtä, talkoot ovat talkoita",
-      summary: "Kannattavassa toiminnassa ydinhenkilöstöä ei korvata palkattomalla työllä.",
+      summary: "Ydinrooleja ei hoideta talkoilla, kun toimija on yritys tai tapahtumassa maksetaan palkkaa muille.",
       metrics: [
-        { label: "Palkatonta työtä ydinrooleissa (näyttämö, turvallisuus, tuotanto)", target: "0 tuntia" },
+        { label: "Talkootyö ydinrooleissa (tuotanto, tekniikka, näyttämö, turvallisuus)", target: "Ei talkoita, kun toimija on yritys tai tapahtumassa maksetaan palkkaa muille; mahdolliset talkootunnit raportoidaan (ydinmittari)" },
         { label: "Talkoovakuutusten ja -ohjeiden kattavuus", target: "100 % talkoolaisista" },
         { label: "Talkootyön ehtojen, vastuiden ja verokohtelun selvitys", target: "Ajantasainen kirjallinen selvitys" }
       ],
       tasks: [
         {
           id: "talkoot-ydinroolit",
-          label: "Rajataan, mitä tehtäviä ei koskaan hoideta talkoilla tuottavassa toiminnassa",
+          label: "Rajataan ydinroolit, joita ei hoideta talkoilla, kun toimija on yritys tai tapahtumassa maksetaan palkkaa muille",
           level: "base",
           outcome: "Kirjallinen rajaus ydinrooleista (esim. näyttämö, turvallisuus, tuotanto), joita ei koskaan hoideta talkoilla.",
           evidence: "Rajaus dokumenttina ja viestitty talkoolaisille ja vastuuhenkilöille.",
@@ -288,7 +330,7 @@ window.MANIFEST_DATA = {
       metrics: [
         { label: "Vastausaika palautteeseen", target: "Enintään 14 päivää" },
         { label: "Palautekanava, jota voi käyttää nimettömästi", target: "Kyllä, kaikille tekijöille; pienessä organisaatiossa ulkopuolinen vastaanottaja tai luotettu kolmas osapuoli" },
-        { label: "Keikkaselvityksiin tai työtarjontaan liittyvät seuraukset palautteesta", target: "0 havaintoa" }
+        { label: "Ilmoitukset palautteen aiheuttamista vastatoimista (keikkaselvitykset, työtarjonta)", target: "Jokainen selvitetään, ja tulos raportoidaan" }
       ],
       tasks: [
         {
@@ -336,7 +378,8 @@ window.MANIFEST_DATA = {
       metrics: [
         { label: "Riskienarviointien kattavuus tapahtumia kohden", target: "100 % tuotannoista" },
         { label: "Työtapaturmat ja läheltä piti -tilanteet", target: "Seuranta ja selvitys jokaisesta" },
-        { label: "Perusolosuhteet (vesi, wc, tauko- ja lämpöolosuhteet)", target: "Toteutuu kaikissa tuotannoissa" }
+        { label: "Perusolosuhteet (vesi, wc, tauko- ja lämpöolosuhteet)", target: "Toteutuu kaikissa tuotannoissa" },
+        { label: "Alan erityisriskit (melu, nostot, korkealla työskentely, yötyö)", target: "Käsitelty jokaisessa riskienarvioinnissa" }
       ],
       tasks: [
         {
@@ -369,6 +412,16 @@ window.MANIFEST_DATA = {
           cadence: "Joka tapahtuma"
         },
         {
+          id: "turvallisuus-erityisriskit",
+          label: "Käsitellään riskienarvioinnissa alan erityisriskit: melu, nostot ja kuormat, korkealla työskentely ja riggaus, yötyö",
+          level: "base",
+          outcome: "Riskienarviointi, jossa erityisriskeille on hallintatoimet: kuulonsuojaimet ja melualueet, nostoapu, pätevät riggarit ja putoamissuojaus sekä yötyön tauotus ja palautuminen.",
+          evidence: "Täytetyt riskienarvioinnit erityisriskiosioineen.",
+          owner: "Työturvallisuusvastuuhenkilö",
+          cadence: "Jokainen tuotanto",
+          template: "templates/riskienarviointi.pdf"
+        },
+        {
           id: "turvallisuus-psykososiaalinen",
           label: "Arvioidaan psykososiaalista kuormitusta osana hyvinvointiseurantaa",
           level: "dev",
@@ -385,7 +438,8 @@ window.MANIFEST_DATA = {
       summary: "Hintakilpailua ei ajeta työntekijöiden ehdoilla.",
       metrics: [
         { label: "Alihankkijoille viestitetyt työehtoperiaatteet", target: "100 % uusista sopimuksista" },
-        { label: "Hankinnoissa työehdoille asetetut vähimmäisvaatimukset", target: "Kirjattu hankintakriteereihin" }
+        { label: "Hankinnoissa työehdoille asetetut vähimmäisvaatimukset", target: "Kirjattu hankintakriteereihin" },
+        { label: "Hankinnat sitoutuneilta kumppaneilta (tavoitetaso)", target: "Osuus hankinnoista (%) raportoidaan vuosittain" }
       ],
       tasks: [
         {
@@ -409,7 +463,7 @@ window.MANIFEST_DATA = {
         },
         {
           id: "ketju-hankintakriteerit",
-          label: "Suositaan hankinnoissa sitoutuneita toimijoita ja vältetään vain hintaa painottavia kilpailutuksia",
+          label: "Kirjataan työehdoille painoarvo hankintakriteereihin ja raportoidaan sitoutuneiden kumppanien osuus hankinnoista",
           level: "dev",
           outcome: "Hankintakriteerit päivitetty: työehtoperiaatteet painoarvoltaan vähintään yhtä tärkeitä kuin hinta.",
           evidence: "Päivitetty hankintaohje; kilpailutusasiakirjat.",
@@ -421,17 +475,17 @@ window.MANIFEST_DATA = {
     {
       id: "pelisaannot",
       title: "Pelisäännöt julki",
-      summary: "Toimija kertoo avoimesti, millä ehdoilla se työllistää.",
+      summary: "Noudatettava TES tai omat ehdot ja vuosittainen tiivistelmä julkisesti.",
       metrics: [
-        { label: "Julkinen selvitys sovellettavista työehdoista (TES, sopimuskäytännöt)", target: "Julkaistu ja ajantasainen" },
-        { label: "Vuosiselvitys manifestin toteutumisesta", target: "Julkaistu vähintään sisäisesti" }
+        { label: "Julkinen selvitys noudatettavasta TES:stä tai omista palkka- ja lisäehdoista", target: "Julkaistu ja ajantasainen" },
+        { label: "Julkinen vuositiivistelmä ydinmittareineen", target: "Julkaistu vuosittain ja ilmoitettu ylläpitäjälle" }
       ],
       tasks: [
         {
           id: "pelisaannot-tyoehdot-julki",
-          label: "Julkaistaan työntekijäohje tai sivusto, jossa kerrotaan sovellettavat työehdot ja korvausperiaatteet",
+          label: "Kerrotaan julkisesti, mitä TES:iä noudatetaan, tai omat palkka- ja lisäehdot, jos sitovaa TES:iä ei ole",
           level: "base",
-          outcome: "Julkinen ohje tai sivu: sovellettava TES, sopimuskäytännöt ja korvausperiaatteet.",
+          outcome: "Julkinen ohje tai sivu: noudatettava TES (tai omat palkka- ja lisäehdot), sopimuskäytännöt ja korvausperiaatteet.",
           evidence: "Julkaistu ohje, jonka päiväys ja vastuuhenkilö näkyvät.",
           owner: "Johto + HR",
           cadence: "Kertaluontoinen, päivitetään TES-muutosten yhteydessä"
@@ -447,26 +501,47 @@ window.MANIFEST_DATA = {
         },
         {
           id: "pelisaannot-vuosiraportti",
-          label: "Julkaistaan vuosittainen edistymisraportti manifestin toteutumisesta",
-          level: "dev",
-          outcome: "Vuosiraportti, joka kokoaa toteutuneet tehtävät, mittarit ja seuraavan vuoden toimenpiteet.",
-          evidence: "Julkaistu raportti (vähintään sisäisesti); pohja sivun vuosiraportti-työkalusta.",
+          label: "Julkaistaan vuosittain tiivistelmä manifestin toteutumisesta ydinmittareineen",
+          level: "base",
+          outcome: "Julkinen vuositiivistelmä: ydinmittarit (määrä, muutos ja toimenpiteet), toteutuneet tehtävät ja seuraavan vuoden tavoitteet.",
+          evidence: "Tiivistelmä organisaation verkkosivuilla ja linkki ilmoitettu ylläpitäjälle.",
           owner: "Manifestin vastuuhenkilö",
-          cadence: "Vuosittain"
+          cadence: "Vuosittain",
+          template: "templates/vuosiraporttipohja.pdf"
         }
       ]
     },
     {
       id: "freelancerit",
       title: "Reilut ehdot myös freelancereille",
-      summary: "Toimeksiannot kirjallisesti, laskut 14 päivässä, ei näennäisyrittäjyyttä.",
+      summary: "Ehdot kirjallisesti ennen työtä, ei näennäisyrittäjyyttä; tavoitetasolla laskut 14 päivässä.",
       metrics: [
-        { label: "Kirjallisen toimeksiantosopimuksen kattavuus", target: "100 % toimeksiannoista, sopimus ennen työn alkua" },
-        { label: "Freelancereiden laskujen maksuaika", target: "Enintään 14 päivää; myöhästyneet laskut seurataan" },
-        { label: "Peruutusehdot sovittu", target: "100 % toimeksiannoista" },
+        { label: "Toimeksiannon keskeiset ehdot kirjallisesti ennen työn alkua", target: "100 % toimeksiannoista" },
+        { label: "Freelancereiden laskujen maksuaika", target: "Keskimäärin ja pisin raportoidaan (ydinmittari); tavoitetasolla enintään 14 päivää" },
+        { label: "Peruutusehdot sovittu (tavoitetaso)", target: "100 % toimeksiannoista" },
         { label: "Toistuvien toimeksiantojen työsuhdearvio", target: "Tehty vuosittain jokaiselle toistuvalle tekijälle" }
       ],
       tasks: [
+        {
+          id: "freelancerit-ehdot-kirjallisesti",
+          label: "Vahvistetaan toimeksiannon keskeiset ehdot kirjallisesti ennen työn alkua",
+          level: "base",
+          outcome: "Jokaisesta toimeksiannosta kirjallinen vahvistus (sopimus, tilausvahvistus tai sähköposti): tehtävä, palkkio, aikataulu ja maksuaika.",
+          evidence: "Arkistoidut vahvistukset, jotka on päivätty ennen työn alkua.",
+          owner: "Tuotantopäällikkö",
+          cadence: "Jokainen toimeksianto",
+          template: "templates/toimeksiantosopimusmalli.pdf"
+        },
+        {
+          id: "freelancerit-turvallisuusperehdytys",
+          label: "Annetaan freelancereille sama turvallisuusperehdytys kuin työntekijöille",
+          level: "base",
+          outcome: "Freelancerit saavat tuotannon turvallisuusohjeen, riskienarvion ja häirintäohjeen ennen työn alkua.",
+          evidence: "Perehdytysviestit, joiden vastaanottajina ovat myös freelancerit.",
+          owner: "Tuotantopäällikkö",
+          cadence: "Jokainen tuotanto",
+          template: "templates/perehdytysviesti.pdf"
+        },
         {
           id: "freelancerit-toimeksiantosopimus",
           label: "Otetaan käyttöön kirjallinen toimeksiantosopimus freelancereille",
@@ -499,7 +574,7 @@ window.MANIFEST_DATA = {
         {
           id: "freelancerit-tyosuhdearvio",
           label: "Arvioidaan toistuvat toimeksiannot työsuhteen tunnusmerkkien näkökulmasta",
-          level: "dev",
+          level: "base",
           outcome: "Vuosittainen arvio: tehdäänkö toistuvaa työtä tilaajan johdon ja valvonnan alaisena niin, että se pitäisi muuttaa työsuhteeksi.",
           evidence: "Arviomuistio ja tehdyt päätökset (esim. työsuhteeseen siirretyt tekijät).",
           owner: "Johto + HR",
@@ -507,13 +582,82 @@ window.MANIFEST_DATA = {
         },
         {
           id: "freelancerit-olosuhteet",
-          label: "Ulotetaan lepoaika-, turvallisuus- ja perehdytyskäytännöt freelancereihin",
+          label: "Ulotetaan lepoaikasuunnittelu freelancereihin",
           level: "dev",
-          outcome: "Freelancerit saavat saman perehdytyksen, turvallisuusohjeet ja lepoaikasuunnittelun kuin työntekijät.",
-          evidence: "Perehdytysviestit ja vuorosuunnitelmat, joissa freelancerit ovat mukana.",
+          outcome: "Freelancereiden vuorot suunnitellaan samoin lepoaikaperiaattein (11 h / 35 h) kuin työntekijöiden.",
+          evidence: "Vuorosuunnitelmat, joissa freelancerit ovat mukana.",
           owner: "Tuotantopäällikkö",
-          cadence: "Jokainen tuotanto",
+          cadence: "Jokainen tuotanto"
+        }
+      ]
+    },
+    {
+      id: "yhdenvertaisuus",
+      title: "Ei häirintää eikä syrjintää",
+      summary: "Kirjallinen ohje, nimetty yhteyshenkilö ja ilmoitusten käsittely ilman vastatoimia.",
+      metrics: [
+        { label: "Kirjallinen häirintä- ja yhdenvertaisuusohje", target: "Käytössä ja käyty läpi perehdytyksessä kaikkien tekijöiden kanssa" },
+        { label: "Nimetty yhteyshenkilö paikan päällä", target: "Jokaisessa tapahtumassa" },
+        { label: "Ilmoitusten käsittelyn aloitus", target: "Viipymättä, viimeistään 7 päivän kuluessa" },
+        { label: "Häirintäilmoitukset ja toimenpiteet", target: "Määrä, käsittelyaika ja toimenpiteet raportoidaan (ydinmittari)" }
+      ],
+      tasks: [
+        {
+          id: "yhdenvertaisuus-ohje",
+          label: "Laaditaan kirjallinen häirintä- ja yhdenvertaisuusohje ilmoitus- ja käsittelyprosesseineen",
+          level: "base",
+          outcome: "Ohje: mikä on häirintää ja syrjintää, miten ilmoitetaan (myös nimettömästi), kuka käsittelee, missä ajassa ja miten ilmoittajaa suojellaan.",
+          evidence: "Vahvistettu ohje, jonka päiväys ja vastuuhenkilö näkyvät.",
+          owner: "Johto + HR",
+          cadence: "Kertaluontoinen, tarkistetaan vuosittain",
+          template: "templates/hairintaohje.pdf"
+        },
+        {
+          id: "yhdenvertaisuus-perehdytys",
+          label: "Käydään ohje läpi perehdytyksessä työntekijöiden, freelancereiden ja talkoolaisten kanssa",
+          level: "base",
+          outcome: "Jokainen tekijä tietää, miten häirinnästä ilmoitetaan ja kenen puoleen kääntyä.",
+          evidence: "Perehdytysviesti, jossa ohje on liitteenä.",
+          owner: "HR / esihenkilöt",
+          cadence: "Jokainen uusi tekijä",
           template: "templates/perehdytysviesti.pdf"
+        },
+        {
+          id: "yhdenvertaisuus-yhteyshenkilo",
+          label: "Nimetään jokaiseen tapahtumaan yhteyshenkilö, jonka puoleen voi kääntyä paikan päällä",
+          level: "base",
+          outcome: "Nimetty ja tunnistettava yhteyshenkilö, joka on tekijöiden tiedossa ja tavoitettavissa koko tapahtuman ajan, myös yleisön tai esiintyjien aiheuttamissa tilanteissa.",
+          evidence: "Yhteyshenkilö merkitty tuotantosuunnitelmaan ja perehdytysviestiin.",
+          owner: "Tuotantopäällikkö",
+          cadence: "Jokainen tapahtuma",
+          template: "templates/riskienarviointi.pdf"
+        },
+        {
+          id: "yhdenvertaisuus-suunnitelmat",
+          label: "Laaditaan lakisääteiset yhdenvertaisuus- ja tasa-arvosuunnitelmat, kun henkilöstöä on vähintään 30",
+          level: "base",
+          outcome: "Ajantasaiset suunnitelmat, joissa on arvioitu rekrytointi, palkkaus ja tehtävien jako. Pienemmät toimijat kirjaavat yhdenvertaisuuden periaatteet ohjeeseen.",
+          evidence: "Suunnitelmat tai ohjeen yhdenvertaisuusosio.",
+          owner: "Johto + HR",
+          cadence: "Vähintään joka toinen vuosi"
+        },
+        {
+          id: "yhdenvertaisuus-koulutus",
+          label: "Koulutetaan esihenkilöt ja tuotantovastaavat häirintätilanteiden käsittelyyn",
+          level: "dev",
+          outcome: "Esihenkilöt tunnistavat häirinnän, osaavat ottaa ilmoituksen vastaan ja käsitellä sen ohjeen mukaisesti.",
+          evidence: "Koulutukseen osallistuneet listattuna.",
+          owner: "HR",
+          cadence: "Vuosittain ja uusille esihenkilöille"
+        },
+        {
+          id: "yhdenvertaisuus-ulkoinen-kanava",
+          label: "Tarjotaan ulkopuolinen ilmoituskanava häirintäilmoituksille",
+          level: "dev",
+          outcome: "Ilmoituksen voi tehdä organisaation ulkopuoliselle, luotetulle vastaanottajalle, joka välittää sen eteenpäin ilmoittajan suostumuksella.",
+          evidence: "Kanavan tiedot ohjeessa ja oikeusheetissä.",
+          owner: "Johto",
+          cadence: "Kertaluontoinen, tarkistetaan vuosittain"
         }
       ]
     }

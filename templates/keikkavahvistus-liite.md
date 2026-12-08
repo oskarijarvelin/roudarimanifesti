@@ -14,7 +14,8 @@
 - **Tauot ja vesi:** [tauotus, vesipisteiden sijainti]
 - **Säävarusteet:** [mitä kannattaa tuoda; ohje säätilanteen mukaan]
 - **Perehdytys:** [kuka opastaa, missä ja milloin]
-- **Yhteyshenkilö paikan päällä:** [nimi, puhelin]
+- **Yhteyshenkilö paikan päällä:** [nimi, puhelin]; häirintä- ja turvallisuusasioissa myös [nimi, puhelin]
+- **Matkat:** [kuka ajaa ja milloin, lepo ennen ajoa]; majoitus ja ruokailu, jos keikka vaatii yöpymistä: [tiedot]
 
 ## Muista
 

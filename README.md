@@ -4,14 +4,14 @@
 
 Sitoumusdokumentti, johon tapahtuma-alan toimijat, festivaalit, tuotannot ja agentuurit voivat sitoutua osoittaakseen parantavansa alan työoloja ja seuraavansa vähintään työhyvinvointiin liittyviä asioita.
 
-Nykyinen versio on **1.1** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnistaa kaksi tasoa:
+Nykyinen versio on **2.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Jokainen sitoumus koskee kaikkia allekirjoittajia, ja jokaisessa on kaksi tasoa:
 
-- **Perustaso (kaikille allekirjoittajille):** kirjalliset työsopimukset, lainmukaiset korvaukset ja lisät, lepoajat sekä työhyvinvoinnin vuosittainen seuranta.
-- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, sitoumusten edellyttäminen koko alihankintaketjulta ja reilut ehdot freelancereille (sitoumus 10).
+- **Perustaso (kaikille allekirjoittajille):** lain ja noudatettavan työehtosopimuksen noudattaminen todennettavasti ja avoimesti: kirjalliset työsopimukset ja toimeksiannot, lainmukaiset korvaukset, lepoajat, häirinnän ehkäisy, työhyvinvoinnin vuosittainen seuranta ja julkinen vuositiivistelmä ydinmittareineen.
+- **Tavoitetaso:** se, mikä menee lain ja työehtosopimusten yli, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, lisät alan TES:n tasolla ilman sitovaa TES:iä, sitoumusten edellyttäminen koko alihankintaketjulta ja täydet toimeksiantosopimukset freelancereille.
 
 ## Sisältö
 
-- `roudarimanifesti.md` – manifestin teksti: kymmenen sitoumusta (1–9 kaikille, 10 tavoitetasoa), perustaso ja tavoitetaso, liittymismalli
+- `roudarimanifesti.md` – manifestin teksti: 11 sitoumusta, perustaso ja tavoitetaso, liittymismalli ja yhteiset ydinmittarit
 - `HALLINTO.md` – omistajuus, ohjausryhmä, muutosprosessi, allekirjoitusten vahvistus ja ilmoitukset laiminlyönneistä
 - `TIETOSUOJA.md` – tietosuojaseloste
 - `CHANGELOG.md` – manifestin versiot ja muutokset
@@ -22,7 +22,7 @@ Nykyinen versio on **1.1** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnist
 - `templates/` – valmiit työkalut yrityksille PDF-muodossa (ensisijainen jaettava versio) ja markdownina (lähde):
   - `toimijan-kasikirja` – käyttöönotto 90 päivässä, vuosikello ja roolikohtaiset vastuut
   - `tyokalupakki` – käsikirja + kaikki pohjat yhdessä PDF:ssä (kansilehti ja sisällys)
-  - työskentelyn pohjat: sopimusmallit (työ-, keikka- ja toimeksiantosopimus), työaikakirjanpito, talkooselvitys, hyvinvointikysely, helleohje, riskienarviointi, alihankintaliite
+  - työskentelyn pohjat: sopimusmallit (työ-, keikka- ja toimeksiantosopimus), työaikakirjanpito, talkooselvitys, hyvinvointikysely, häirintä- ja yhdenvertaisuusohje, helleohje, riskienarviointi, alihankintaliite, vuositiivistelmän pohja
   - viestinnän pohjat: perehdytysviesti, keikkavahvistuksen liite, kumppanikirje, tekijöiden oikeusheet
 - `scripts/validate_signatories.py` – tarkistaa `ALLEKIRJOITTANEET.md`-taulukon muodon (ajetaan myös CI:ssä)
 - `scripts/generate_pdfs.py` – generoi PDF-pohjat markdown-lähteistä (`pip install fpdf2 && python3 scripts/generate_pdfs.py`)

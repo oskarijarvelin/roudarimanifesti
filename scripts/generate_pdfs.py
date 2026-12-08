@@ -79,8 +79,10 @@ def fillable(s: str) -> str:
 
 
 def strip_md(s: str) -> str:
-    """Poistaa inline-koodimerkit; **bold** jää fpdf2-markdownille."""
+    """Poistaa inline-koodimerkit ja muuntaa *kursiivin* fpdf2-markdownin
+    muotoon __kursiivi__; **bold** jää fpdf2-markdownille sellaisenaan."""
     s = re.sub(r"`(.+?)`", r"\1", s)
+    s = re.sub(r"(?<![*\w])\*(?![*\s])([^*\n]+?)(?<![*\s])\*(?![*\w])", r"__\1__", s)
     return s
 
 
@@ -339,6 +341,7 @@ def render(md_path: Path, out_path: Path) -> None:
                 pdf.set_x(x0)
                 pdf.set_font("helvetica", "B", 9.3)
                 pdf.cell(5, 5, "-")
+                pdf.set_font("helvetica", "", 9.3)
                 pdf.set_text_color(*TEXT)
                 pdf.set_x(x0 + 5)
             pdf.multi_cell(0, 5, text, new_x="LMARGIN", new_y="NEXT", markdown=True)

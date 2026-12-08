@@ -130,18 +130,18 @@ Tavoite: manifestilla on taustatuki, ja työnantaja voi allekirjoittaa sen luott
 - [x] **Tietosuoja:** tietosuojaseloste, vastuuhenkilön nimen sijaan rooli tai yleinen yhteysosoite julkisella listalla, logot repoon omiksi tiedostoiksi. *Tehty v1.1: [TIETOSUOJA.md](TIETOSUOJA.md), listalla vain rooli, `logot/`-kansio.*
 - [ ] **3–5 pilottitoimijaa** käyvät käyttöönottopolun läpi. Kokemukset kirjataan ja ensimmäiset allekirjoitukset julkaistaan yhdessä.
 
-### Vaihe 2: Manifestin sisältö, versio 1.1 tai 2.0 (rinnakkain vaiheen 1 kanssa)
+### Vaihe 2: Manifestin sisältö ✅ julkaistu versiona 2.0 2026-12-08
 
 Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi todentaa.
 
 - [x] **Uusi sitoumus freelancereista ja toimeksiannoista:** kirjallinen toimeksiantosopimus, maksuaika enintään 14 päivää, peruutuskorvaukset, ei näennäisyrittäjyyttä. Mukaan oma toimeksiantosopimusmalli. *Tehty v1.1 tavoitetason sitoumuksena 10, mukana toimeksiantosopimusmalli.*
-- [ ] **Lisät ilman TES:iä:** manifestin oma vähimmäistaso tai velvoite nimetä sovellettava TES julkisesti (liittyy sitoumukseen 9).
-- [ ] **Häirintä ja yhdenvertaisuus** omaksi kohdakseen tai sitoumuksen 7 alle: ohje, ilmoituskanava, käsittelyprosessi.
-- [ ] **Matkat ja kiertue:** matka-aika, ajoturvallisuus lepoajan jälkeen, majoitus ja ruokailu.
-- [ ] **Alan erityisriskit** riskienarviointipohjaan: kuulo, nostot, korkealla työskentely, yötyö.
-- [ ] Porsaanreiät tiukemmiksi: "kannattavassa toiminnassa" täsmennetään, "suosii" muutetaan mitattavaksi (esim. % hankinnoista), julkinen vuosiraportti on **perustasoa** vähintään tiivistelmänä.
-- [ ] **Perustaso = laki todennettavasti** sanotaan johdannossa ääneen. Tavoitetaso on se, mikä menee lain yli.
-- [ ] **Mittarit uudistetaan:** nollatavoitteiden sijaan määrä, trendi ja toimenpiteet. Yhteinen 5–8 mittarin ydinjoukko, jonka jokainen raportoi, jotta raportit ovat vertailukelpoisia.
+- [x] **Lisät ilman TES:iä:** manifestin oma vähimmäistaso tai velvoite nimetä sovellettava TES julkisesti (liittyy sitoumukseen 9). *v2.0: TES tai omat ehdot julkisesti perustasolla, alan TES:n taso tavoitetasolla.*
+- [x] **Häirintä ja yhdenvertaisuus** omaksi kohdakseen tai sitoumuksen 7 alle: ohje, ilmoituskanava, käsittelyprosessi. *v2.0: sitoumus 11 ja häirintäohje.*
+- [x] **Matkat ja kiertue:** matka-aika, ajoturvallisuus lepoajan jälkeen, majoitus ja ruokailu. *v2.0: sitoumus 3 ja riskienarvioinnin matkaosio.*
+- [x] **Alan erityisriskit** riskienarviointipohjaan: kuulo, nostot, korkealla työskentely, yötyö. *v2.0: sitoumus 7 ja riskienarviointi.*
+- [x] Porsaanreiät tiukemmiksi: "kannattavassa toiminnassa" täsmennetään, "suosii" muutetaan mitattavaksi (esim. % hankinnoista), julkinen vuosiraportti on **perustasoa** vähintään tiivistelmänä.
+- [x] **Perustaso = laki todennettavasti** sanotaan johdannossa ääneen. Tavoitetaso on se, mikä menee lain yli.
+- [x] **Mittarit uudistetaan:** nollatavoitteiden sijaan määrä, trendi ja toimenpiteet. Yhteinen 5–8 mittarin ydinjoukko, jonka jokainen raportoi, jotta raportit ovat vertailukelpoisia.
 - [x] **Oikeusheetiin** ulkoiset avun kanavat (työsuojeluviranomainen, liitto, luottamusmies) ja ero sen välillä, mitä laki takaa ja mihin organisaatio on sitoutunut. *Tehty vaiheessa 3.*
 
 ### Vaihe 3: Työkalut ja tekninen laatu (2–4 kuukautta)
@@ -180,5 +180,6 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 2. **Allekirjoituskanava:** GitHub-lomake ja sähköposti (oskari@roudaa.fi). Allekirjoitus vahvistetaan organisaation omasta osoitteesta.
 3. **Julkinen vastuuhenkilö:** listalla näytetään vain rooli. Nimi annetaan ylläpitäjälle sähköpostilla.
 4. **Freelancer-sitoumus:** lisätty suoraan versioon 1.1 tavoitetason sitoumuksena 10.
+5. **Versio 2.0** julkaistiin suoraan ilman lausuntoaikaa, koska allekirjoittajia ei vielä ollut. Linjaukset: noudatettava TES tai omat lisäehdot kerrotaan julkisesti (perustaso), häirintä ja syrjintä omana sitoumuksena 11, julkinen vuositiivistelmä ydinmittareineen on perustasoa.
 
 Rekisterinpitäjä tietosuojaselosteessa: Oskari Järvelin.

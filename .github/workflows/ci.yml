@@ -83,6 +83,8 @@ jobs:
               if (devOnly && hasBase) { console.error('Sitoumus ' + (i + 1) + ' on manifestissa tavoitetasoa, mutta datassa on perustason tehtäviä'); bad++; }
               if (!devOnly && !hasBase) { console.error('Sitoumus ' + (i + 1) + ' koskee kaikkia, mutta datassa ei ole perustason tehtäviä'); bad++; }
             });
+            const coreMd = ((md.split(/^### Ydinmittarit$/m)[1] || '').split(/^---$/m)[0].match(/^\\d+\\. .+$/gm) || []).map(l => l.replace(/^\\d+\\. /, '').trim());
+            if (JSON.stringify(coreMd) !== JSON.stringify(d.coreMetrics || [])) { console.error('Ydinmittarit eroavat: manifesti ' + coreMd.length + ' kpl, data ' + (d.coreMetrics || []).length + ' kpl tai eri sanamuoto'); bad++; }
             const v = d.manifestVersion;
             if (!md.includes('Versio ' + v + ' ')) { console.error('roudarimanifesti.md ei mainitse versiota ' + v); bad++; }
             if (!fs.readFileSync('CHANGELOG.md', 'utf8').includes('## ' + v + ' ')) { console.error('CHANGELOG.md:stä puuttuu versio ' + v); bad++; }

@@ -1,6 +1,6 @@
 # Toimeksiantosopimusmalli (freelancer)
 
-> **Huom:** Pohja, ei oikeudellinen neuvonta. Käytä tätä, kun tekijä työskentelee yrittäjänä (oma Y-tunnus) ja laskuttaa työstään. Jos tekijä laskuttaa laskutuspalvelun kautta, työnantaja on laskutuspalvelu. Jos työssä on työsuhteen tunnusmerkit (ks. tarkistuslista lopussa), käytä työ- tai keikkasopimusmallia. Pakolliset kohdat on merkitty ⚠️-merkillä; ne vastaavat manifestin sitoumusta 10.
+> **Huom:** Pohja, ei oikeudellinen neuvonta. Käytä tätä, kun tekijä työskentelee yrittäjänä (oma Y-tunnus) ja laskuttaa työstään. Jos tekijä laskuttaa laskutuspalvelun kautta, työnantaja on laskutuspalvelu. Jos työssä on työsuhteen tunnusmerkit (ks. tarkistuslista lopussa), käytä työ- tai keikkasopimusmallia. Manifestin sitoumuksen 10 perustasolla riittää, että osapuolet, toimeksianto sekä palkkio ja maksuehdot vahvistetaan kirjallisesti ennen työn alkua. Tavoitetasolla käytetään koko sopimusta: ⚠️-merkityt kohdat ovat silloin pakollisia.
 
 ## Osapuolet ⚠️
 

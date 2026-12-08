@@ -1,6 +1,6 @@
 # Työaikakirjanpitopohja ja lepoaikaseuranta
 
-> Manifestin sitoumus 3: lepoaikarikkeiden (11 h/vrk, 35 h/vko) tavoite on 0. Yksi sivu = yksi tekijä = yksi kuukausi. Verkkoversiossa (tyoaikalaskuri.html) tunnit ja lepoajat lasketaan automaattisesti.
+> Manifestin sitoumus 3: lepoaikarikkeet (11 h/vrk, 35 h/vko) kirjataan rehellisesti ja korjataan; niiden määrä raportoidaan vuositiivistelmän ydinmittarina. Yksi sivu = yksi tekijä = yksi kuukausi. Verkkoversiossa (tyoaikalaskuri.html) tunnit ja lepoajat lasketaan automaattisesti.
 
 ## Kuukausikirjanpito
 
@@ -42,7 +42,7 @@ Sovittu työaika: __________ h/vko  tai  __________ h/kk
 | 30 |  |  |  |  |  |  |
 | 31 |  |  |  |  |  |  |
 
-**Kuukauden työtunnit:** __________ h  |  **Yö- ja sunnuntaitunnit:** __________ h  |  **Ylityötunnit:** __________ h  |  **Lepoaikarikkeet:** __________ (tavoite 0)
+**Kuukauden työtunnit:** __________ h  |  **Yö- ja sunnuntaitunnit:** __________ h  |  **Ylityötunnit:** __________ h  |  **Lepoaikarikkeet:** __________
 
 ## Säännöt, jotka pohja valvoo
 
@@ -64,7 +64,7 @@ Sovittu työaika: __________ h/vko  tai  __________ h/kk
 ## Kausiraportti (tehdään kauden päätteeksi)
 
 - Työtuntien keskiarvo ruuhkaviikoilla: ___
-- Lepoaikarikkeet: ___ (tavoite 0)
+- Lepoaikarikkeet ja toimenpiteet: ___
 - Ylityötunnit ja niiden korvaukset maksettu: ___
 - Johtopäätökset seuraavan kauden resursointiin: ___
 
