@@ -1,0 +1,181 @@
+# Roudarimanifestin kehityssuunnitelma
+
+*Laadittu 2026-12-08 kriittisen läpikäynnin pohjalta. Koskee manifestitekstiä, tehtävädataa, pohjia, sivustoa ja hallintomallia.*
+
+## 1. Tiivistelmä
+
+Projekti on teknisesti kunnianhimoinen. Siinä on yhdeksän sitoumusta, 35 tehtävää mittareineen, 13 pohjaa, kokoava työkalupakki ja kaksi interaktiivista työkalua. Kokonaisuus on kuitenkin rakennettu yhdessä päivässä yhden ihmisen voimin, eikä allekirjoittajia ole vielä yhtään. Suurimmat riskit eivät ole teknisiä, vaan ne koskevat **uskottavuutta**:
+
+1. **Kenen manifesti tämä on?** Takana ei ole yhteisöä, tekijöiden ääntä eikä työnantajien edustusta. Allekirjoituksia ei myöskään todenneta.
+2. **Mitä manifesti lisää lakiin?** Perustaso toistaa pitkälti lakisääteisiä velvoitteita. Arvo syntyy todennettavuudesta ja avoimuudesta, mutta tekstissä tätä ei sanota.
+3. **Ketä manifesti suojaa?** Määritelmä kattaa freelancerit, mutta sitoumukset puhuvat lähes pelkästään työsuhteista.
+4. **Toimivatko työkalut?** Kahdessa työkalussa on bugeja, jotka hävittävät käyttäjän dataa tai antavat väärän kuvan lepoajoista. Ne syövät luottamusta juuri siellä, missä manifesti lupaa täsmällisyyttä.
+
+Suositus: korjaa ensin bugit ja tekstivirheet (vaihe 0). Hanki sen jälkeen manifestille taustatukea ja juridinen tarkistus (vaihe 1) ennen kuin sitä markkinoidaan laajemmin.
+
+---
+
+## 2. Kriittiset havainnot
+
+### 2.1 Manifestin sisältö
+
+**Perustaso on pääosin lakia.** Kirjallinen sopimus, 11 tunnin vuorokausilepo, 35 tunnin viikkolepo, ylityön suostumus ja ylityökorvaukset ovat jo lakisääteisiä velvoitteita, ja turvallisuus kuuluu työturvallisuuslakiin. Lain noudattamista ei ole väärin vaatia, koska ala ei aina noudata sitä. Teksti kuitenkin antaa ymmärtää, että allekirjoittaja tekee jotain lain yli. Ehdotus: sanotaan suoraan, että *perustaso = lain noudattaminen todennettavasti ja avoimesti*. Silloin lisäarvo on dokumentointi, seuranta ja julkisuus.
+
+**Freelancer-aukko.** Johdanto nostaa esiin freelancereiden heikon oikeusturvan, mutta yksikään sitoumus ei käsittele toimeksiantosuhteita. Puuttuu:
+- toimeksiantosopimuksen malli (nyt keikkasopimusmalli sekoittaa työsuhteen ja "palkkion")
+- maksuaika (esim. enintään 14 päivää)
+- peruutusehdot ja peruutuskorvaus
+- laskutuspalveluiden ja kevytyrittäjien asema
+- **näennäisyrittäjyys**: jos työssä on työsuhteen tunnusmerkit, se on työsuhde nimestä riippumatta.
+
+**Juridiset epätarkkuudet:**
+- Sitoumus 2 ja oikeusheet esittävät ilta-, yö- ja sunnuntailisät oikeuksina. Ilta- ja yölisät perustuvat kuitenkin TES:iin, eivät lakiin. Monella tapahtuma-alan toimijalla ei ole sitovaa TES:iä, ja silloin "soveltuvan TES:n mukaisesti" voi tarkoittaa nollaa euroa. Manifestin pitää kertoa, mitä noudatetaan silloin, kun TES:iä ei ole (esim. vähimmäislisät manifestin omana tasona tai viittaus nimettyyn TES:iin).
+- `templates/keikkasopimusmalli.md`: määräaikaisuuden peruste on TSL 1 luvun **3 §:ssä**, ei 1 §:ssä.
+- `templates/tyosopimusmalli.md`: tarkista TSL 2:4 §:n vuonna 2022 voimaan tulleet tietovaatimukset (mm. tapaturmavakuutuksen vakuutuslaitos, irtisanomismenettely, vaihtelevan työajan ehdot). Vaihteleva työaika (TSL 1:11) on keikkatyössä keskeinen asia, mutta pohjat eivät käsittele sitä lainkaan.
+- Sitoumus 4: "talkoolaisia kohdellaan työntekijöinä" on juridisesti harhaanjohtava muotoilu, koska talkoolainen ei ole työsuhteessa. Parempi muotoilu on esimerkiksi: "talkoolaisten olosuhteet, turvallisuus ja kohtelu ovat samaa tasoa kuin työntekijöillä".
+
+**Porsaanreiät ja väljät ilmaukset:**
+- "Kannattavassa toiminnassa" (sitoumus 4): kuka määrittelee? Tappiollinen festivaali voisi korvata ydinhenkilöstön talkoilla.
+- "Suosii" (sitoumus 8): ei todennettavissa.
+- "Mielellään julkisesti" (raportointi): jos julkista raportointia ei vaadita, ulkopuolinen ei voi tietää, toteutuuko mikään.
+
+**Puuttuvat teemat**, jotka ovat alalla todellisia:
+- häirintä, syrjintä ja yhdenvertaisuus (nyt vain "henkinen turvallisuus")
+- matka-aika ja ajoturvallisuus pitkän purkuvuoron jälkeen, majoitus ja ruokailu kiertueella
+- alan erityisriskit: kuulonsuojelu, nostot ja kuormat, korkealla työskentely ja riggaus, yötyö
+- järjestäytymisvapaus, luottamusmies tai työsuojeluvaltuutettu
+- ulkoiset avun kanavat tekijälle (työsuojeluviranomainen, liitto); oikeusheet ohjaa nyt vain organisaation omaan kanavaan.
+
+**Sisäiset ristiriidat:**
+
+| Asia | Manifestiteksti | Data / pohjat |
+| --- | --- | --- |
+| Palkkakartoitus | tavoitetasoa | perustason tehtävä (`palkka`) |
+| Alihankintaketju | "ulottaminen koko ketjuun" on tavoitetasoa | sitoumus 8 koskee kaikkia, alihankintaliite on perustasoa |
+| Vuorolistat 2 vk etukäteen | – | tavoitetasoa datassa, mutta käsikirjan 31–60 päivän perustaso-osuudessa |
+| Vuosiraportointi | Liittyminen ja seuranta, kohta 3 | sivu ja issue-lomake viittaavat "sitoumukseen 9" |
+| Anonyymi palautekanava | ei mainita | perustason mittari (pienessä organisaatiossa anonymiteetti on harhaa) |
+| Ensimmäinen kartoitus | 6 kuukauden kuluessa | käsikirja 90 päivässä |
+
+**Mittarit:** tavoite "0 lepoaikarikettä" kannustaa olemaan kirjaamatta rikkeitä. Parempi on raportoida määrä ja trendi sekä kertoa, mitä rikkeille tehtiin.
+
+**Kieli- ja kirjoitusvirheet** (osa näkyy suoraan sivulla ja PDF:issä):
+- `roudarimanifesti.md`: "ehoistaan" (oik. ehdoistaan), "Työhyvinvointia seurataan ja *sen* näkyy teoissa" (oik. *se*)
+- `manifest-data.js`: "virhepuosuus", "Kumppanlista"
+- `templates/tyosopimusmalli.md`: "Päikka", "Työn alkamis- ja kesto"
+- `templates/keikkasopimusmalli.md`: "työsuhte", "Tilanne osapuoli", "riskiarvio osoite"
+- `templates/oikeusheet.md`: "talkootalkoita", otsikko "mitä sinulla on oikeus olla"
+- `README.md`: "situsointi 9"
+- "TEME" vs. "Teme" vaihtelee.
+
+### 2.2 Hallinto ja uskottavuus
+
+- **Ei taustayhteisöä.** Repo, domain ja ylläpito ovat yhden henkilön nimissä. Työnantaja kysyy ensimmäiseksi, kuka manifestin takana on, ja tekijä kysyy, ovatko tekijät olleet mukana laatimassa sitä.
+- **Allekirjoituksia ei todenneta.** Kuka tahansa voi allekirjoittaa minkä tahansa organisaation nimissä. Menettelyä rikkomuksille, valituksille tai listalta poistamiselle ei ole.
+- **Ei versiointia.** Manifestilla ei ole versionumeroa eikä muutoshistoriaa. Allekirjoittaja ei tiedä, mihin tekstiin sitoutui, jos teksti muuttuu myöhemmin.
+- **GitHub on kynnys.** Tapahtuma-alan HR- ja tuotantoihmiset eivät käytä GitHubia, ja nyt ainoa allekirjoituspolku kulkee GitHub-issuen kautta.
+- **Tietosuoja.** Vastuuhenkilön nimi päätyy julkiseen issueen ja git-historiaan pysyvästi. Tietosuojaselostetta ei ole. Jakolinkit (`#tila=`) sisältävät tehtävien vastuuhenkilöiden nimet, ja niitä ohjataan jakamaan julkisessa issuessa.
+- **Logot hotlinkataan** ulkoisista osoitteista. Kuvan sisältö voi vaihtua jälkikäteen, ja kuvapalvelin näkee jokaisen sivun katselun.
+- **Repon perustiedot puuttuvat.** Kuvaus ja kotisivu-URL ovat tyhjiä, ja Discussions on pois päältä, vaikka issue-lomake linkittää sinne.
+
+### 2.3 Sivusto ja työkalut: todennetut bugit
+
+| # | Vakavuus | Havainto | Sijainti |
+| --- | --- | --- | --- |
+| 1 | **Kriittinen** | **Työaikalaskurin data katoaa.** Etusivu lataa tallennuksesta vain `tasks`, `open` ja `sigs`, ja jokainen tallennus (ruksi, haitarin avaus) kirjoittaa tallennuksen yli ilman `worktime`-kenttää. Myös "Vie tila tiedostoon" jättää työaikadatan pois, vaikka README lupaa muuta. | `index.html:650`, `:669` |
+| 2 | **Kriittinen** | **Viikkolepotarkistus ei käytännössä koskaan varoita.** Lepojaksoihin lasketaan väli kuukauden alusta tai loppuun, joten "pisin lepo" on aina satoja tunteja. Simuloitu: 7 × 12 h työpäivää putkeen → pisin lepo 412 h, ei varoitusta. | `tyoaikalaskuri.html:423` |
+| 3 | Korkea | **Jakolinkki ylikirjoittaa vastaanottajan oman tilan** ilman vahvistusta. Näkymä ei päivity, joten ruudulla näkyy vanha tila ja tallennuksessa uusi. | `index.html:958–970` |
+| 4 | Korkea | **Allekirjoittajataulukko näyttää vain selaimen oman tilan**, ei julkista listaa. Jokainen kävijä näkee viestin "Ole ensimmäinen", ja allekirjoittaja näkee oman nimensä kuin se olisi jo julkinen. | `index.html:1026` |
+| 5 | Korkea | **Tehtävien tila tallennetaan järjestysnumerolla** (`id-t0`, `id-t1`…). Kun tehtävä lisätään tai poistetaan, käyttäjien ruksit siirtyvät väärille tehtäville, mikä ei sovi "elävään dokumenttiin". | `index.html:746` |
+| 6 | Keski | Meta description sanoo "10 sitoumusta", oikea määrä on 9. | `index.html:23` |
+| 7 | Keski | Tulostettuun vuosiraporttiin tulostuvat myös intro- ja "Aloita tästä" -osiot, koska print-CSS ei piilota niitä. | `index.html:498` |
+| 8 | Keski | Issue-lomakkeen Discussions-linkki on rikki. Vuosiraportin vuosivalikko on kovakoodattu (2024–2026), joten vuodelle 2027 raportointi ei onnistu. | `.github/ISSUE_TEMPLATE/` |
+| 9 | Keski | Saavutettavuus: `<h3>` on `<button>`-elementin sisällä (virheellinen HTML), allekirjoituslomakkeen kentiltä puuttuvat labelit (pelkkä placeholder), `<main>`-elementti ja ohituslinkki puuttuvat. | `index.html` |
+| 10 | Keski | Työaikalaskuri sallii vain yhden vuoron päivässä (ei esim. aamun rakennusvuoroa ja illan keikkaa), eikä lepolaskenta jatku kuukauden rajan yli. | `tyoaikalaskuri.html` |
+| 11 | Matala | Allekirjoittajavalidaattori hyväksyy mahdottomat päivämäärät (esim. 2026-13-45) ja tulevaisuuden päivät. | `scripts/validate_signatories.py` |
+| 12 | Matala | PDF:t ja niiden md-lähteet voivat erkaantua toisistaan, koska CI ei generoi eikä tarkista niitä. | `scripts/`, `.github/workflows/ci.yml` |
+| 13 | Matala | `manifest-data.js` kertoo olevansa "manifestitekstin yhteinen lähde", mutta teksti elää erikseen tiedostossa `roudarimanifesti.md`. Otsikot on jo kopioitu kahteen paikkaan. Lisäksi `levels`-kenttä ei vastaa tehtävien tasoja (esim. `sopimukset` on merkitty pelkäksi perustasoksi, vaikka siinä on tavoitetason tehtävä). | `manifest-data.js` |
+
+---
+
+## 3. Kehityssuunnitelma
+
+### Vaihe 0: Korjaukset ✅ tehty 2026-12-08
+
+Tavoite: kaikki, mikä on jo julkaistu, on oikein ja toimii.
+
+- [x] **Bugi 1:** molemmat sivut säilyttävät toistensa datan ja lukevat tuoreen tilan ennen tallennusta. Vienti sisältää työaikadatan, ja etusivun nollaus jättää työaikakirjaukset ennalleen.
+- [x] **Bugi 2:** lepoajat lasketaan myös kuukauden rajan yli. Viikkolepo tarkistetaan ISO-viikoittain: jokaisella viikolla pitää alkaa vähintään 35 tunnin vapaa, joka saa jatkua seuraavan viikon puolelle.
+- [x] **Bugi 3:** jakolinkki kysyy ennen kuin korvaa oman tilan, ja näkymä päivittyy heti.
+- [x] **Bugi 4:** sivu lukee julkisen listan suoraan `ALLEKIRJOITTANEET.md`:stä. Omat ilmoitukset näkyvät erikseen käsittelyä odottavina.
+- [x] **Bugi 5:** jokaisella tehtävällä on pysyvä `id`. Vanhat järjestysnumeroavaimet muunnetaan automaattisesti, ja CI tarkistaa, että id:t ovat yksilöllisiä.
+- [x] Bugit 6–9 ja 11: meta description, tulostus, Discussions-linkki, vapaa vuosikenttä, saavutettavuus (otsikkorakenne, labelit, `<main>`, ohituslinkki) ja validaattori (todellinen päivä, ei tulevaisuutta, logon muoto, versio).
+- [x] Kielivirheet manifestissa, datassa ja kaikissa pohjissa sekä TSL-pykäläviittaus. PDF:t generoitu uudelleen.
+- [x] Ristiriidat yhtenäistetty: palkkakartoitus on tavoitetasoa, sitoumuksen 8 perus- ja tavoitetaso on erotettu, palautekanavan nimettömyys on täsmennetty, vuorolistat on merkitty tavoitetasoksi, käsikirjan 90 päivää on suositus (vaatimus on 6 kk) ja vuosiraportointi viittaa oikeaan kohtaan.
+- [x] Manifestin versio **1.0** ja `CHANGELOG.md`. Allekirjoittajataulukossa ja -lomakkeessa on versiosarake. CI tarkistaa, että manifestin ja datan otsikot ja versio täsmäävät.
+- [x] Repon kuvaus ja kotisivu-URL asetettu, Discussions-linkki poistettu.
+
+Jäljelle jäi vaiheeseen 3: sivujen automaattitestit CI:hin (testit ajettiin nyt käsin jsdomilla) ja PDF:ien tarkistus CI:ssä.
+
+### Vaihe 1: Legitimiteetti ennen lanseerausta (1–3 kuukautta)
+
+Tavoite: manifestilla on taustatuki, ja työnantaja voi allekirjoittaa sen luottavaisin mielin.
+
+- [ ] **Taustayhteisö ja kumppanit.** Pyydetään kommentit ja mieluiten mukaantulo sekä tekijäpuolelta (esim. Teme ja muut alan liitot) että työnantajapuolelta (esim. alan työnantaja- ja toimialajärjestöt). Tavoite on vähintään yksi tekijä- ja yksi työnantajatahon kumppani.
+- [ ] **Lausuntokierros:** 5–10 roudaria tai freelanceria ja 3–5 työnantajaa lukevat manifestin ja pohjat. Palaute kirjataan issueiksi.
+- [ ] **Juristin tarkistus** sopimuspohjille (työsopimus, keikkasopimus, alihankintaliite, talkooselvitys) ja oikeusheetille. Jokaiseen pohjaan "tarkistettu pvm".
+- [ ] **Hallintomalli** (`HALLINTO.md`): kuka päättää muutoksista, miten tekijöiden ääni on mukana (esim. ohjausryhmä 50/50), miten versio julkaistaan.
+- [ ] **Allekirjoitus ilman GitHubia:** sähköposti tai yksinkertainen lomake. Allekirjoitus vahvistetaan organisaation domainin sähköpostilla ennen listalle lisäämistä.
+- [ ] **Rikkomus- ja poistomenettely:** miten tekijä voi ilmoittaa, ettei allekirjoittaja noudata sitoumuksia, ja mitä siitä seuraa (selvityspyyntö → korjausaika → poisto listalta).
+- [ ] **Tietosuoja:** tietosuojaseloste, vastuuhenkilön nimen sijaan rooli tai yleinen yhteysosoite julkisella listalla, logot repoon omiksi tiedostoiksi.
+- [ ] **3–5 pilottitoimijaa** käyvät käyttöönottopolun läpi. Kokemukset kirjataan ja ensimmäiset allekirjoitukset julkaistaan yhdessä.
+
+### Vaihe 2: Manifestin sisältö, versio 1.1 tai 2.0 (rinnakkain vaiheen 1 kanssa)
+
+Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi todentaa.
+
+- [ ] **Uusi sitoumus freelancereista ja toimeksiannoista:** kirjallinen toimeksiantosopimus, maksuaika enintään 14 päivää, peruutuskorvaukset, ei näennäisyrittäjyyttä. Mukaan oma toimeksiantosopimusmalli.
+- [ ] **Lisät ilman TES:iä:** manifestin oma vähimmäistaso tai velvoite nimetä sovellettava TES julkisesti (liittyy sitoumukseen 9).
+- [ ] **Häirintä ja yhdenvertaisuus** omaksi kohdakseen tai sitoumuksen 7 alle: ohje, ilmoituskanava, käsittelyprosessi.
+- [ ] **Matkat ja kiertue:** matka-aika, ajoturvallisuus lepoajan jälkeen, majoitus ja ruokailu.
+- [ ] **Alan erityisriskit** riskienarviointipohjaan: kuulo, nostot, korkealla työskentely, yötyö.
+- [ ] Porsaanreiät tiukemmiksi: "kannattavassa toiminnassa" täsmennetään, "suosii" muutetaan mitattavaksi (esim. % hankinnoista), julkinen vuosiraportti on **perustasoa** vähintään tiivistelmänä.
+- [ ] **Perustaso = laki todennettavasti** sanotaan johdannossa ääneen. Tavoitetaso on se, mikä menee lain yli.
+- [ ] **Mittarit uudistetaan:** nollatavoitteiden sijaan määrä, trendi ja toimenpiteet. Yhteinen 5–8 mittarin ydinjoukko, jonka jokainen raportoi, jotta raportit ovat vertailukelpoisia.
+- [ ] **Oikeusheetiin** ulkoiset avun kanavat (työsuojeluviranomainen, liitto, luottamusmies) ja ero sen välillä, mitä laki takaa ja mihin organisaatio on sitoutunut.
+
+### Vaihe 3: Työkalut ja tekninen laatu (2–4 kuukautta)
+
+- [ ] **Testit:** yksikkötestit työaikalaskurin laskennalle (Node, ilman riippuvuuksia) ja kevyt selaintesti tallennukselle, viennille ja tuonnille. Ajetaan CI:ssä.
+- [ ] **PDF-build CI:ssä:** PDF:t generoidaan julkaisun yhteydessä tai CI tarkistaa, että ne vastaavat lähteitä.
+- [ ] **Yksi lähde:** manifestiteksti ja data samasta lähteestä (esim. otsikot ja tiivistelmät datasta, md generoidaan) tai CI-tarkistus, että otsikot täsmäävät.
+- [ ] **Työaikalaskuri 2.0:** useampi vuoro per päivä, kuukausirajan yli jatkuva laskenta, CSV-vienti, tekijän oma näkymä ("tarkista oma keikkani").
+- [ ] **Pienen toimijan polku:** kevyt versio 1–5 hengen tuotantoyhtiöille, joilla ei ole HR:ää.
+- [ ] **Tekijän näkökulma sivulle:** oma osio roudarille (mitä voin odottaa allekirjoittajalta, miten ilmoitan rikkeestä), nyt sivu puhuttelee vain työnantajaa.
+- [ ] **Saavutettavuus:** WCAG 2.2 AA -läpikäynti, näppäimistö- ja ruudunlukijatestaus. Vaalea teema ja tulostusystävällisyys.
+- [ ] **Kieliversiot:** ruotsi ja englanti (kansainväliset kiertuecrew't).
+
+### Vaihe 4: Vaikuttavuus (6–12 kuukautta)
+
+- [ ] **Lähtötasokysely tekijöille:** alan nykytila ennen manifestia, jotta muutosta voidaan mitata.
+- [ ] **Ensimmäinen vuosikatsaus:** allekirjoittajien määrä, julkaistut vuosiraportit, yhteisten ydinmittarien yhteenveto.
+- [ ] **Manifestin päivityskierros** vuosittain hallintomallin mukaisesti. Arvioidaan, mitkä tavoitetason käytännöt nostetaan perustasoon.
+
+---
+
+## 4. Mistä tietää, että suunnitelma toimii
+
+| Mittari | 6 kk | 12 kk |
+| --- | --- | --- |
+| Taustatahot (tekijä- ja työnantajapuoli) | ≥ 2 | ≥ 4 |
+| Vahvistetut allekirjoittajat | ≥ 10 | ≥ 30 |
+| Julkaistut vuosiraportit | – | ≥ 50 % allekirjoittajista |
+| Tekijäpalaute: "manifesti näkyy arjessa" | lähtötaso mitattu | paranee lähtötasosta |
+| Avoimet kriittiset bugit | 0 | 0 |
+
+## 5. Päätökset, jotka tarvitaan ylläpitäjältä
+
+1. **Omistajuus:** pysyykö manifesti henkilökohtaisena projektina vai siirretäänkö se yhdistykselle tai kumppanuusverkostolle?
+2. **Alusta:** pysyykö GitHub ainoana allekirjoituskanavana vai tuleeko rinnalle lomake ja sähköposti?
+3. **Julkinen vastuuhenkilö:** julkaistaanko nimi vai pelkkä rooli?
+4. **Laajuus:** tuleeko freelancer-sitoumus versioon 1.x vai 2.0?
