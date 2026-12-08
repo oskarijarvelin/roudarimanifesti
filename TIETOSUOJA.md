@@ -29,7 +29,7 @@ Jos henkilötieto on päätynyt repositorioon, ylläpitäjä poistaa sen nykyise
 
 ## Sivuston käyttö
 
-- **Selaimeen tallentuvat tiedot:** sivun edistymisseuranta, työaikalaskuri ja allekirjoitusmerkinnät tallentuvat vain käyttäjän omaan selaimeen (localStorage). Niitä ei lähetetä ylläpitäjälle eikä muualle.
+- **Selaimeen tallentuvat tiedot:** sivun edistymisseuranta, työaikalaskuri, allekirjoitusmerkinnät ja teemavalinta tallentuvat vain käyttäjän omaan selaimeen (localStorage). Niitä ei lähetetä ylläpitäjälle eikä muualle.
 - **Jakolinkit ja vientitiedostot** sisältävät kaikki tehtäviin kirjatut tiedot, myös vastuuhenkilöiden nimet. Jaa niitä harkiten.
 - **Logot:** jos allekirjoittajan logo ladataan ulkoisesta osoitteesta, logon palvelin näkee kävijän IP-osoitteen. Siksi suosittelemme logon tallentamista repositorioon (kansio `logot/`).
 - **Sivuston palvelin:** sivusto toimii GitHub Pagesissa. GitHub käsittelee kävijöiden teknisiä tietoja (esim. IP-osoite) omien käytäntöjensä mukaisesti. Sivusto ei käytä evästeitä, analytiikkaa eikä ulkoisia skriptejä.

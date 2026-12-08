@@ -40,19 +40,10 @@
 }
 </script>
 <title>Roudarimanifesti – reilut työehdot tapahtuma-alalle</title>
+<link rel="stylesheet" href="teema.css" />
+<script src="teema.js"></script>
 <style>
   :root {
-    --bg: #0e1116;
-    --bg2: #151a21;
-    --card: #1a2029;
-    --card2: #212936;
-    --line: #2c3543;
-    --text: #e8e6e1;
-    --muted: #9aa4b2;
-    --accent: #f5a623;
-    --accent2: #4fc3f7;
-    --ok: #6fce7e;
-    --danger: #e2606b;
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
@@ -62,7 +53,7 @@
   }
   .skip-link {
     position: absolute; left: 12px; top: -60px; z-index: 100;
-    background: var(--accent); color: #14161a; padding: 8px 14px;
+    background: var(--accent); color: var(--on-accent); padding: 8px 14px;
     border-radius: 8px; font-weight: 600; text-decoration: none;
   }
   .skip-link:focus { top: 12px; }
@@ -76,6 +67,7 @@
 
   /* Hero */
   .hero {
+    position: relative;
     text-align: center;
     padding: 70px 20px 50px;
     background:
@@ -90,7 +82,8 @@
     letter-spacing: .04em;
     text-transform: uppercase;
   }
-  .hero h1 .r { color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .35); }
+  .hero h1 .r { color: var(--hero-r); text-shadow: 0 0 18px var(--hero-glow); }
+  .hero .theme-toggle { position: absolute; top: 14px; right: 14px; }
   .hero .sub { color: var(--muted); font-style: italic; margin: 0 0 0; }
   .hero .version { color: var(--muted); font-size: .78rem; letter-spacing: .04em; margin: 10px 0 0; }
 
@@ -99,7 +92,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(14,17,22,.92);
+    background: var(--panel-glass);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
     padding: 12px 0;
@@ -125,7 +118,7 @@
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--accent), #ffd166);
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
     transition: width .35s ease;
   }
   .progress-label { font-size: .85rem; color: var(--muted); white-space: nowrap; }
@@ -157,7 +150,7 @@
   button {
     font: inherit;
     cursor: pointer;
-    border: 1px solid #46536b;
+    border: 1px solid var(--field);
     background: var(--card);
     color: var(--text);
     border-radius: 8px;
@@ -169,10 +162,10 @@
   .btn-primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #14161a;
+    color: var(--on-accent);
     font-weight: 600;
   }
-  .btn-primary:hover { background: #ffbe5c; border-color: #ffbe5c; color: #14161a; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
 
   /* Intro */
   .intro {
@@ -211,7 +204,7 @@
     height: 26px;
     border-radius: 50%;
     background: var(--accent);
-    color: #141414;
+    color: var(--on-accent);
     font-weight: 700;
     font-size: .85rem;
     display: flex;
@@ -268,7 +261,7 @@
     font-weight: 700;
     font-size: 1.2rem;
   }
-  .commit.open .commit-num { background: var(--accent); color: #141414; }
+  .commit.open .commit-num { background: var(--accent); color: var(--on-accent); }
   .commit-title { flex: 1; min-width: 0; }
   .commit-heading { margin: 0; font-size: inherit; font-weight: inherit; }
   .commit-title .ct-h { display: block; margin: 0; font-size: 1.05rem; font-weight: 700; }
@@ -388,13 +381,12 @@
     font: inherit;
     font-size: .8rem;
     background: var(--card);
-    border: 1px solid var(--line);
+    border: 1px solid var(--field);
     color: var(--text);
     border-radius: 6px;
     padding: 4px 8px;
   }
-  .task-tracking input:focus { outline: none; border-color: var(--accent); }
-  .task-tracking input[type="date"] { color-scheme: dark; }
+  .task-tracking input:focus { border-color: var(--accent); }
 
   /* Tracking panel */
   .tracking-panel {
@@ -441,14 +433,14 @@
   .sig-form input {
     font: inherit;
     background: var(--bg2);
-    border: 1px solid var(--line);
+    border: 1px solid var(--field);
     color: var(--text);
     border-radius: 8px;
     padding: 8px 12px;
     flex: 1;
     min-width: 140px;
   }
-  .sig-form input:focus { outline: none; border-color: var(--accent); }
+  .sig-form input:focus { border-color: var(--accent); }
   .sigs-h { margin: 22px 0 4px; font-size: 1rem; }
   .sig-intro { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
   .pending-sigs {
@@ -496,13 +488,13 @@
     padding-top: 22px;
   }
   footer a {
-    color: #e8e6e1;
+    color: var(--text);
     display: inline-flex;
     align-items: center;
     gap: 8px;
     text-decoration: none;
   }
-  footer a:hover { color: #fff; }
+  footer a:hover { color: var(--accent); }
   footer a svg { width: 20px; height: 20px; fill: currentColor; }
   .footer-links { display: block; margin-top: 12px; font-size: .8rem; }
   .footer-links a { display: inline; text-decoration: underline; color: var(--muted); }
@@ -513,7 +505,7 @@
     left: 50%;
     transform: translateX(-50%) translateY(80px);
     background: var(--ok);
-    color: #101010;
+    color: var(--on-ok);
     font-weight: 600;
     padding: 10px 22px;
     border-radius: 999px;
@@ -522,12 +514,12 @@
     z-index: 50;
   }
   .flash.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .flash.err { background: var(--danger); color: #fff; }
+  .flash.err { background: var(--danger); color: var(--on-danger); }
 
   /* Tulostus: vain vuosiraportti */
   @media print {
     body { background: #fff; color: #111; }
-    .hero, .intro, .getstarted, .progress-panel, .commitments, .tracking-panel, .join, footer, .flash, .skip-link, #reportClose { display: none !important; }
+    .hero, .theme-toggle, .intro, .getstarted, .progress-panel, .commitments, .tracking-panel, .join, footer, .flash, .skip-link, #reportClose { display: none !important; }
     .report { display: block !important; }
     .report h2 { color: #111; }
     .report h3 { color: #333; }
@@ -542,6 +534,7 @@
 <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
 
 <header class="hero">
+  <button type="button" class="theme-toggle" data-theme-toggle>Vaihda teemaa</button>
   <h1><span class="r">Roudari</span>manifesti</h1>
   <p class="sub">Reilumpi huominen tehdään yhdessä tänään.</p>
   <p class="version" id="manifestVersion">Versio 1.0</p>
@@ -610,7 +603,7 @@
 
   <div class="progress-panel">
   <div class="progress-inner">
-    <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="overallFill"></div></div>
     <span class="progress-label">Toteutettu: <b id="overallPct">0 %</b></span>
     <span class="tier-progress">Perustaso: <b id="basePct">0 %</b></span>
     <span class="tier-progress dev">Tavoitetaso: <b id="devPct">0 %</b></span>
@@ -695,7 +688,7 @@
   </footer>
 </div>
 
-<div class="flash" id="flash"></div>
+<div class="flash" id="flash" role="status" aria-live="polite"></div>
 
 <script src="manifest-data.js"></script>
 <script>
@@ -704,7 +697,7 @@
 
   if (!window.MANIFEST_DATA || !window.MANIFEST_DATA.commitments) {
     document.getElementById("commitments").innerHTML =
-      "<p style='color:#e2606b'>Tehtävadataa ei löytynyt (manifest-data.js). Tarkista, että tiedosto on samassa kansiossa index.html:n kanssa.</p>";
+      "<p style='color:var(--danger)'>Tehtävadataa ei löytynyt (manifest-data.js). Tarkista, että tiedosto on samassa kansiossa index.html:n kanssa.</p>";
     return;
   }
   var COMMITMENTS = window.MANIFEST_DATA.commitments;

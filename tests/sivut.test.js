@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const data = fs.readFileSync(path.join(ROOT, "manifest-data.js"), "utf8");
+const teema = fs.readFileSync(path.join(ROOT, "teema.js"), "utf8");
 let fails = 0;
 const ok = (c, m) => { console.log((c ? "OK   " : "FAIL ") + m); if (!c) fails++; };
 
@@ -15,9 +16,10 @@ const vc = new VirtualConsole();
 vc.on("jsdomError", (e) => { if (!/Not implemented: navigation/.test(e.message)) console.error(e); });
 vc.on("error", (e) => console.error(e));
 
-function load(file, { seed, hash = "", confirm = true, sigsMd = null } = {}) {
+function load(file, { seed, hash = "", confirm = true, sigsMd = null, theme = null } = {}) {
   let html = fs.readFileSync(path.join(ROOT, file), "utf8");
   html = html.replace('<script src="manifest-data.js"></script>', "<script>" + data + "</script>");
+  html = html.replace('<script src="teema.js"></script>', "<script>" + teema + "</script>");
   const dom = new JSDOM(html, {
     virtualConsole: vc,
     url: "http://localhost/" + file + hash,
@@ -25,6 +27,7 @@ function load(file, { seed, hash = "", confirm = true, sigsMd = null } = {}) {
     pretendToBeVisual: true,
     beforeParse(w) {
       if (seed) w.localStorage.setItem("roudarimanifesti-v2", JSON.stringify(seed));
+      if (theme) w.localStorage.setItem("roudarimanifesti-teema", theme);
       w.confirm = () => confirm;
       w.print = () => {};
       w.open = () => {};
@@ -151,6 +154,25 @@ const wt = { active: "2026-12", months: { "2026-12": { name: "Testi", aw: "40", 
   w.document.getElementById("tsCsv").click();
   const csv = await new Promise((res) => { const fr = new w.FileReader(); fr.onload = () => res(fr.result); fr.readAsText(w.__blob); });
   ok(csv.includes("2026-12-01;ti;08:00;16:30;;;0,5;8,0") && csv.split("\r\n").some((l) => l.startsWith("Tekijä;Maija Meikäläinen")), "CSV-vienti: rivit puolipisteellä ja desimaalipilkulla");
+
+  // teema ja saavutettavuus
+  for (const file of ["index.html", "tyoaikalaskuri.html"]) {
+    w = load(file, { seed: { worktime: wt } });
+    await new Promise((r) => w.addEventListener("load", r));
+    const d = w.document, btn = d.querySelector("[data-theme-toggle]");
+    ok(btn && !d.documentElement.hasAttribute("data-theme") && /Vaalea/.test(btn.textContent), file + ": teemavalitsin näkyy, oletus seuraa järjestelmää");
+    btn.click();
+    ok(d.documentElement.getAttribute("data-theme") === "light" && w.localStorage.getItem("roudarimanifesti-teema") === "light"
+      && /Tumma/.test(btn.textContent) && d.querySelector('meta[name="theme-color"]').content === "#f6f4ef", file + ": vaalea teema vaihtuu ja tallentuu");
+    ok(LS(w).worktime.months["2026-12"].name === "Testi", file + ": teeman vaihto ei koske tallennettua tilaa");
+    ok(d.querySelector("a.skip-link[href='#sisalto']") && d.querySelector("main#sisalto"), file + ": ohituslinkki ja main-alue");
+    w = load(file, { theme: "light" });
+    ok(w.document.documentElement.getAttribute("data-theme") === "light", file + ": tallennettu teema otetaan käyttöön ennen piirtoa");
+  }
+  w = load("index.html");
+  ok(w.document.getElementById("flash").getAttribute("aria-live") === "polite", "ilmoitukset luetaan ruudunlukijalla (aria-live)");
+  w = load("tyoaikalaskuri.html", { seed: { worktime: wt } });
+  ok(w.document.querySelector("#tsBody tr th[scope=row]") && w.document.querySelectorAll("#tsBody tr")[0].children[6].textContent.includes("8,0"), "laskurin päivä on riviotsikko ja sarakkeet ennallaan");
 
   console.log(fails ? `\n${fails} testiä epäonnistui` : "\nKaikki testit ok");
   process.exit(fails ? 1 : 0);

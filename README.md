@@ -18,6 +18,7 @@ Nykyinen versio on **1.1** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnist
 - `KEHITYSSUUNNITELMA.md` – kriittinen arvio ja vaiheistettu kehityssuunnitelma
 - `manifest-data.js` – sitoumusten, mittarien ja tarkennettujen tehtävien data: jokaisella tehtävällä on pysyvä tunniste, tulos, todiste, vastuurooli ja aikataulu
 - `index.html` – interaktiivinen versio: mittarit, tehtävälistat ja edistymisen seuranta
+- `teema.css`, `teema.js` – yhteinen tumma ja vaalea väriteema sekä teemavalitsin (oletuksena seurataan käyttöjärjestelmän asetusta)
 - `templates/` – valmiit työkalut yrityksille PDF-muodossa (ensisijainen jaettava versio) ja markdownina (lähde):
   - `toimijan-kasikirja` – käyttöönotto 90 päivässä, vuosikello ja roolikohtaiset vastuut
   - `tyokalupakki` – käsikirja + kaikki pohjat yhdessä PDF:ssä (kansilehti ja sisällys)
@@ -31,7 +32,7 @@ Nykyinen versio on **1.1** (ks. [CHANGELOG.md](CHANGELOG.md)). Manifesti tunnist
 
 ## Interaktiivisen version käyttö
 
-Avaa `index.html` suoraan selaimessa. Sivu on täysin itsenäinen: ei ulkoisia kirjastoja eikä verkkoyhteyksiä (`manifest-data.js` ladataan samasta kansiosta). Julkinen allekirjoittajalista luetaan `ALLEKIRJOITTANEET.md`-tiedostosta, joten se näkyy vain, kun sivu avataan verkko-osoitteesta (GitHub Pages tai paikallisesti esim. `python3 -m http.server`).
+Avaa `index.html` suoraan selaimessa. Sivu on täysin itsenäinen: ei ulkoisia kirjastoja eikä verkkoyhteyksiä (`manifest-data.js`, `teema.css` ja `teema.js` ladataan samasta kansiosta). Julkinen allekirjoittajalista luetaan `ALLEKIRJOITTANEET.md`-tiedostosta, joten se näkyy vain, kun sivu avataan verkko-osoitteesta (GitHub Pages tai paikallisesti esim. `python3 -m http.server`).
 
 Sivun **"Aloita tästä"**-osio vie työnantajan neljän askeleen polkuun: 1) toimijan käsikirja (myös pienen toimijan polku), 2) työkalupakki-PDF, 3) itsearviointi sitoumusten kautta, 4) allekirjoittaminen. **"Tekijälle"**-osio kertoo roudarille, mitä allekirjoittajalta voi odottaa ja minne ottaa yhteyttä, jos sitoumukset eivät toteudu.
 

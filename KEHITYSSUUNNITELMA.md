@@ -152,7 +152,8 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 - [x] **Työaikalaskuri 2.0:** useampi vuoro per päivä, kuukausirajan yli jatkuva laskenta, CSV-vienti, tekijän oma näkymä ("tarkista oma keikkani"). *Osittain tehty: kaksi vuoroa päivässä, kuukausirajan yli jatkuva laskenta ja CSV-vienti. Tekijän oma näkymä puuttuu.*
 - [x] **Pienen toimijan polku:** kevyt versio 1–5 hengen tuotantoyhtiöille, joilla ei ole HR:ää. *Tehty: käsikirjan osio "Pienen toimijan polku".*
 - [x] **Tekijän näkökulma sivulle:** oma osio roudarille (mitä voin odottaa allekirjoittajalta, miten ilmoitan rikkeestä), nyt sivu puhuttelee vain työnantajaa. *Tehty: sivun osio "Tekijälle" ja oikeusheetiin ulkoiset avun kanavat.*
-- [ ] **Saavutettavuus:** WCAG 2.2 AA -läpikäynti, näppäimistö- ja ruudunlukijatestaus. Vaalea teema ja tulostusystävällisyys.
+- [x] **Saavutettavuus, koodiin tehtävät osat:** värikontrastit laskettu (tekstit vähintään 4.5:1, kenttien reunat ja fokus vähintään 3:1 molemmissa teemoissa), näkyvä fokus, ilmoitusten `aria-live`, laskuriin ohituslinkki, `<main>` ja päivä riviotsikoksi, `prefers-reduced-motion`. Vaalea teema ja teemavalitsin (`teema.css`, `teema.js`), oletuksena käyttöjärjestelmän asetus.
+- [ ] **Saavutettavuus, käyttäjätestaus:** näppäimistö- ja ruudunlukijatestaus oikeilla laitteilla (VoiceOver, NVDA, TalkBack) ja vaalean teeman silmämääräinen tarkistus.
 - [ ] **Kieliversiot:** ruotsi ja englanti (kansainväliset kiertuecrew't).
 
 ### Vaihe 4: Vaikuttavuus (6–12 kuukautta)

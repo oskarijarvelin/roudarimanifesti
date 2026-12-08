@@ -1,0 +1,111 @@
+/*
+ * Roudarimanifestin yhteiset väriteemat (index.html ja tyoaikalaskuri.html).
+ * Oletuksena seurataan käyttöjärjestelmän asetusta; teemavalitsin tallentaa
+ * valinnan (teema.js) ja asettaa <html data-theme="light|dark">.
+ * Kaikki tekstiparit vähintään 4.5:1 ja kenttien reunat vähintään 3:1 (WCAG 2.2 AA).
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --bg2: #151a21;
+  --card: #1a2029;
+  --card2: #212936;
+  --line: #2c3543;
+  --field: #66738a;          /* lomakekenttien ja painikkeiden reunat */
+  --text: #e8e6e1;
+  --muted: #9aa4b2;
+  --accent: #f5a623;
+  --accent-hover: #ffbe5c;
+  --accent-soft: #ffd166;
+  --on-accent: #14161a;      /* teksti korostusvärin päällä */
+  --accent2: #4fc3f7;
+  --ok: #6fce7e;
+  --on-ok: #101010;
+  --danger: #e8707a;
+  --on-danger: #101010;
+  --hero-r: #ffd60a;
+  --hero-glow: rgba(255, 214, 10, .35);
+  --panel-glass: rgba(14, 17, 22, .92);
+  --focus: #4fc3f7;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f6f4ef;
+    --bg2: #ffffff;
+    --card: #ffffff;
+    --card2: #f1eee7;
+    --line: #d9d3c7;
+    --field: #7d8591;
+    --text: #1b1f24;
+    --muted: #555d6b;
+    --accent: #9a5800;
+    --accent-hover: #7a4500;
+    --accent-soft: #c98a1e;
+    --on-accent: #ffffff;
+    --accent2: #0b6688;
+    --ok: #1d6f31;
+    --on-ok: #ffffff;
+    --danger: #b42318;
+    --on-danger: #ffffff;
+    --hero-r: #8a5d00;
+    --hero-glow: transparent;
+    --panel-glass: rgba(246, 244, 239, .94);
+    --focus: #0b6688;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --bg2: #ffffff;
+  --card: #ffffff;
+  --card2: #f1eee7;
+  --line: #d9d3c7;
+  --field: #7d8591;
+  --text: #1b1f24;
+  --muted: #555d6b;
+  --accent: #9a5800;
+  --accent-hover: #7a4500;
+  --accent-soft: #c98a1e;
+  --on-accent: #ffffff;
+  --accent2: #0b6688;
+  --ok: #1d6f31;
+  --on-ok: #ffffff;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --hero-r: #8a5d00;
+  --hero-glow: transparent;
+  --panel-glass: rgba(246, 244, 239, .94);
+  --focus: #0b6688;
+}
+
+/* Näkyvä fokus näppäimistökäyttäjille */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Teemavalitsin */
+.theme-toggle {
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--field);
+  border-radius: 999px;
+  padding: 5px 12px;
+  min-height: 32px;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
