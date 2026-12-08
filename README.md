@@ -12,6 +12,7 @@ Nykyinen versio on **2.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Jokainen sitoumus
 ## Sisältö
 
 - `roudarimanifesti.md` – manifestin teksti: 11 sitoumusta, perustaso ja tavoitetaso, liittymismalli ja yhteiset ydinmittarit
+- `roudarimanifesti-sv.md`, `roudarimanifesti-en.md` – manifesti ruotsiksi ja englanniksi (käännöksiä; suomenkielinen on sitova)
 - `HALLINTO.md` – omistajuus, ohjausryhmä, muutosprosessi, allekirjoitusten vahvistus ja ilmoitukset laiminlyönneistä
 - `TIETOSUOJA.md` – tietosuojaseloste
 - `CHANGELOG.md` – manifestin versiot ja muutokset
@@ -23,7 +24,7 @@ Nykyinen versio on **2.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Jokainen sitoumus
   - `toimijan-kasikirja` – käyttöönotto 90 päivässä, vuosikello ja roolikohtaiset vastuut
   - `tyokalupakki` – käsikirja + kaikki pohjat yhdessä PDF:ssä (kansilehti ja sisällys)
   - työskentelyn pohjat: sopimusmallit (työ-, keikka- ja toimeksiantosopimus), työaikakirjanpito, talkooselvitys, hyvinvointikysely, häirintä- ja yhdenvertaisuusohje, helleohje, riskienarviointi, alihankintaliite, vuositiivistelmän pohja
-  - viestinnän pohjat: perehdytysviesti, keikkavahvistuksen liite, kumppanikirje, tekijöiden oikeusheet
+  - viestinnän pohjat: perehdytysviesti, keikkavahvistuksen liite, kumppanikirje, tekijöiden oikeusheet (myös ruotsiksi ja englanniksi: `oikeusheet-sv`, `oikeusheet-en`)
 - `scripts/validate_signatories.py` – tarkistaa `ALLEKIRJOITTANEET.md`-taulukon muodon (ajetaan myös CI:ssä)
 - `scripts/generate_pdfs.py` – generoi PDF-pohjat markdown-lähteistä (`pip install fpdf2 && python3 scripts/generate_pdfs.py`)
 - `scripts/generate_toolkit.py` – kokoaa työkalupakki-PDF:n (`pip install fpdf2 pypdf && python3 scripts/generate_toolkit.py`)

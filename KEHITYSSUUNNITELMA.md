@@ -154,7 +154,8 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 - [x] **Tekijän näkökulma sivulle:** oma osio roudarille (mitä voin odottaa allekirjoittajalta, miten ilmoitan rikkeestä), nyt sivu puhuttelee vain työnantajaa. *Tehty: sivun osio "Tekijälle" ja oikeusheetiin ulkoiset avun kanavat.*
 - [x] **Saavutettavuus, koodiin tehtävät osat:** värikontrastit laskettu (tekstit vähintään 4.5:1, kenttien reunat ja fokus vähintään 3:1 molemmissa teemoissa), näkyvä fokus, ilmoitusten `aria-live`, laskuriin ohituslinkki, `<main>` ja päivä riviotsikoksi, `prefers-reduced-motion`. Vaalea teema ja teemavalitsin (`teema.css`, `teema.js`), oletuksena käyttöjärjestelmän asetus.
 - [ ] **Saavutettavuus, käyttäjätestaus:** näppäimistö- ja ruudunlukijatestaus oikeilla laitteilla (VoiceOver, NVDA, TalkBack) ja vaalean teeman silmämääräinen tarkistus.
-- [ ] **Kieliversiot:** ruotsi ja englanti (kansainväliset kiertuecrew't).
+- [x] **Kieliversiot, osa 1:** manifesti ja tekijän oikeusheet ruotsiksi ja englanniksi (kansainväliset kiertuecrew't), kielilinkit sivulle, CI vertaa käännöksiä suomenkieliseen.
+- [ ] **Kieliversiot, osa 2:** käännösten tarkistus äidinkielisellä lukijalla; tarvittaessa interaktiivinen sivu, häirintäohje ja toimeksiantosopimusmalli ruotsiksi ja englanniksi.
 
 ### Vaihe 4: Vaikuttavuus (6–12 kuukautta)
 

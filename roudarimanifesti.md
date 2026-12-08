@@ -2,7 +2,7 @@
 
 *Sitoumus tapahtuma-alan reilummista työtavoista*
 
-*Versio 2.0 · 2026-12-08 · [Muutoshistoria](CHANGELOG.md) · [Hallintomalli](HALLINTO.md)*
+*Versio 2.0 · 2026-12-08 · [Muutoshistoria](CHANGELOG.md) · [Hallintomalli](HALLINTO.md) · [På svenska](roudarimanifesti-sv.md) · [In English](roudarimanifesti-en.md)*
 
 **Roudari** tarkoittaa tässä manifestissa kaikkia tapahtumien parissa työskenteleviä: teknikoita, valaisijoita, äänittäjiä, tuottajia, freelancereita ja muita tapahtumien tekijöitä.
 

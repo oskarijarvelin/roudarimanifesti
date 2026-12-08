@@ -88,6 +88,14 @@ jobs:
             const v = d.manifestVersion;
             if (!md.includes('Versio ' + v + ' ')) { console.error('roudarimanifesti.md ei mainitse versiota ' + v); bad++; }
             if (!fs.readFileSync('CHANGELOG.md', 'utf8').includes('## ' + v + ' ')) { console.error('CHANGELOG.md:stä puuttuu versio ' + v); bad++; }
+            for (const f of ['roudarimanifesti-sv.md', 'roudarimanifesti-en.md']) {
+              const t = fs.readFileSync(f, 'utf8');
+              const n = (t.match(/^### \\d+\\. /gm) || []).length;
+              if (n !== titles.length) { console.error(f + ': ' + n + ' sitoumusta, suomenkielisessä ' + titles.length); bad++; }
+              if (!t.includes('Version ' + v + ' ')) { console.error(f + ' ei ole päivitetty versioon ' + v); bad++; }
+              const core = ((t.split(/^### .+$/m).pop() || '').match(/^\\d+\\. .+$/gm) || []).length;
+              if (core !== (d.coreMetrics || []).length) { console.error(f + ': ydinmittareita ' + core + ', datassa ' + (d.coreMetrics || []).length); bad++; }
+            }
             if (bad) process.exit(1);
             console.log('Manifesti, data ja muutoshistoria täsmäävät (versio ' + v + ')');
           "

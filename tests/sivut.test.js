@@ -106,6 +106,9 @@ const wt = { active: "2026-12", months: { "2026-12": { name: "Testi", aw: "40", 
   ok(doc.getElementById("manifestVersion").textContent === "Versio 2.0", "versio 2.0 näkyy sivulla");
   doc.getElementById("btnReport").click();
   ok(doc.querySelectorAll("#reportBody .rep-core li").length === 8, "vuosiraportissa 8 täytettävää ydinmittaria");
+  for (const f of ["roudarimanifesti-sv.html", "roudarimanifesti-en.html", "templates/oikeusheet-sv.pdf", "templates/oikeusheet-en.pdf"]) {
+    ok(doc.querySelector('a[href="' + f + '"]') && fs.existsSync(path.join(ROOT, f.replace(/\.html$/, ".md"))), "kieliversion linkki ja tiedosto: " + f);
+  }
   ok(doc.querySelector("#tekijalle a[href^='mailto:']") && doc.querySelector("a[href='#tekijalle']"), "tekijän osio ja linkki siihen löytyvät");
 
   // D: työaikalaskuri

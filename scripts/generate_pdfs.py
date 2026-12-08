@@ -31,7 +31,13 @@ QUOTE_TEXT = (122, 68, 16)
 HEADER_BG = (247, 240, 229)
 
 TITLE_SUFFIX = "Roudarimanifesti"
-BAND_LABEL = "ROUDARIMANIFESTI  ·  TÄYTETTÄVÄ POHJA"
+# Kieliversiot tunnistetaan tiedostonimen päätteestä (esim. oikeusheet-sv.md).
+PAGE_LABEL = {"fi": "Sivu", "sv": "Sida", "en": "Page"}
+
+
+def lang_of(name: str) -> str:
+    m = re.search(r"-(sv|en)\.(md|pdf)$", name)
+    return m.group(1) if m else "fi"
 
 # Ei-latin1-merkkien korvaukset (ydinfontit eivät tue unicodea)
 CHAR_MAP = {
@@ -93,6 +99,7 @@ class TemplatePDF(FPDF):
         self.set_margins(18, 18, 18)
         self.set_auto_page_break(True, 20)
         self.set_title(source)
+        self.lang = lang_of(source)
 
     def footer(self):
         self.set_y(-15)
@@ -103,7 +110,7 @@ class TemplatePDF(FPDF):
         self.set_y(-10)
         self.set_font("helvetica", "", 7.5)
         self.set_text_color(*MUTED)
-        self.cell(0, 4.5, f"Sivu {self.page_no()}/{{nb}}", align="R")
+        self.cell(0, 4.5, f"{PAGE_LABEL[self.lang]} {self.page_no()}/{{nb}}", align="R")
 
 
 def draw_logo(pdf: FPDF, x: float, y: float, h: float = 4.6, dark: bool = True) -> None:

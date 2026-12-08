@@ -28,7 +28,7 @@ Ennen ohjausryhmän perustamista ylläpitäjä päättää muutoksista tämän a
    - väliversio (esim. 1.1, uusi tai muutettu tavoitetason käytäntö): vähintään 30 päivää
    - pääversio (esim. 2.0, perustason muutos): vähintään 60 päivää, ja allekirjoittajille ilmoitetaan erikseen.
 4. **Päätös:** ohjausryhmä tai sen puuttuessa ylläpitäjä. Päätös perusteluineen kirjataan pull requestiin.
-5. **Julkaisu:** versio ja muutokset kirjataan tiedostoon [CHANGELOG.md](CHANGELOG.md).
+5. **Julkaisu:** versio ja muutokset kirjataan tiedostoon [CHANGELOG.md](CHANGELOG.md). Ruotsin- ja englanninkieliset käännökset (manifesti ja oikeusheet) päivitetään samassa yhteydessä. Suomenkielinen versio on sitova; CI tarkistaa, että käännöksissä on sama versio, sitoumusten määrä ja ydinmittarit.
 
 Allekirjoittaja on sitoutunut siihen versioon, joka on merkitty allekirjoittajalistaan. Uusi pääversio ei sido aiempia allekirjoittajia, ennen kuin he vahvistavat sen. Pääversion julkaisusta 12 kuukauden kuluttua listalla näytetään, mihin versioon kukin on sitoutunut.
 
