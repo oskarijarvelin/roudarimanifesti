@@ -157,11 +157,13 @@ Tavoite: manifesti kattaa ne, joita se sanoo suojaavansa, ja sen lupaukset voi t
 - [x] **Kieliversiot, osa 1:** manifesti ja tekijän oikeusheet ruotsiksi ja englanniksi (kansainväliset kiertuecrew't), kielilinkit sivulle, CI vertaa käännöksiä suomenkieliseen.
 - [ ] **Kieliversiot, osa 2:** käännösten tarkistus äidinkielisellä lukijalla; tarvittaessa interaktiivinen sivu, häirintäohje ja toimeksiantosopimusmalli ruotsiksi ja englanniksi.
 
-### Vaihe 4: Vaikuttavuus (6–12 kuukautta)
+### Vaihe 4: Vaikuttavuus (6–12 kuukautta) – työkalut valmiina 2026-12-08
 
-- [ ] **Lähtötasokysely tekijöille:** alan nykytila ennen manifestia, jotta muutosta voidaan mitata.
-- [ ] **Ensimmäinen vuosikatsaus:** allekirjoittajien määrä, julkaistut vuosiraportit, yhteisten ydinmittarien yhteenveto.
-- [ ] **Manifestin päivityskierros** vuosittain hallintomallin mukaisesti. Arvioidaan, mitkä tavoitetason käytännöt nostetaan perustasoon.
+- [x] **Lähtötasokysely tekijöille: kyselypohja.** `templates/tekijakysely` (sitoumuksiin sidotut kysymykset, anonymiteetti- ja raportointiohjeet), tulostaulukko `VAIKUTTAVUUS.md`:ssä.
+- [ ] **Lähtötasokysely: toteutus.** Kyselytyökalun valinta, levitys liittojen ja crew-kanavien kautta ja tulosten kirjaus ennen manifestin laajempaa julkistusta.
+- [x] **Vuosikatsauksen työkalut:** `data/ydinmittarit.csv`, `scripts/vuosikatsaus.py` (allekirjoittajat, raportointiaste, ydinmittarien mediaanit) ja CI-tarkistus.
+- [ ] **Ensimmäinen vuosikatsaus**, kun allekirjoittajat ovat raportoineet ensimmäisen kokonaisen vuotensa.
+- [x] **Manifestin päivityskierros** vuosittain hallintomallin mukaisesti. Arvioidaan, mitkä tavoitetason käytännöt nostetaan perustasoon. *Vuosikello ja perustasoon nostamisen ehdot kirjattu HALLINTO.md:hen.*
 
 ---
 

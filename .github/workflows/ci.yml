@@ -48,6 +48,12 @@ jobs:
             console.log('manifest-data.js ok: ' + d.commitments.length + ' sitoumusta, ' + tasks + ' tehtävää');
           "
 
+      - name: Tarkista ydinmittarit ja vuosikatsausskripti
+        run: |
+          python3 scripts/vuosikatsaus.py --check
+          python3 tests/test_vuosikatsaus.py
+          python3 scripts/vuosikatsaus.py "$(date +%Y)" > /dev/null
+
       - name: Tarkista pohjaviittaukset
         run: |
           node -e "

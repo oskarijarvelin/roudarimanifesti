@@ -59,7 +59,7 @@ Jos organisaatiossa on 1–5 vakituista ihmistä eikä erillistä HR:ää tai ta
 | Syyskuu | Työhyvinvointikysely koko henkilöstölle ja keskeisille freelancereille | `hyvinvointikysely` |
 | Lokakuu | Tulosten käsittely ja toimenpiteet (14 pv sisällä); tavoitetasolla palkkakartoitus joka toinen vuosi | `hyvinvointikysely`, palkkaperiaate |
 | Marraskuu | Kumppanikeskustelut: manifesti läpi keskeisten alihankkijoiden kanssa | `alihankintaliite`, `kumppanikirje` |
-| Joulukuu | Julkinen vuositiivistelmä ydinmittareineen ja linkki ylläpitäjälle, seuraavan vuoden tavoitteet | `vuosiraporttipohja`, sivun vuosiraportti-työkalu |
+| Joulukuu–maaliskuu | Julkinen vuositiivistelmä ydinmittareineen ja linkki ylläpitäjälle viimeistään 31.3., seuraavan vuoden tavoitteet | `vuosiraporttipohja`, sivun vuosiraportti-työkalu |
 
 ## Roolikohtaiset vastuut
 

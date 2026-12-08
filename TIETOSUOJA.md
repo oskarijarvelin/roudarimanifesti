@@ -17,7 +17,8 @@ Sähköposti: oskari@roudaa.fi
 | Vastuuhenkilön nimi ja yhteystiedot | Allekirjoittaja sähköpostilla | Vain ylläpitäjä | Allekirjoituksen vahvistaminen ja vuosittainen yhteydenpito |
 | Vahvistus- ja yhteydenpitoviestit | Sähköposti | Vain ylläpitäjä | Allekirjoituksen todentaminen |
 | Ilmoitukset sitoumusten laiminlyönnistä ja ilmoittajan yhteystiedot | Ilmoittaja sähköpostilla | Vain ylläpitäjä | Ilmoituksen käsittely [hallintomallin](HALLINTO.md) mukaisesti |
-| Vuosiraporttien linkit ja yhteenvedot | Allekirjoittaja | **Julkinen** | Vuosiraporttien kokoaminen |
+| Vuosiraporttien linkit, yhteenvedot ja ydinmittarit | Allekirjoittaja | **Julkinen** | Vuosiraporttien ja vuosikatsauksen kokoaminen |
+| Tekijäkyselyn vastaukset | Vastaaja | Vain yhteenvedot julkisia | Alan työolojen ja manifestin vaikuttavuuden seuranta. Kysely on anonyymi: nimiä, yhteystietoja tai organisaatioita ei kysytä, eikä alle viiden vastaajan ryhmiä raportoida. |
 
 **Käsittelyperuste:** rekisterinpitäjän ja allekirjoittajien oikeutettu etu (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta): julkisen sitoumuksen ylläpitäminen, allekirjoitusten todentaminen ja tekijöiden ilmoitusten käsittely.
 

@@ -1,6 +1,6 @@
 # Vuositiivistelmä: Roudarimanifestin toteutuminen
 
-> Manifestin sitoumus 9 ja "Liittyminen ja seuranta", kohta 3. Julkaise tiivistelmä vuosittain organisaatiosi verkkosivuilla ja ilmoita linkki ylläpitäjälle (issue-lomake "Jaa vuosiraportti" tai oskari@roudaa.fi). Älä julkaise tunnistettavia henkilötietoja. Sivun vuosiraportti-työkalu kokoaa toteutuneet tehtävät valmiiksi.
+> Manifestin sitoumus 9 ja "Liittyminen ja seuranta", kohta 3. Julkaise tiivistelmä vuosittain organisaatiosi verkkosivuilla ja ilmoita linkki ylläpitäjälle viimeistään 31.3. (issue-lomake "Jaa vuosiraportti" tai oskari@roudaa.fi). Älä julkaise tunnistettavia henkilötietoja. Sivun vuosiraportti-työkalu kokoaa toteutuneet tehtävät valmiiksi.
 
 | | |
 |---|---|

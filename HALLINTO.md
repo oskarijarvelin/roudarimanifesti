@@ -32,6 +32,25 @@ Ennen ohjausryhmän perustamista ylläpitäjä päättää muutoksista tämän a
 
 Allekirjoittaja on sitoutunut siihen versioon, joka on merkitty allekirjoittajalistaan. Uusi pääversio ei sido aiempia allekirjoittajia, ennen kuin he vahvistavat sen. Pääversion julkaisusta 12 kuukauden kuluttua listalla näytetään, mihin versioon kukin on sitoutunut.
 
+## Vuosikello ja päivityskierros
+
+Ylläpitäjä (myöhemmin ohjausryhmä) seuraa manifestin vaikuttavuutta ja päivittää sitä vuosittain. Seurannan lähteet ja menetelmät kuvataan tiedostossa [VAIKUTTAVUUS.md](VAIKUTTAVUUS.md).
+
+| Ajankohta | Tehtävä |
+| --- | --- |
+| Tammikuu | Vuosittainen vahvistus allekirjoittajilta (ks. alla). |
+| 31.3. mennessä | Allekirjoittajat ilmoittavat edellisen vuoden vuositiivistelmän. Ylläpitäjä kirjaa ydinmittarit tiedostoon `data/ydinmittarit.csv` ja muistuttaa niitä, jotka eivät ole ilmoittaneet. Tiivistelmä on perustasoa, joten jos sitä ei ilmoiteta muistutuksen jälkeen, sovelletaan laiminlyöntimenettelyä. |
+| Huhtikuu | Vuosikatsaus: allekirjoittajat, raportointiaste, ydinmittarit ja tekijäkyselyn tulokset (`scripts/vuosikatsaus.py`). |
+| Touko–kesäkuu | Päivityskierros: vuosikatsauksen ja palautteen perusteella päätetään, tarvitaanko uusi versio. Muutokset valmistellaan muutosprosessin mukaisesti. |
+| Loka–marraskuu | Tekijäkysely koko alalle kauden päätyttyä. |
+
+**Tavoitetasosta perustasoon.** Päivityskierroksella arvioidaan jokainen tavoitetason käytäntö. Käytäntöä ehdotetaan perustasoon, kun
+
+- vähintään puolet vuositiivistelmän julkaisseista allekirjoittajista kertoo toteuttavansa sen, tai tekijäkysely osoittaa sen puuttumisen olevan alan suurimpia ongelmia, **ja**
+- se on toteutettavissa myös pienelle toimijalle ilman kohtuuttomia kustannuksia (ks. toimijan käsikirjan pienen toimijan polku).
+
+Perustason nosto on pääversio, joten siihen sovelletaan 60 päivän lausuntoaikaa ja allekirjoittajille ilmoitetaan erikseen.
+
 ## Allekirjoittaminen ja vahvistus
 
 1. Toimija ilmoittautuu GitHub-lomakkeella tai sähköpostilla osoitteeseen oskari@roudaa.fi.

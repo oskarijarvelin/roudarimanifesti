@@ -13,6 +13,7 @@ Nykyinen versio on **2.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Jokainen sitoumus
 
 - `roudarimanifesti.md` – manifestin teksti: 11 sitoumusta, perustaso ja tavoitetaso, liittymismalli ja yhteiset ydinmittarit
 - `roudarimanifesti-sv.md`, `roudarimanifesti-en.md` – manifesti ruotsiksi ja englanniksi (käännöksiä; suomenkielinen on sitova)
+- `VAIKUTTAVUUS.md` – vaikuttavuuden seuranta: tekijäkysely, ydinmittareiden kirjaus (`data/ydinmittarit.csv`) ja vuosikatsaus (`scripts/vuosikatsaus.py`)
 - `HALLINTO.md` – omistajuus, ohjausryhmä, muutosprosessi, allekirjoitusten vahvistus ja ilmoitukset laiminlyönneistä
 - `TIETOSUOJA.md` – tietosuojaseloste
 - `CHANGELOG.md` – manifestin versiot ja muutokset
