@@ -75,8 +75,13 @@ jobs:
             const md = fs.readFileSync('roudarimanifesti.md', 'utf8');
             const titles = [...md.matchAll(/^### \\d+\\. (.+)$/gm)].map(m => m[1].trim());
             let bad = 0;
+            const bodies = md.split(/^### \\d+\\. .+$/m).slice(1);
             d.commitments.forEach((c, i) => {
               if (titles[i] !== c.title) { console.error('Otsikko ' + (i + 1) + ' eroaa: manifesti \\'' + titles[i] + '\\' vs data \\'' + c.title + '\\''); bad++; }
+              const devOnly = /^\\s*\\*Tavoitetaso\\.\\*/.test(bodies[i] || '');
+              const hasBase = c.tasks.some(t => t.level === 'base');
+              if (devOnly && hasBase) { console.error('Sitoumus ' + (i + 1) + ' on manifestissa tavoitetasoa, mutta datassa on perustason tehtäviä'); bad++; }
+              if (!devOnly && !hasBase) { console.error('Sitoumus ' + (i + 1) + ' koskee kaikkia, mutta datassa ei ole perustason tehtäviä'); bad++; }
             });
             const v = d.manifestVersion;
             if (!md.includes('Versio ' + v + ' ')) { console.error('roudarimanifesti.md ei mainitse versiota ' + v); bad++; }

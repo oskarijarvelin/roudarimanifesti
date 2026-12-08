@@ -4,7 +4,9 @@
  * Sivu (index.html) ja työaikalaskuri lukevat tehtävät tästä
  * tiedostosta: muokkaa tehtäviä tähän, ei index.html:iin. Manifestin
  * teksti on tiedostossa roudarimanifesti.md; pidä sitoumusten otsikot
- * samoina molemmissa (CI tarkistaa).
+ * samoina molemmissa (CI tarkistaa). Jos sitoumus on manifestissa merkitty
+ * *Tavoitetaso.*, sen kaikki tehtävät ovat "dev"; muilla on oltava
+ * vähintään yksi "base"-tehtävä (CI tarkistaa).
  *
  * Tehtävän kentät:
  *   id       – pysyvä tunniste (käyttäjien edistyminen tallennetaan tällä);
