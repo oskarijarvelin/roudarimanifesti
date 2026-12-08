@@ -2,7 +2,7 @@
 
 *A commitment to fairer working practices in the events industry*
 
-*Version 2.0 · 2026-12-08 · [Suomeksi](roudarimanifesti.md) · [På svenska](roudarimanifesti-sv.md) · [Change log (in Finnish)](CHANGELOG.md) · [Governance model (in Finnish)](HALLINTO.md)*
+*Version 3.0 · 2026-12-08 · [Suomeksi](roudarimanifesti.md) · [På svenska](roudarimanifesti-sv.md) · [Change log (in Finnish)](CHANGELOG.md) · [Governance model (in Finnish)](HALLINTO.md)*
 
 > This is a translation. If the translation and the Finnish original differ, the [Finnish version](roudarimanifesti.md) applies.
 
@@ -82,12 +82,20 @@ Reports are handled without delay, and the person reporting is protected from re
 
 At the *advanced level*, the organisation trains supervisors and production leads to handle harassment situations and offers an external reporting channel.
 
+### 12. Freedom of association and worker representation
+
+A signing organisation respects workers' right to belong to a trade union and to take part in its activities. Union membership or a role as a workers' representative or occupational safety representative does not affect shifts, gig offers, pay or whether contracts continue.
+
+The organisation enables the election of a shop steward or, where there is none, an elected representative, as well as an occupational safety representative whenever the law requires it. Representatives have the time and information they need for their duties, and their contact details are shared at induction, also with gig and fixed-term workers.
+
+At the *advanced level*, the organisation agrees with its workers how the voice of gig, fixed-term and freelance workers is heard (e.g. a seasonal crew representative), invites representatives to season planning and the handling of feedback, and gives the industry's trade unions the opportunity to introduce themselves to workers.
+
 ## Minimum commitment and development
 
 This manifesto recognises that organisations start from different situations:
 
-- **Baseline (for all signatories):** verifiable compliance with the law and the applicable collective agreement, written employment contracts and commissions, statutory compensation, rest periods, harassment prevention, annual monitoring of wellbeing at work and a public annual summary.
-- **Advanced level:** proactive leadership, for example a company-level collective agreement, pay surveys, supplements at the level of the industry's collective agreement without a binding agreement, training, requiring the commitments from the entire subcontracting chain, and full commission contracts for freelancers.
+- **Baseline (for all signatories):** verifiable compliance with the law and the applicable collective agreement, written employment contracts and commissions, statutory compensation, rest periods, harassment prevention, freedom of association and statutory representation, annual monitoring of wellbeing at work and a public annual summary.
+- **Advanced level:** proactive leadership, for example a company-level collective agreement, pay surveys, supplements at the level of the industry's collective agreement without a binding agreement, training, requiring the commitments from the entire subcontracting chain, full commission contracts for freelancers and representation for gig workers.
 
 An organisation can join at the baseline and develop towards the advanced level at an agreed pace. What matters most is that nobody is left out because the starting point is demanding.
 

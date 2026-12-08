@@ -94,16 +94,17 @@ const wt = { active: "2026-12", months: { "2026-12": { name: "Testi", aw: "40", 
   const doc = w.document;
   doc.getElementById("sigOrg").value = "Testi Oy"; doc.getElementById("sigRole").value = "Tuottaja";
   doc.querySelector('#sigForm button[value="github"]').click();
-  ok(opened && opened.includes("role=Tuottaja") && opened.includes("version=2.0") && !opened.includes("person="), "GitHub-lomake esitäytetään roolilla ja versiolla");
+  ok(opened && opened.includes("role=Tuottaja") && opened.includes("version=3.0") && !opened.includes("person="), "GitHub-lomake esitäytetään roolilla ja versiolla");
   ok(LS(w).sigs[0].role === "Tuottaja" && LS(w).sigs[0].channel === "github", "ilmoitus tallentuu odottavaksi");
   doc.getElementById("sigOrg").value = "Posti Oy"; doc.getElementById("sigRole").value = "HR";
   doc.querySelector('#sigForm button[value="email"]').click();
   ok(LS(w).sigs[1] && LS(w).sigs[1].channel === "email", "sähköpostireitti tallentaa ilmoituksen");
-  ok(w.document.querySelector('meta[name="description"]').content.includes("11 sitoumusta") && doc.querySelectorAll(".commit").length === 11, "sivulla 11 sitoumusta");
+  ok(w.document.querySelector('meta[name="description"]').content.includes("12 sitoumusta") && doc.querySelectorAll(".commit").length === 12, "sivulla 12 sitoumusta");
   const lv = (i) => [...doc.querySelectorAll(".commit")[i].querySelectorAll(".level")].map((e) => e.textContent).join("+");
-  ok(lv(9) === "Perustaso+Tavoitetaso" && lv(10) === "Perustaso+Tavoitetaso", "sitoumuksilla 10 ja 11 on perus- ja tavoitetaso (" + lv(9) + ", " + lv(10) + ")");
+  ok(lv(9) === "Perustaso+Tavoitetaso" && lv(10) === "Perustaso+Tavoitetaso" && lv(11) === "Perustaso+Tavoitetaso", "sitoumuksilla 10–12 on perus- ja tavoitetaso (" + lv(9) + ", " + lv(10) + ", " + lv(11) + ")");
   ok(/Ei häirintää/.test(doc.querySelectorAll(".commit")[10].textContent), "sitoumus 11 on häirintä ja syrjintä");
-  ok(doc.getElementById("manifestVersion").textContent === "Versio 2.0", "versio 2.0 näkyy sivulla");
+  ok(/Järjestäytymisvapaus/.test(doc.querySelectorAll(".commit")[11].textContent), "sitoumus 12 on järjestäytymisvapaus");
+  ok(doc.getElementById("manifestVersion").textContent === "Versio 3.0", "versio 3.0 näkyy sivulla");
   doc.getElementById("btnReport").click();
   ok(doc.querySelectorAll("#reportBody .rep-core li").length === 8, "vuosiraportissa 8 täytettävää ydinmittaria");
   for (const f of ["roudarimanifesti-sv.html", "roudarimanifesti-en.html", "templates/oikeusheet-sv.pdf", "templates/oikeusheet-en.pdf"]) {

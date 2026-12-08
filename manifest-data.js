@@ -21,7 +21,7 @@
  */
 window.MANIFEST_DATA = {
   version: 3,
-  manifestVersion: "2.0",
+  manifestVersion: "3.0",
   /* Ydinmittarit, jotka jokainen allekirjoittaja raportoi julkisessa
      vuositiivistelmässä (roudarimanifesti.md, Liittyminen ja seuranta). */
   coreMetrics: [
@@ -658,6 +658,82 @@ window.MANIFEST_DATA = {
           evidence: "Kanavan tiedot ohjeessa ja oikeusheetissä.",
           owner: "Johto",
           cadence: "Kertaluontoinen, tarkistetaan vuosittain"
+        }
+      ]
+    },
+    {
+      id: "jarjestaytyminen",
+      title: "Järjestäytymisvapaus ja tekijöiden edustus",
+      summary: "Liittoon kuuluminen ei vaikuta keikkoihin, ja lakisääteiset edustajat valitaan ja tunnetaan.",
+      metrics: [
+        { label: "Järjestäytymisvapaus kirjattu periaatteisiin", target: "Julkinen ja käyty läpi esihenkilöiden kanssa" },
+        { label: "Luottamusmies tai luottamusvaltuutettu ja työsuojeluvaltuutettu", target: "Valittu, kun laki sitä edellyttää" },
+        { label: "Edustajien yhteystiedot perehdytyksessä", target: "Kaikille tekijöille, myös keikka- ja määräaikaisille" }
+      ],
+      tasks: [
+        {
+          id: "jarjestaytyminen-periaate",
+          label: "Kirjataan periaatteisiin, ettei liittoon kuuluminen tai edustajatehtävä vaikuta vuoroihin, keikkatarjontaan, palkkaan tai sopimusten jatkumiseen",
+          level: "base",
+          outcome: "Kirjattu periaate, jonka esihenkilöt ja keikkojen jakajat tuntevat. Vuoroja ja keikkoja ei jaeta liittojäsenyyden perusteella, eikä sitä kysytä rekrytoinnissa.",
+          evidence: "Periaate julkisissa pelisäännöissä tai henkilöstöohjeessa ja merkintä esihenkilöiden perehdytyksestä.",
+          owner: "Johto",
+          cadence: "Kertaluontoinen, tarkistetaan vuosittain"
+        },
+        {
+          id: "jarjestaytyminen-valinnat",
+          label: "Mahdollistetaan lakisääteisten edustajien valinta: luottamusmies tai luottamusvaltuutettu ja työsuojeluvaltuutettu",
+          level: "base",
+          outcome: "Kun työpaikalla työskentelee säännöllisesti vähintään 10 työntekijää, työsuojeluvaltuutetun valinta on järjestetty. Jos luottamusmiestä ei ole, työntekijöille kerrotaan heidän oikeudestaan valita luottamusvaltuutettu, ja valinnalle annetaan aika ja paikka. Kausityöntekijät otetaan mukaan valintoihin.",
+          evidence: "Valintapöytäkirjat tai -ilmoitukset ja edustajien nimet.",
+          owner: "Johto + HR",
+          cadence: "Toimikausittain ja aina, kun tilanne muuttuu"
+        },
+        {
+          id: "jarjestaytyminen-yhteystiedot",
+          label: "Kerrotaan edustajien yhteystiedot perehdytyksessä kaikille tekijöille",
+          level: "base",
+          outcome: "Jokainen työntekijä, myös keikka- ja määräaikainen, tietää kuka on luottamus- ja työsuojeluedustaja ja miten heidät tavoittaa.",
+          evidence: "Perehdytysviesti, jossa edustajien yhteystiedot.",
+          owner: "HR / esihenkilöt",
+          cadence: "Jokainen uusi tekijä",
+          template: "templates/perehdytysviesti.pdf"
+        },
+        {
+          id: "jarjestaytyminen-aika",
+          label: "Varmistetaan edustajille aika ja tiedot tehtävien hoitamiseen",
+          level: "base",
+          outcome: "Edustajilla on sovittu aika tehtäviinsä ja he saavat tiedot, joihin heillä on lain tai TES:n mukaan oikeus (esim. työvuorolistat ja ylityökirjanpito).",
+          evidence: "Kirjattu sopimus ajankäytöstä ja tiedonsaannista.",
+          owner: "Johto",
+          cadence: "Vuosittain"
+        },
+        {
+          id: "jarjestaytyminen-crew-edustaja",
+          label: "Sovitaan tekijöiden kanssa, miten keikka-, määräaikaisten ja freelance-tekijöiden ääni kuuluu",
+          level: "dev",
+          outcome: "Esimerkiksi kausittain valittava crew-edustaja tai yhteinen palaverikäytäntö, joka tavoittaa myös ne, jotka eivät kuulu lakisääteisen edustuksen piiriin.",
+          evidence: "Kirjattu käytäntö ja valitun edustajan nimi.",
+          owner: "Johto + tekijät",
+          cadence: "Jokainen sesonki"
+        },
+        {
+          id: "jarjestaytyminen-yhteistyo",
+          label: "Kutsutaan edustajat sesonkisuunnitteluun ja palautteiden käsittelyyn",
+          level: "dev",
+          outcome: "Edustajat ovat mukana suunnittelemassa työaikoja, resursointia ja työhyvinvoinnin toimenpiteitä ennen sesonkia.",
+          evidence: "Kokousmuistiot.",
+          owner: "Johto",
+          cadence: "Vähintään ennen ja jälkeen sesongin"
+        },
+        {
+          id: "jarjestaytyminen-liitot",
+          label: "Annetaan alan liitoille mahdollisuus esittäytyä tekijöille",
+          level: "dev",
+          outcome: "Liittojen yhteystiedot perehdytysmateriaalissa tai liiton edustajalle tilaisuus kertoa toiminnastaan esimerkiksi sesongin aloituksessa.",
+          evidence: "Perehdytysmateriaali tai tilaisuuden ohjelma.",
+          owner: "HR",
+          cadence: "Vuosittain"
         }
       ]
     }

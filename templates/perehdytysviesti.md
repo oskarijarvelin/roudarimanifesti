@@ -18,6 +18,8 @@ Tervetuloa tekemään [tapahtuma / tuotanto] kanssamme! Tässä lyhyesti, miten 
 
 **Häirintä ja syrjintä:** Meillä ei hyväksytä häirintää eikä syrjintää, tuli se työyhteisöstä, esiintyjiltä tai yleisöstä. Liitteenä on häirintäohje, josta näet, miten asiasta ilmoitetaan. Paikan päällä voit kääntyä [yhteyshenkilön nimi ja puhelin] puoleen.
 
+**Edustajat:** Liittoon kuuluminen tai luottamustehtävä ei vaikuta vuoroihin eikä keikkoihin. Luottamusmies tai -valtuutettu on [nimi, yhteystieto] ja työsuojeluvaltuutettu [nimi, yhteystieto] (jos edustajaa ei ole valittu, kerro se ja miten valinta tehdään).
+
 **Palautetapa:** Jos jokin mietityttää milloin tahansa, voit tuoda sen esiin suoraan minulle tai anonyymisti: [palautekanavan linkki]. Palautteesta ei seuraa mitään kielteisiä seurauksia keikkaselvityksissä tai työtarjonnassa.
 
 Kysy rohkeasti, jos jokin jää epäselväksi.

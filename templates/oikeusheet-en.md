@@ -18,6 +18,8 @@
 
 7. **...to speak up without fear.** You can raise problems directly or anonymously: [feedback channel link]. Your feedback will not affect future bookings or work offers.
 
+8. **...to join a trade union and know your representatives.** Union membership or a representative role does not affect your shifts or gigs. Your workers' and occupational safety representatives: [name, contact].
+
 ## If this does not happen
 
 - First tell your supervisor or the production manager. In harassment cases you can go straight to the contact person or the recipient named in the harassment guideline.

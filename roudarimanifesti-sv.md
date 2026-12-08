@@ -2,7 +2,7 @@
 
 *Ett åtagande för rättvisare arbetssätt i evenemangsbranschen*
 
-*Version 2.0 · 2026-12-08 · [Suomeksi](roudarimanifesti.md) · [In English](roudarimanifesti-en.md) · [Ändringshistorik (på finska)](CHANGELOG.md) · [Styrmodell (på finska)](HALLINTO.md)*
+*Version 3.0 · 2026-12-08 · [Suomeksi](roudarimanifesti.md) · [In English](roudarimanifesti-en.md) · [Ändringshistorik (på finska)](CHANGELOG.md) · [Styrmodell (på finska)](HALLINTO.md)*
 
 > Detta är en översättning. Om översättningen och det finska originalet skiljer sig åt gäller den [finska versionen](roudarimanifesti.md).
 
@@ -82,12 +82,20 @@ Anmälningar behandlas utan dröjsmål, och den som anmäler skyddas mot repress
 
 På *målnivå* utbildar aktören chefer och produktionsansvariga i att hantera trakasserisituationer och erbjuder en extern anmälningskanal.
 
+### 12. Föreningsfrihet och arbetstagarnas representation
+
+En undertecknande aktör respekterar arbetstagarnas rätt att höra till ett fackförbund och att verka i det. Medlemskap i ett förbund eller ett uppdrag som förtroendeperson eller arbetarskyddsfullmäktig påverkar inte arbetspass, giguppdrag, lön eller om avtal förnyas.
+
+Aktören möjliggör val av förtroendeman eller, om sådan saknas, förtroendeombud samt val av arbetarskyddsfullmäktig när lagen förutsätter det. Representanterna har tid och information för att sköta sina uppdrag, och deras kontaktuppgifter ges i introduktionen även till gig- och visstidsanställda.
+
+På *målnivå* kommer aktören överens med arbetstagarna om hur gig-, visstids- och frilansarbetares röst blir hörd (t.ex. en säsongsvis crewrepresentant), bjuder in representanterna till säsongsplaneringen och behandlingen av respons och ger branschens fackförbund möjlighet att presentera sig för arbetstagarna.
+
 ## Minimiåtagande och utveckling
 
 Detta manifest erkänner att aktörerna utgår från olika situationer:
 
-- **Grundnivå (för alla undertecknare):** verifierbar efterlevnad av lagen och det tillämpade kollektivavtalet, skriftliga arbetsavtal och uppdrag, lagstadgade ersättningar, vilotider, förebyggande av trakasserier, årlig uppföljning av arbetshälsan och en offentlig årssammanfattning.
-- **Målnivå:** proaktivt föregångarskap, till exempel ett företagsspecifikt kollektivavtal, lönekartläggningar, tillägg på nivån för branschens kollektivavtal utan bindande avtal, utbildningar, krav på åtagandena i hela underleverantörskedjan och fullständiga uppdragsavtal för frilansare.
+- **Grundnivå (för alla undertecknare):** verifierbar efterlevnad av lagen och det tillämpade kollektivavtalet, skriftliga arbetsavtal och uppdrag, lagstadgade ersättningar, vilotider, förebyggande av trakasserier, föreningsfrihet och lagstadgad representation, årlig uppföljning av arbetshälsan och en offentlig årssammanfattning.
+- **Målnivå:** proaktivt föregångarskap, till exempel ett företagsspecifikt kollektivavtal, lönekartläggningar, tillägg på nivån för branschens kollektivavtal utan bindande avtal, utbildningar, krav på åtagandena i hela underleverantörskedjan, fullständiga uppdragsavtal för frilansare och egen representation för gigarbetare.
 
 En aktör kan ansluta sig på grundnivå och utvecklas mot målnivån i en överenskommen takt. Det viktigaste är att ingen lämnas utanför för att utgångsläget är krävande.
 

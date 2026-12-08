@@ -46,6 +46,7 @@ Jos organisaatiossa on 1–5 vakituista ihmistä eikä erillistä HR:ää tai ta
 | 9. Pelisäännöt | Yksi sivu omilla verkkosivuilla: noudatettava TES tai omat palkka- ja lisäehdot ja sopimuskäytännöt. Vuositiivistelmä `vuosiraporttipohja`-pohjalla samalle sivulle. |
 | 10. Freelancerit | Vahvista tehtävä, palkkio, aikataulu ja maksuaika sähköpostilla ennen keikkaa. Lähetä sama perehdytysviesti kuin työntekijöille. |
 | 11. Häirintä | Täytä `hairintaohje`, nimeä itsesi tai luotettu kumppani vastaanottajaksi ja varahenkilö siltä varalta, että ilmoitus koskee sinua. |
+| 12. Järjestäytyminen | Kirjaa pelisääntösivulle, ettei liittoon kuuluminen vaikuta keikkoihin. Alle 10 hengen porukassa ei tarvita työsuojeluvaltuutettua; kerro silti perehdytysviestissä, keneen tekijä voi olla yhteydessä (luottamusmies tai liitto). |
 
 **Mitä ei tarvitse tehdä erikseen:** erillistä henkilöstöohjetta, prosessikaavioita tai johtoryhmäkäsittelyä. Riittää, että päätökset on kirjattu johonkin, mistä ne löytyvät (esim. jaettu kansio), ja että tekijät tietävät, mistä ne löytyvät.
 

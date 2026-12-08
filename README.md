@@ -4,14 +4,14 @@
 
 Sitoumusdokumentti, johon tapahtuma-alan toimijat, festivaalit, tuotannot ja agentuurit voivat sitoutua osoittaakseen parantavansa alan työoloja ja seuraavansa vähintään työhyvinvointiin liittyviä asioita.
 
-Nykyinen versio on **2.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Jokainen sitoumus koskee kaikkia allekirjoittajia, ja jokaisessa on kaksi tasoa:
+Nykyinen versio on **3.0** (ks. [CHANGELOG.md](CHANGELOG.md)). Jokainen sitoumus koskee kaikkia allekirjoittajia, ja jokaisessa on kaksi tasoa:
 
 - **Perustaso (kaikille allekirjoittajille):** lain ja noudatettavan työehtosopimuksen noudattaminen todennettavasti ja avoimesti: kirjalliset työsopimukset ja toimeksiannot, lainmukaiset korvaukset, lepoajat, häirinnän ehkäisy, työhyvinvoinnin vuosittainen seuranta ja julkinen vuositiivistelmä ydinmittareineen.
 - **Tavoitetaso:** se, mikä menee lain ja työehtosopimusten yli, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, lisät alan TES:n tasolla ilman sitovaa TES:iä, sitoumusten edellyttäminen koko alihankintaketjulta ja täydet toimeksiantosopimukset freelancereille.
 
 ## Sisältö
 
-- `roudarimanifesti.md` – manifestin teksti: 11 sitoumusta, perustaso ja tavoitetaso, liittymismalli ja yhteiset ydinmittarit
+- `roudarimanifesti.md` – manifestin teksti: 12 sitoumusta, perustaso ja tavoitetaso, liittymismalli ja yhteiset ydinmittarit
 - `roudarimanifesti-sv.md`, `roudarimanifesti-en.md` – manifesti ruotsiksi ja englanniksi (käännöksiä; suomenkielinen on sitova)
 - `VAIKUTTAVUUS.md` – vaikuttavuuden seuranta: tekijäkysely, ydinmittareiden kirjaus (`data/ydinmittarit.csv`) ja vuosikatsaus (`scripts/vuosikatsaus.py`)
 - `HALLINTO.md` – omistajuus, ohjausryhmä, muutosprosessi, allekirjoitusten vahvistus ja ilmoitukset laiminlyönneistä

@@ -18,6 +18,8 @@
 
 7. **...tuoda esiin ilman pelkoa.** Epäkohdista voi puhua suoraan tai anonyymisti: [palautekanavan linkki]. Palautteestasi ei seuraa seurauksia keikkaselvityksissä tai työtarjonnassa.
 
+8. **...kuulua liittoon ja tuntea edustajasi.** Liittoon kuuluminen tai luottamustehtävä ei vaikuta vuoroihin tai keikkoihin. Luottamus- ja työsuojeluedustajasi: [nimi, yhteystieto].
+
 ## Jos näin ei käy
 
 - Kerro ensin esihenkilöllesi tai tuotantopäällikölle. Häirintäasioissa voit kääntyä suoraan yhteyshenkilön tai häirintäohjeessa nimetyn vastaanottajan puoleen.

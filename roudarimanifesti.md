@@ -2,7 +2,7 @@
 
 *Sitoumus tapahtuma-alan reilummista työtavoista*
 
-*Versio 2.0 · 2026-12-08 · [Muutoshistoria](CHANGELOG.md) · [Hallintomalli](HALLINTO.md) · [På svenska](roudarimanifesti-sv.md) · [In English](roudarimanifesti-en.md)*
+*Versio 3.0 · 2026-12-08 · [Muutoshistoria](CHANGELOG.md) · [Hallintomalli](HALLINTO.md) · [På svenska](roudarimanifesti-sv.md) · [In English](roudarimanifesti-en.md)*
 
 **Roudari** tarkoittaa tässä manifestissa kaikkia tapahtumien parissa työskenteleviä: teknikoita, valaisijoita, äänittäjiä, tuottajia, freelancereita ja muita tapahtumien tekijöitä.
 
@@ -80,12 +80,20 @@ Ilmoitukset käsitellään viipymättä, ja ilmoittajaa suojellaan vastatoimilta
 
 *Tavoitetasolla* toimija kouluttaa esihenkilöt ja tuotantovastaavat häirintätilanteiden käsittelyyn ja tarjoaa ulkopuolisen ilmoituskanavan.
 
+### 12. Järjestäytymisvapaus ja tekijöiden edustus
+
+Allekirjoittava toimija kunnioittaa tekijöiden oikeutta kuulua ammattiliittoon ja toimia siinä. Liittoon kuuluminen tai luottamus- ja työsuojelutehtävä ei vaikuta työvuoroihin, keikkatarjontaan, palkkaan eikä sopimusten jatkumiseen.
+
+Toimija mahdollistaa luottamusmiehen tai, jos sellaista ei ole, luottamusvaltuutetun valinnan sekä työsuojeluvaltuutetun valinnan silloin, kun laki sitä edellyttää. Edustajilla on aika ja tiedot tehtäviensä hoitamiseen, ja heidän yhteystietonsa kerrotaan perehdytyksessä myös keikka- ja määräaikaisille tekijöille.
+
+*Tavoitetasolla* toimija sopii tekijöiden kanssa, miten keikka-, määräaikaisten ja freelance-tekijöiden ääni kuuluu (esim. kausittainen crew-edustaja), kutsuu edustajat sesonkisuunnitteluun ja palautteiden käsittelyyn ja antaa alan liitoille mahdollisuuden esittäytyä tekijöille.
+
 ## Minimisitoumus ja kehittyminen
 
 Tämä manifesti tunnistaa, että toimijat lähtevät eri tilanteista:
 
-- **Perustaso (kaikille allekirjoittajille):** lain ja noudatettavan työehtosopimuksen noudattaminen todennettavasti, kirjalliset työsopimukset ja toimeksiannot, lainmukaiset korvaukset, lepoajat, häirinnän ehkäisy, työhyvinvoinnin vuosittainen seuranta ja julkinen vuositiivistelmä.
-- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, lisät alan työehtosopimuksen tasolla ilman sitovaa työehtosopimusta, koulutukset, sitoumusten edellyttäminen koko alihankintaketjulta ja täydet toimeksiantosopimukset freelancereille.
+- **Perustaso (kaikille allekirjoittajille):** lain ja noudatettavan työehtosopimuksen noudattaminen todennettavasti, kirjalliset työsopimukset ja toimeksiannot, lainmukaiset korvaukset, lepoajat, häirinnän ehkäisy, järjestäytymisvapaus ja lakisääteinen edustus, työhyvinvoinnin vuosittainen seuranta ja julkinen vuositiivistelmä.
+- **Tavoitetaso:** oma-aloitteinen edelläkävijyys, esimerkiksi talokohtainen työehtosopimus, palkkakartoitukset, lisät alan työehtosopimuksen tasolla ilman sitovaa työehtosopimusta, koulutukset, sitoumusten edellyttäminen koko alihankintaketjulta, täydet toimeksiantosopimukset freelancereille ja keikkatekijöiden oma edustus.
 
 Toimija voi liittyä mukaan perustasolla ja kehittyä kohti tavoitetasoa sovitussa tahdissa. Tärkeintä on, ettei kukaan jää ulkopuolelle siksi, että lähtötaso on työläs.
 

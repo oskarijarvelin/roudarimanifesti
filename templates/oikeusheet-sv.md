@@ -18,6 +18,8 @@
 
 7. **...att säga ifrån utan rädsla.** Du kan ta upp missförhållanden direkt eller anonymt: [länk till responskanalen]. Din respons påverkar inte framtida bokningar eller arbetserbjudanden.
 
+8. **...att höra till ett fackförbund och känna dina representanter.** Medlemskap eller ett förtroendeuppdrag påverkar inte dina arbetspass eller gig. Dina förtroende- och arbetarskyddsrepresentanter: [namn, kontaktuppgift].
+
 ## Om detta inte sker
 
 - Berätta först för din chef eller produktionschefen. Vid trakasserier kan du vända dig direkt till kontaktpersonen eller till den mottagare som anges i anvisningen om trakasserier.

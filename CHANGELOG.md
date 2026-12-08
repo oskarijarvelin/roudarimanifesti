@@ -4,6 +4,13 @@ Manifestin versiot. Allekirjoittaja sitoutuu siihen versioon, joka on merkitty a
 
 Versiointi: **pääversio** (2.0) muuttaa sitoumusten sisältöä tai perustasoa, **väliversio** (1.1) tarkentaa tai lisää tavoitetason käytäntöjä, ja korjaukset (kirjoitusvirheet, työkalut) eivät muuta versionumeroa.
 
+## 3.0 – 2026-12-08
+
+Pääversio: perustaso muuttuu. Julkaistu kuten 2.0 ilman 60 päivän lausuntoaikaa, koska allekirjoittajia ei vielä ollut (ylläpitäjän päätös).
+
+- **Uusi sitoumus 12: Järjestäytymisvapaus ja tekijöiden edustus.** Liittoon kuuluminen tai luottamus- ja työsuojelutehtävä ei vaikuta vuoroihin, keikkatarjontaan, palkkaan eikä sopimusten jatkumiseen. Toimija mahdollistaa luottamusmiehen tai -valtuutetun ja työsuojeluvaltuutetun valinnan, kun laki sitä edellyttää, antaa edustajille aikaa ja tietoja ja kertoo heidän yhteystietonsa perehdytyksessä myös keikka- ja määräaikaisille. Tavoitetasolla keikka- ja freelance-tekijöiden äänelle sovitaan oma kanava (esim. kausittainen crew-edustaja), edustajat ovat mukana sesonkisuunnittelussa ja alan liitot saavat esittäytyä.
+- Oikeusheetiin (fi/sv/en) uusi kohta 8, perehdytysviestiin edustajien yhteystiedot ja toimijan käsikirjan pienen toimijan polkuun rivi sitoumukselle 12.
+
 ## 2.0 – 2026-12-08
 
 Pääversio: perustaso muuttuu. Julkaistu ilman hallintomallin 60 päivän lausuntoaikaa, koska allekirjoittajia ei vielä ollut (ylläpitäjän päätös). Seuraavat pääversiot noudattavat muutosprosessia.
